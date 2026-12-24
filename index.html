@@ -12,9 +12,10 @@
       theme: {
         extend: {
           colors: {
-            forest: { 50: '#f2f7f4', 100: '#dfece4', 600: '#275941', 700: '#1E4633', 800: '#173828', 900: '#11291d' },
-            sand: { 50: '#FAF8F5', 100: '#F3EFE8', 200: '#E7DFD3' },
-            gold: { 500: '#D9A441', 600: '#B88425' }
+            amred:    { DEFAULT: '#D90012', dark: '#B0000F', light: '#FF3344' },
+            amblue:   { DEFAULT: '#0033A0', dark: '#002270', bright: '#1A56DB', soft: '#3B82F6' },
+            amorange: { DEFAULT: '#F2A800', dark: '#CC8D00', light: '#FFC233' },
+            night:    { 950: '#05070C', 900: '#0A0F1C', 850: '#0F1629', 800: '#161F36' }
           }
         }
       }
@@ -22,133 +23,228 @@
   </script>
   <style>
     html { scroll-behavior: smooth; }
-    .cal-day { min-height: 44px; }
+    .cal-day { min-height: 46px; }
     @media (min-width: 768px) { .admin-cal-day { min-height: 92px; } }
     .admin-cal-day { min-height: 68px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tricolor-bar {
+      background: linear-gradient(90deg, #D90012 0%, #D90012 33.3%, #0033A0 33.3%, #0033A0 66.6%, #F2A800 66.6%, #F2A800 100%);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 18% 20%, rgba(0, 51, 160, 0.55) 0%, rgba(10, 15, 28, 0.96) 58%),
+                  radial-gradient(circle at 85% 85%, rgba(217, 0, 18, 0.25) 0%, transparent 55%),
+                  #080C17;
+    }
+    .banner-blue-gradient {
+      background: linear-gradient(135deg, #0033A0 0%, #0044CC 55%, #002370 100%);
+    }
   </style>
 </head>
-<body class="bg-sand-50 text-stone-800 antialiased">
+<body class="bg-night-950 text-slate-100 antialiased selection:bg-amorange selection:text-night-950">
 
   <!-- ===================== VISTA PÚBLICA (CLIENTES) ===================== -->
   <div id="public-view">
-    <!-- Navbar -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
-      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        <a href="#inicio" class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-forest-700 text-white flex items-center justify-center font-bold shadow-sm">
-            <i data-lucide="trees" class="w-5 h-5"></i>
-          </div>
-          <div class="leading-tight">
-            <div class="font-bold text-stone-900 text-sm sm:text-base">Cabañas Los Armentinos</div>
-            <div class="text-[11px] text-stone-500">Vuelta de Obligado</div>
-          </div>
-        </a>
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
-          <a href="#cabanas" class="hover:text-forest-700 transition">Cabañas</a>
-          <a href="#complejo" class="hover:text-forest-700 transition">El Complejo</a>
-          <a href="#disponibilidad" class="hover:text-forest-700 transition">Disponibilidad y Precios</a>
-          <a href="#ubicacion" class="hover:text-forest-700 transition">Ubicación</a>
-        </nav>
-        <div class="flex items-center gap-2">
-          <a href="#disponibilidad" class="hidden sm:inline-flex items-center gap-1.5 bg-forest-700 hover:bg-forest-800 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">
-            <i data-lucide="calendar-check" class="w-4 h-4"></i> Consultar
+    <!-- Barra superior tricolor Armenia (3px sutil) -->
+    <div class="h-1 w-full tricolor-bar"></div>
+
+    <!-- Navbar estilo Onn Point -->
+    <header class="sticky top-0 z-40 bg-night-950/90 backdrop-blur-md border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5 space-y-3">
+        <!-- Fila 1: Logo + Buscador rápido / CTA + WhatsApp -->
+        <div class="flex items-center justify-between gap-3">
+          <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-amred via-amblue to-amorange p-[2px] shadow-md">
+              <div class="w-full h-full rounded-full bg-night-950 flex items-center justify-center">
+                <i data-lucide="trees" class="w-4 h-4 text-amorange"></i>
+              </div>
+            </div>
+            <div class="leading-none">
+              <div class="font-black tracking-tight text-sm sm:text-base text-white">
+                LOS <span class="text-amorange">ARMENTINOS</span>
+              </div>
+              <div class="text-[10px] text-slate-400 font-medium mt-0.5">Vuelta de Obligado</div>
+            </div>
           </a>
-          <a id="nav-wa-btn" href="https://wa.me/5491164593377" target="_blank" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-3.5 py-2 rounded-xl transition">
-            <i data-lucide="message-circle" class="w-4 h-4"></i> <span class="hidden xs:inline">WhatsApp</span>
+
+          <!-- Barra informativa estilo searchbar -->
+          <a href="#calendario" class="hidden md:flex items-center gap-2.5 flex-1 max-w-md bg-night-900 hover:bg-night-850 border border-white/10 hover:border-amblue-soft/50 rounded-full px-4 py-2 text-xs text-slate-400 transition">
+            <i data-lucide="calendar-search" class="w-4 h-4 text-amorange"></i>
+            <span>Elegí tus fechas en el calendario y cotizá al instante...</span>
           </a>
+
+          <div class="flex items-center gap-2">
+            <a href="#calendario" class="inline-flex items-center gap-1.5 bg-amred hover:bg-amred-dark text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition shadow-lg shadow-amred/20">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span>Calendario</span>
+            </a>
+            <a id="nav-wa-btn" href="https://wa.me/5491164593377" target="_blank" title="WhatsApp" class="w-9 h-9 sm:w-auto sm:px-3.5 rounded-full bg-night-850 hover:bg-emerald-600 border border-white/15 hover:border-emerald-500 text-white flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">WhatsApp</span>
+            </a>
+          </div>
         </div>
+
+        <!-- Fila 2: Pills de navegación estilo Onn Point -->
+        <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 text-xs font-semibold">
+          <a href="#inicio" class="px-4 py-1.5 rounded-full bg-amblue text-white whitespace-nowrap shadow shadow-amblue/30">Todo</a>
+          <a href="#calendario" class="px-4 py-1.5 rounded-full bg-night-900 border border-amorange/60 text-amorange hover:bg-amorange hover:text-night-950 whitespace-nowrap transition">Elegir fechas</a>
+          <a href="#cabanas" onclick="setPublicCabin('tacuarita')" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Cabaña Tacuarita</a>
+          <a href="#cabanas" onclick="setPublicCabin('gaviota')" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Cabaña Gaviota</a>
+          <a href="#complejo" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Pileta y Parque</a>
+          <a href="#ubicacion" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Ubicación</a>
+        </nav>
       </div>
     </header>
 
-    <!-- Hero -->
-    <section id="inicio" class="relative overflow-hidden bg-forest-900 text-white">
-      <img src="img/portada.jpg" onerror="this.src='https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1600&q=80'" alt="Complejo Cabañas Los Armentinos" class="absolute inset-0 w-full h-full object-cover opacity-35" />
-      <div class="relative max-w-6xl mx-auto px-4 py-16 sm:py-24">
-        <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur px-3 py-1 rounded-full text-xs font-medium text-sand-100 mb-4">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-500"></i> Río Paraná 807 · Vuelta de Obligado
-        </span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-2xl leading-tight">
-          Descansá en Complejo Cabañas Los Armentinos
-        </h1>
-        <p class="mt-4 text-sand-100/90 max-w-xl text-base sm:text-lg">
-          Dos cabañas equipadas con WiFi Starlink, aire acondicionado, parrilla privada, amplio parque y pileta de 16x6 m con playa húmeda.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#disponibilidad" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-stone-950 font-bold px-6 py-3 rounded-xl transition shadow-lg">
-            <i data-lucide="calendar" class="w-5 h-5"></i> Ver fechas y cotizar
-          </a>
-          <a href="#cabanas" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur text-white font-semibold px-6 py-3 rounded-xl transition">
-            Conocer las cabañas
-          </a>
+    <!-- HERO CARD estilo Onn Point -->
+    <section id="inicio" class="max-w-6xl mx-auto px-4 pt-6 pb-8">
+      <div class="hero-gradient rounded-3xl border border-white/10 p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden relative">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Texto Izquierda -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3.5 py-1.5 text-xs font-bold">
+              <span class="flex gap-1">
+                <span class="w-2 h-2 rounded-full bg-amred"></span>
+                <span class="w-2 h-2 rounded-full bg-amblue-soft"></span>
+                <span class="w-2 h-2 rounded-full bg-amorange"></span>
+              </span>
+              <span class="text-slate-200">COMPLEJO CABAÑAS LOS ARMENTINOS</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.05] text-white">
+              Tu escapada en
+              <span class="block text-amorange">Vuelta de</span>
+              <span class="block text-amblue-soft">Obligado</span>
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-base max-w-lg leading-relaxed">
+              Elegí tus días directo en el calendario, mirá el precio al instante y coordiná tu reserva por WhatsApp. Pileta 16×6 m, WiFi Starlink y parrilla privada.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="#calendario" class="inline-flex items-center gap-2 bg-amred hover:bg-amred-dark text-white font-bold text-sm px-6 py-3.5 rounded-2xl transition shadow-lg shadow-amred/25">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i> Elegir mis fechas
+              </a>
+              <a href="#cabanas" class="inline-flex items-center gap-2 bg-night-900/80 hover:bg-night-800 border border-white/15 text-white font-bold text-sm px-6 py-3.5 rounded-2xl transition">
+                Ver cabañas
+              </a>
+            </div>
+          </div>
+
+          <!-- Collage visual Derecha (estilo Onn Point en tarjeta blanca limpia) -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-3 shadow-2xl">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="col-span-2 relative h-44 sm:h-48 rounded-2xl overflow-hidden bg-slate-100">
+                  <img src="img/portada.jpg" onerror="this.src='https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80'" alt="Complejo Cabañas Los Armentinos" class="w-full h-full object-cover" />
+                  <span class="absolute top-2.5 left-2.5 bg-amred text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow">Río Paraná 807</span>
+                </div>
+                <div class="relative h-28 rounded-2xl overflow-hidden bg-slate-100">
+                  <img src="img/tacuarita.jpg" onerror="this.src='https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=600&q=80'" alt="Cabaña Tacuarita" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-2 left-2 bg-night-950/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">Tacuarita · 4 pers.</span>
+                </div>
+                <div class="relative h-28 rounded-2xl overflow-hidden bg-slate-100">
+                  <img src="img/gaviota.jpg" onerror="this.src='https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80'" alt="Cabaña Gaviota" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-2 left-2 bg-night-950/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">Gaviota · 7 pers.</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Cabañas -->
-    <section id="cabanas" class="max-w-6xl mx-auto px-4 py-14">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">Nuestras Cabañas</h2>
-        <p class="text-stone-600 mt-2">Elegí la opción ideal para tu escapada en familia o con amigos.</p>
+    <!-- TARJETAS DE CABAÑAS estilo catálogo Onn Point -->
+    <section id="cabanas" class="max-w-6xl mx-auto px-4 py-8">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <span class="text-xs font-black uppercase tracking-widest text-amorange">Nuestras Cabañas</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Elegí tu cabaña ideal</h2>
+        </div>
+        <div class="text-xs text-slate-400 bg-night-900 border border-white/10 px-3.5 py-2 rounded-xl">
+          ⚡ Ambas incluyen WiFi Starlink, Aire Acondicionado y Parrilla Privada
+        </div>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-8">
+      <div class="grid md:grid-cols-2 gap-6">
         <!-- Cabaña Tacuarita -->
-        <article class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm flex flex-col">
-          <div class="relative h-60 bg-stone-200">
-            <img src="img/tacuarita.jpg" onerror="this.src='https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80'" alt="Cabaña Tacuarita" class="w-full h-full object-cover" />
-            <div class="absolute top-3 left-3 bg-forest-700 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+        <article class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-xl flex flex-col hover:border-amblue-soft/50 transition">
+          <div class="relative h-60 bg-white p-2.5">
+            <img src="img/tacuarita.jpg" onerror="this.src='https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80'" alt="Cabaña Tacuarita" class="w-full h-full object-cover rounded-2xl" />
+            <span class="absolute top-5 left-5 bg-amred text-white text-[11px] font-black uppercase tracking-wide px-3 py-1 rounded-full shadow">
               Hasta 4 personas · 28 m²
-            </div>
-            <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur text-stone-900 px-3.5 py-1.5 rounded-xl shadow font-extrabold text-sm">
-              <span id="price-card-tacuarita">$65.000</span> <span class="text-xs font-normal text-stone-500">/ noche</span>
-            </div>
+            </span>
           </div>
           <div class="p-6 flex-1 flex flex-col">
-            <h3 class="text-2xl font-extrabold text-stone-900">Cabaña Tacuarita</h3>
-            <p class="text-sm text-stone-600 mt-2">
-              Ideal para parejas o familias de hasta 4 personas. Cuenta con <strong>1 habitación</strong> con cama matrimonial y ventilador de techo, <strong>living</strong> con sillón cama cómodo para 2 personas y <strong>1 baño</strong> con ducha (sin bidet).
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-2xl font-black text-white">Cabaña Tacuarita</h3>
+                <p class="text-xs text-slate-400 mt-0.5">1 habitación + living con sillón cama · 1 baño</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[11px] text-slate-400">Desde</div>
+                <div class="text-2xl font-black text-amorange"><span id="price-card-tacuarita">$65.000</span></div>
+                <div class="text-[11px] text-slate-400">por noche</div>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+              Cuenta con <strong class="text-white">1 habitación</strong> con cama matrimonial y ventilador de techo, <strong class="text-white">living</strong> con sillón cama cómodo para 2 personas y <strong class="text-white">1 baño</strong> con ducha (sin bidet).
             </p>
-            <ul class="mt-4 space-y-2 text-sm text-stone-700">
-              <li class="flex items-start gap-2"><i data-lucide="utensils" class="w-4 h-4 text-forest-700 mt-0.5 shrink-0"></i> Cocina completa: comedor, microondas, pava eléctrica, anafe eléctrico, heladera y cubiertos.</li>
-              <li class="flex items-start gap-2"><i data-lucide="wifi" class="w-4 h-4 text-forest-700 mt-0.5 shrink-0"></i> TV, Aire Acondicionado y WiFi Starlink.</li>
-              <li class="flex items-start gap-2"><i data-lucide="flame" class="w-4 h-4 text-forest-700 mt-0.5 shrink-0"></i> Quincho con parrilla privada y estacionamiento privado (sin techo).</li>
-              <li class="flex items-start gap-2"><i data-lucide="paw-print" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i> <span><strong>Mascotas:</strong> Sí, ¡pero consulte!</span></li>
-              <li class="flex items-start gap-2 text-rose-700"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 shrink-0"></i> <span><strong>No incluye toallas.</strong></span></li>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2"><i data-lucide="utensils" class="w-4 h-4 text-amorange mt-0.5 shrink-0"></i> Cocina completa: comedor, microondas, pava eléctrica, anafe eléctrico, heladera y cubiertos.</li>
+              <li class="flex items-start gap-2"><i data-lucide="wifi" class="w-4 h-4 text-amblue-soft mt-0.5 shrink-0"></i> TV, Aire Acondicionado y WiFi Starlink.</li>
+              <li class="flex items-start gap-2"><i data-lucide="flame" class="w-4 h-4 text-amred-light mt-0.5 shrink-0"></i> Quincho parrilla privada y estacionamiento privado (sin techo).</li>
+              <li class="flex items-start gap-2"><i data-lucide="paw-print" class="w-4 h-4 text-amorange mt-0.5 shrink-0"></i> <span><strong class="text-white">Mascotas:</strong> Sí, ¡pero consulte!</span></li>
+              <li class="flex items-start gap-2 text-rose-400"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 shrink-0"></i> <span><strong>No incluye toallas.</strong></span></li>
             </ul>
-            <div class="mt-6 pt-4 border-t border-stone-100">
-              <button onclick="selectCabinAndScroll('tacuarita')" class="w-full bg-forest-700 hover:bg-forest-800 text-white font-bold py-3 rounded-xl transition">
-                Ver disponibilidad de Tacuarita
+
+            <div class="mt-6 pt-4 border-t border-white/10">
+              <button onclick="selectCabinAndScroll('tacuarita')" class="w-full bg-amblue hover:bg-amblue-bright text-white font-bold py-3.5 rounded-2xl transition shadow-lg shadow-amblue/25 flex items-center justify-center gap-2">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i> Elegir fechas en Tacuarita
               </button>
             </div>
           </div>
         </article>
 
         <!-- Cabaña Gaviota -->
-        <article class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm flex flex-col">
-          <div class="relative h-60 bg-stone-200">
-            <img src="img/gaviota.jpg" onerror="this.src='https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80'" alt="Cabaña Gaviota" class="w-full h-full object-cover" />
-            <div class="absolute top-3 left-3 bg-gold-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+        <article class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-xl flex flex-col hover:border-amorange/50 transition">
+          <div class="relative h-60 bg-white p-2.5">
+            <img src="img/gaviota.jpg" onerror="this.src='https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80'" alt="Cabaña Gaviota" class="w-full h-full object-cover rounded-2xl" />
+            <span class="absolute top-5 left-5 bg-amorange text-night-950 text-[11px] font-black uppercase tracking-wide px-3 py-1 rounded-full shadow">
               Hasta 7 personas · 72 m²
-            </div>
-            <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur text-stone-900 px-3.5 py-1.5 rounded-xl shadow font-extrabold text-sm">
-              <span id="price-card-gaviota">$95.000</span> <span class="text-xs font-normal text-stone-500">/ noche</span>
-            </div>
+            </span>
           </div>
           <div class="p-6 flex-1 flex flex-col">
-            <h3 class="text-2xl font-extrabold text-stone-900">Cabaña Gaviota</h3>
-            <p class="text-sm text-stone-600 mt-2">
-              Amplia cabaña para grupos o familias de hasta 7 personas. Cuenta con <strong>3 habitaciones</strong> (todas con ventilador de techo): 1ª con cama matrimonial y baño privado, 2ª con cama matrimonial, 3ª con cama individual. Total: <strong>2 baños</strong> con ducha (sin bidet) y sillón de gran tamaño.
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-2xl font-black text-white">Cabaña Gaviota</h3>
+                <p class="text-xs text-slate-400 mt-0.5">3 habitaciones + sillón grande · 2 baños</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[11px] text-slate-400">Desde</div>
+                <div class="text-2xl font-black text-amorange"><span id="price-card-gaviota">$95.000</span></div>
+                <div class="text-[11px] text-slate-400">por noche</div>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+              Cuenta con <strong class="text-white">3 habitaciones</strong> (todas con ventilador de techo): 1ª con cama matrimonial y baño privado, 2ª con cama matrimonial, 3ª con cama individual. Total: <strong class="text-white">2 baños</strong> con ducha (sin bidet) y sillón de gran tamaño.
             </p>
-            <ul class="mt-4 space-y-2 text-sm text-stone-700">
-              <li class="flex items-start gap-2"><i data-lucide="utensils" class="w-4 h-4 text-forest-700 mt-0.5 shrink-0"></i> Cocina completa: comedor, microondas, pava eléctrica, anafe eléctrico, heladera y cubiertos.</li>
-              <li class="flex items-start gap-2"><i data-lucide="wifi" class="w-4 h-4 text-forest-700 mt-0.5 shrink-0"></i> TV, Aire Acondicionado y WiFi Starlink.</li>
-              <li class="flex items-start gap-2"><i data-lucide="flame" class="w-4 h-4 text-forest-700 mt-0.5 shrink-0"></i> Quincho con parrilla privada y estacionamiento privado (sin techo).</li>
-              <li class="flex items-start gap-2"><i data-lucide="paw-print" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i> <span><strong>Mascotas:</strong> Sí, ¡pero consulte!</span></li>
-              <li class="flex items-start gap-2 text-rose-700"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 shrink-0"></i> <span><strong>No incluye toallas.</strong></span></li>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2"><i data-lucide="utensils" class="w-4 h-4 text-amorange mt-0.5 shrink-0"></i> Cocina completa: comedor, microondas, pava eléctrica, anafe eléctrico, heladera y cubiertos.</li>
+              <li class="flex items-start gap-2"><i data-lucide="wifi" class="w-4 h-4 text-amblue-soft mt-0.5 shrink-0"></i> TV, Aire Acondicionado y WiFi Starlink.</li>
+              <li class="flex items-start gap-2"><i data-lucide="flame" class="w-4 h-4 text-amred-light mt-0.5 shrink-0"></i> Quincho parrilla privada y estacionamiento privado (sin techo).</li>
+              <li class="flex items-start gap-2"><i data-lucide="paw-print" class="w-4 h-4 text-amorange mt-0.5 shrink-0"></i> <span><strong class="text-white">Mascotas:</strong> Sí, ¡pero consulte!</span></li>
+              <li class="flex items-start gap-2 text-rose-400"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 shrink-0"></i> <span><strong>No incluye toallas.</strong></span></li>
             </ul>
-            <div class="mt-6 pt-4 border-t border-stone-100">
-              <button onclick="selectCabinAndScroll('gaviota')" class="w-full bg-forest-700 hover:bg-forest-800 text-white font-bold py-3 rounded-xl transition">
-                Ver disponibilidad de Gaviota
+
+            <div class="mt-6 pt-4 border-t border-white/10">
+              <button onclick="selectCabinAndScroll('gaviota')" class="w-full bg-amblue hover:bg-amblue-bright text-white font-bold py-3.5 rounded-2xl transition shadow-lg shadow-amblue/25 flex items-center justify-center gap-2">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i> Elegir fechas en Gaviota
               </button>
             </div>
           </div>
@@ -156,158 +252,174 @@
       </div>
     </section>
 
-    <!-- Espacios Comunes -->
-    <section id="complejo" class="bg-sand-100 border-y border-sand-200 py-14">
-      <div class="max-w-6xl mx-auto px-4">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">Espacios del Complejo</h2>
-          <p class="text-stone-600 mt-2">Todo incluido para disfrutar al aire libre.</p>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="bg-white p-5 rounded-2xl border border-stone-200">
-            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-3"><i data-lucide="waves" class="w-5 h-5"></i></div>
-            <h3 class="font-bold text-stone-900">Pileta 16×6 m</h3>
-            <p class="text-sm text-stone-600 mt-1">Playa húmeda 6×6 m, profundidad 1,60 mts (no climatizada), cerco perimetral y reposeras.</p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl border border-stone-200">
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3"><i data-lucide="trophy" class="w-5 h-5"></i></div>
-            <h3 class="font-bold text-stone-900">Patio de Juegos</h3>
-            <p class="text-sm text-stone-600 mt-1">Cancha de fútbol, tejo y fútbol tenis para grandes y chicos.</p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl border border-stone-200">
-            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3"><i data-lucide="flame-kindling" class="w-5 h-5"></i></div>
-            <h3 class="font-bold text-stone-900">Parque y Fogata</h3>
-            <p class="text-sm text-stone-600 mt-1">Amplio espacio verde y sector de fogata para compartir las noches.</p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl border border-stone-200">
-            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-3"><i data-lucide="satellite-dish" class="w-5 h-5"></i></div>
-            <h3 class="font-bold text-stone-900">WiFi Starlink</h3>
-            <p class="text-sm text-stone-600 mt-1">Conexión de alta velocidad en ambas cabañas + estacionamiento privado sin techo.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Disponibilidad y Cotizador WhatsApp -->
-    <section id="disponibilidad" class="max-w-6xl mx-auto px-4 py-14">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">Disponibilidad y Cotizador</h2>
-        <p class="text-stone-600 mt-2">Elegí tu cabaña y fechas libres para calcular el valor y enviarnos tu consulta por WhatsApp.</p>
-      </div>
-
-      <!-- Selector de Cabaña -->
-      <div class="flex justify-center gap-3 mb-8">
-        <button id="pub-tab-tacuarita" onclick="setPublicCabin('tacuarita')" class="px-5 py-3 rounded-2xl font-bold text-sm border-2 transition">
-          Cabaña Tacuarita (hasta 4)
-        </button>
-        <button id="pub-tab-gaviota" onclick="setPublicCabin('gaviota')" class="px-5 py-3 rounded-2xl font-bold text-sm border-2 transition">
-          Cabaña Gaviota (hasta 7)
-        </button>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <!-- Calendario Público -->
-        <div class="lg:col-span-7 bg-white rounded-3xl border border-stone-200 p-5 sm:p-6 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <button onclick="changePublicMonth(-1)" class="p-2 rounded-xl hover:bg-stone-100 border border-stone-200"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-            <h3 id="pub-cal-title" class="font-extrabold text-lg capitalize text-stone-900"></h3>
-            <button onclick="changePublicMonth(1)" class="p-2 rounded-xl hover:bg-stone-100 border border-stone-200"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
-          </div>
-          <div class="grid grid-cols-7 text-center text-xs font-bold text-stone-500 mb-2">
-            <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
-          </div>
-          <div id="pub-cal-grid" class="grid grid-cols-7 gap-1.5"></div>
-          <div class="flex flex-wrap items-center gap-4 mt-5 pt-4 border-t border-stone-100 text-xs text-stone-600">
-            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-50 border border-emerald-300"></span> Disponible</span>
-            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-100 border border-rose-300"></span> Ocupado</span>
-            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-forest-700"></span> Tu selección</span>
-          </div>
-          <p id="pub-min-stay-note" class="mt-3 text-xs text-stone-500 bg-sand-50 p-3 rounded-xl border border-sand-200"></p>
-        </div>
-
-        <!-- Formulario Cotizador WhatsApp -->
-        <div class="lg:col-span-5 bg-white rounded-3xl border border-stone-200 p-5 sm:p-6 shadow-sm">
-          <div class="flex items-center justify-between pb-4 border-b border-stone-100">
-            <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-forest-700" id="quote-cabin-name">Cabaña Tacuarita</div>
-              <div class="text-2xl font-extrabold text-stone-900 mt-0.5"><span id="quote-night-price">$65.000</span> <span class="text-sm font-normal text-stone-500">/ noche</span></div>
-            </div>
-            <button onclick="clearPublicSelection()" class="text-xs text-stone-500 hover:text-stone-800 underline">Limpiar fechas</button>
-          </div>
-
-          <div class="mt-4 space-y-4">
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-stone-600 mb-1">Entrada</label>
-                <input id="pub-checkin" type="date" onchange="onPublicDateInput()" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-forest-700 outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-stone-600 mb-1">Salida</label>
-                <input id="pub-checkout" type="date" onchange="onPublicDateInput()" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-forest-700 outline-none" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-stone-600 mb-1">Huéspedes</label>
-                <select id="pub-guests" onchange="updatePublicQuote()" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-forest-700 outline-none"></select>
-              </div>
-              <div class="flex items-end pb-1.5">
-                <label class="flex items-center gap-2 text-sm text-stone-700 cursor-pointer select-none">
-                  <input id="pub-pets" type="checkbox" onchange="updatePublicQuote()" class="w-4 h-4 accent-forest-700 rounded" />
-                  <span>¿Traen mascota?</span>
-                </label>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-stone-600 mb-1">Tu nombre (opcional)</label>
-              <input id="pub-name" type="text" placeholder="Ej. Martín Gómez" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-forest-700 outline-none" />
-            </div>
-
-            <!-- Alertas de validación -->
-            <div id="pub-alert" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
-
-            <!-- Resumen de precio -->
-            <div id="pub-summary" class="hidden bg-forest-50 border border-forest-100 rounded-2xl p-4 space-y-1.5">
-              <div class="flex justify-between text-sm text-stone-700">
-                <span id="pub-summary-nights"></span>
-                <span id="pub-summary-calc" class="font-semibold"></span>
-              </div>
-              <div class="flex justify-between text-lg font-extrabold text-forest-800 pt-2 border-t border-forest-100">
-                <span>Total estimado</span>
-                <span id="pub-summary-total"></span>
-              </div>
-            </div>
-
-            <button id="pub-wa-submit" onclick="sendWhatsAppQuote()" disabled class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-stone-300 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl transition shadow-sm">
-              <i data-lucide="message-circle" class="w-5 h-5"></i> Consultar reserva por WhatsApp
-            </button>
-            <p class="text-[11px] text-stone-500 text-center">
-              La reserva se confirma únicamente una vez coordinada y abonada la seña por WhatsApp.
+    <!-- BANNER AZUL ARMENIO (estilo banner destacado de Onn Point) -->
+    <section id="complejo" class="max-w-6xl mx-auto px-4 py-8">
+      <div class="banner-blue-gradient rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/15 overflow-hidden relative">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-white border border-white/20">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amorange"></i> ESPACIOS DEL COMPLEJO
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight uppercase tracking-tight">
+              ¡PILETA 16×6 M, PARQUE Y PATIO DE JUEGOS!
+            </h2>
+            <p class="text-blue-100 text-sm sm:text-base max-w-xl">
+              Playa húmeda 6×6 m, profundidad 1,60 mts (no climatizada) con cerco perimetral y reposeras. Además: amplio espacio verde, sector de fogata, fútbol, tejo y fútbol tenis.
             </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="bg-white text-night-950 text-xs font-black px-3.5 py-2 rounded-xl shadow">Pileta con cerco</span>
+              <span class="bg-white text-night-950 text-xs font-black px-3.5 py-2 rounded-xl shadow">Fogata y parque</span>
+              <span class="bg-white text-night-950 text-xs font-black px-3.5 py-2 rounded-xl shadow">Fútbol · Tejo · Fútbol Tenis</span>
+            </div>
+            <div class="pt-2">
+              <a href="https://wa.me/5491164593377" target="_blank" class="inline-flex items-center gap-2 bg-amorange hover:bg-amorange-light text-night-950 font-black text-sm px-5 py-3 rounded-xl transition shadow-lg">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Consultar por WhatsApp
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-sm rotate-1 hover:rotate-0 transition duration-300">
+              <img src="img/pileta.jpg" onerror="this.src='https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=80'" alt="Pileta Complejo Los Armentinos" class="w-full h-64 sm:h-72 object-cover rounded-3xl border-4 border-white/80 shadow-2xl" />
+              <div class="absolute -bottom-3 -left-3 bg-amred text-white text-xs font-black px-4 py-2 rounded-2xl shadow-lg">
+                WiFi Starlink incluido
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Ubicación y Footer -->
-    <footer id="ubicacion" class="bg-stone-900 text-stone-300 py-12">
+    <!-- SECCIÓN CLARA: CALENDARIO INTERACTIVO Y COTIZADOR (estilo bloque blanco inferior de Onn Point) -->
+    <section id="calendario" class="bg-white text-slate-900 py-14 mt-6">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-block text-xs font-black uppercase tracking-widest text-amred mb-1">Disponibilidad en vivo</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-night-950">Elegí tus días en el calendario</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">
+            Tocá el día de entrada y el día de salida para ver el valor total al instante y enviar tu consulta por WhatsApp.
+          </p>
+        </div>
+
+        <!-- Selector de Cabaña -->
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+          <button id="pub-tab-tacuarita" onclick="setPublicCabin('tacuarita')" class="px-6 py-3 rounded-2xl font-black text-sm border-2 transition">
+            Cabaña Tacuarita (hasta 4)
+          </button>
+          <button id="pub-tab-gaviota" onclick="setPublicCabin('gaviota')" class="px-6 py-3 rounded-2xl font-black text-sm border-2 transition">
+            Cabaña Gaviota (hasta 7)
+          </button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Calendario Público -->
+          <div class="lg:col-span-7 bg-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <button onclick="changePublicMonth(-1)" class="p-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+              <h3 id="pub-cal-title" class="font-black text-lg capitalize text-night-950"></h3>
+              <button onclick="changePublicMonth(1)" class="p-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+            <div class="grid grid-cols-7 text-center text-xs font-extrabold text-slate-500 mb-2">
+              <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+            </div>
+            <div id="pub-cal-grid" class="grid grid-cols-7 gap-1.5"></div>
+            <div class="flex flex-wrap items-center gap-4 mt-5 pt-4 border-t border-slate-200 text-xs font-semibold text-slate-600">
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-white border border-slate-300"></span> Disponible</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amred/15 border border-amred/40"></span> Ocupado</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amblue"></span> Entrada / Salida</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amorange/30 border border-amorange"></span> Estadía</span>
+            </div>
+            <p id="pub-min-stay-note" class="mt-3 text-xs text-slate-700 bg-amorange/15 p-3.5 rounded-2xl border border-amorange/40"></p>
+          </div>
+
+          <!-- Cotizador WhatsApp -->
+          <div class="lg:col-span-5 bg-night-950 text-white rounded-3xl p-6 shadow-xl border border-white/10">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+              <div>
+                <div class="text-xs font-black uppercase tracking-wider text-amorange" id="quote-cabin-name">Cabaña Tacuarita</div>
+                <div class="text-3xl font-black text-white mt-0.5"><span id="quote-night-price">$65.000</span> <span class="text-sm font-normal text-slate-400">/ noche</span></div>
+              </div>
+              <button onclick="clearPublicSelection()" class="text-xs text-slate-400 hover:text-white underline">Limpiar</button>
+            </div>
+
+            <div class="mt-5 space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Día de Entrada</label>
+                  <input id="pub-checkin" type="date" onchange="onPublicDateInput()" class="w-full bg-night-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:ring-2 focus:ring-amorange outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Día de Salida</label>
+                  <input id="pub-checkout" type="date" onchange="onPublicDateInput()" class="w-full bg-night-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:ring-2 focus:ring-amorange outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Huéspedes</label>
+                  <select id="pub-guests" onchange="updatePublicQuote()" class="w-full bg-night-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:ring-2 focus:ring-amorange outline-none"></select>
+                </div>
+                <div class="flex items-end pb-2">
+                  <label class="flex items-center gap-2 text-sm text-slate-200 cursor-pointer select-none">
+                    <input id="pub-pets" type="checkbox" onchange="updatePublicQuote()" class="w-4 h-4 accent-amorange rounded" />
+                    <span>¿Traen mascota?</span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Tu nombre (opcional)</label>
+                <input id="pub-name" type="text" placeholder="Ej. Martín Gómez" class="w-full bg-night-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-amorange outline-none" />
+              </div>
+
+              <!-- Alertas de validación -->
+              <div id="pub-alert" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-semibold"></div>
+
+              <!-- Resumen de precio -->
+              <div id="pub-summary" class="hidden bg-night-900 border border-amorange/40 rounded-2xl p-4 space-y-1.5">
+                <div class="flex justify-between text-xs sm:text-sm text-slate-300">
+                  <span id="pub-summary-nights"></span>
+                  <span id="pub-summary-calc" class="font-semibold text-white"></span>
+                </div>
+                <div class="flex justify-between text-xl font-black text-amorange pt-2 border-t border-white/10">
+                  <span>Total estimado</span>
+                  <span id="pub-summary-total"></span>
+                </div>
+              </div>
+
+              <button id="pub-wa-submit" onclick="sendWhatsAppQuote()" disabled class="w-full flex items-center justify-center gap-2 bg-amred hover:bg-amred-dark disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-black py-3.5 rounded-2xl transition shadow-lg">
+                <i data-lucide="message-circle" class="w-5 h-5"></i> Consultar reserva por WhatsApp
+              </button>
+              <p class="text-[11px] text-slate-400 text-center">
+                La reserva no se cobra en esta web: se coordina y confirma con seña por WhatsApp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer y Ubicación -->
+    <footer id="ubicacion" class="bg-night-950 border-t border-white/10 text-slate-300 py-12">
       <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
-          <h3 class="text-white font-extrabold text-lg">Complejo Cabañas Los Armentinos</h3>
-          <p class="text-sm mt-1 flex items-center gap-1.5">
-            <i data-lucide="map-pin" class="w-4 h-4 text-gold-500"></i> Río Paraná 807, Vuelta de Obligado, Buenos Aires
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amred"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amblue-soft"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amorange"></span>
+            <h3 class="text-white font-black text-lg ml-1">Complejo Cabañas Los Armentinos</h3>
+          </div>
+          <p class="text-sm mt-2 flex items-center gap-1.5 text-slate-400">
+            <i data-lucide="map-pin" class="w-4 h-4 text-amorange"></i> Río Paraná 807, Vuelta de Obligado, Buenos Aires
           </p>
-          <p class="text-sm mt-1 flex items-center gap-1.5">
+          <p class="text-sm mt-1 flex items-center gap-1.5 text-slate-400">
             <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i> WhatsApp: +54 9 11 6459-3377
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3">
-          <a href="https://maps.google.com/?q=Rio+Parana+807,+Vuelta+de+Obligado,+Buenos+Aires" target="_blank" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+          <a href="https://maps.google.com/?q=Rio+Parana+807,+Vuelta+de+Obligado,+Buenos+Aires" target="_blank" class="inline-flex items-center gap-1.5 bg-amblue hover:bg-amblue-bright text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">
             <i data-lucide="navigation" class="w-4 h-4"></i> Abrir en Google Maps
           </a>
-          <button onclick="openAdminLogin()" class="inline-flex items-center gap-1.5 border border-stone-700 hover:border-stone-500 text-stone-400 hover:text-white text-xs font-medium px-3.5 py-2.5 rounded-xl transition">
+          <button onclick="openAdminLogin()" class="inline-flex items-center gap-1.5 border border-white/15 hover:border-amorange text-slate-400 hover:text-amorange text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
             <i data-lucide="lock" class="w-3.5 h-3.5"></i> Acceso Dueños
           </button>
         </div>
@@ -316,64 +428,64 @@
   </div>
 
   <!-- ===================== MODAL LOGIN ADMIN (PIN) ===================== -->
-  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-night-900 border border-white/15 text-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-extrabold text-lg text-stone-900">Panel de Dueños</h3>
-        <button onclick="closePinModal()" class="p-1.5 rounded-lg hover:bg-stone-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <h3 class="font-black text-lg text-white">Panel de Dueños</h3>
+        <button onclick="closePinModal()" class="p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <p class="text-sm text-stone-600 mb-4">Ingresá el PIN de acceso para ver y cargar reservas.</p>
-      <input id="pin-input" type="password" inputmode="numeric" placeholder="PIN (inicial: 1234)" onkeydown="if(event.key==='Enter') submitPin()" class="w-full border border-stone-300 rounded-xl px-4 py-3 text-center text-lg tracking-widest font-bold focus:ring-2 focus:ring-forest-700 outline-none" />
-      <p id="pin-error" class="hidden text-xs text-rose-600 font-semibold mt-2 text-center"></p>
-      <button onclick="submitPin()" class="mt-4 w-full bg-forest-700 hover:bg-forest-800 text-white font-bold py-3 rounded-xl transition">
+      <p class="text-sm text-slate-300 mb-4">Ingresá el PIN de acceso para ver y cargar reservas.</p>
+      <input id="pin-input" type="password" inputmode="numeric" placeholder="PIN (inicial: 1234)" onkeydown="if(event.key==='Enter') submitPin()" class="w-full bg-night-950 border border-white/20 text-white rounded-xl px-4 py-3 text-center text-lg tracking-widest font-bold focus:ring-2 focus:ring-amorange outline-none" />
+      <p id="pin-error" class="hidden text-xs text-rose-400 font-semibold mt-2 text-center"></p>
+      <button onclick="submitPin()" class="mt-4 w-full bg-amred hover:bg-amred-dark text-white font-bold py-3 rounded-xl transition">
         Ingresar
       </button>
     </div>
   </div>
 
   <!-- ===================== PANEL PRIVADO (DUEÑOS) ===================== -->
-  <div id="admin-view" class="hidden min-h-screen bg-stone-100">
-    <!-- Admin Header -->
-    <header class="sticky top-0 z-40 bg-forest-900 text-white shadow">
+  <div id="admin-view" class="hidden min-h-screen bg-slate-100 text-slate-900">
+    <div class="h-1 w-full tricolor-bar"></div>
+    <header class="sticky top-0 z-40 bg-night-950 text-white shadow">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gold-500 text-stone-950 flex items-center justify-center font-bold"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          <div class="w-9 h-9 rounded-xl bg-amorange text-night-950 flex items-center justify-center font-bold"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
           <div>
-            <div class="font-bold text-sm sm:text-base leading-tight">Control de Reservas — Los Armentinos</div>
-            <div id="sync-badge" class="text-[11px] text-emerald-300 flex items-center gap-1">● Conectado</div>
+            <div class="font-black text-sm sm:text-base leading-tight">Control de Reservas — Los Armentinos</div>
+            <div id="sync-badge" class="text-[11px] text-emerald-400 flex items-center gap-1">● Conectado</div>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="openReservationModal()" class="inline-flex items-center gap-1.5 bg-gold-500 hover:bg-gold-600 text-stone-950 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">
+          <button onclick="openReservationModal()" class="inline-flex items-center gap-1.5 bg-amred hover:bg-amred-dark text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition shadow">
             <i data-lucide="plus" class="w-4 h-4"></i> Nueva Reserva
           </button>
           <button onclick="refreshAdminData()" title="Actualizar" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
-          <button onclick="exitAdmin(false)" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl transition">Web pública</button>
-          <button onclick="exitAdmin(true)" title="Cerrar sesión" class="p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 transition"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+          <button onclick="exitAdmin(false)" class="text-xs font-semibold bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl transition">Web pública</button>
+          <button onclick="exitAdmin(true)" title="Cerrar sesión" class="p-2 rounded-xl bg-amred/25 hover:bg-amred/50 text-rose-200 transition"><i data-lucide="log-out" class="w-4 h-4"></i></button>
         </div>
       </div>
       <!-- Admin Tabs -->
-      <div class="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-white/10 text-xs sm:text-sm font-semibold">
-        <button id="atab-calendar" onclick="setAdminTab('calendar')" class="px-4 py-3 border-b-2 border-gold-500 text-white whitespace-nowrap">Calendario</button>
-        <button id="atab-list" onclick="setAdminTab('list')" class="px-4 py-3 border-b-2 border-transparent text-stone-300 hover:text-white whitespace-nowrap">Reservas</button>
-        <button id="atab-metrics" onclick="setAdminTab('metrics')" class="px-4 py-3 border-b-2 border-transparent text-stone-300 hover:text-white whitespace-nowrap">Resumen y Métricas</button>
-        <button id="atab-settings" onclick="setAdminTab('settings')" class="px-4 py-3 border-b-2 border-transparent text-stone-300 hover:text-white whitespace-nowrap">Precios y Reglas</button>
+      <div class="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-white/10 text-xs sm:text-sm font-bold">
+        <button id="atab-calendar" onclick="setAdminTab('calendar')" class="px-4 py-3 border-b-2 border-amorange text-white whitespace-nowrap">Calendario</button>
+        <button id="atab-list" onclick="setAdminTab('list')" class="px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">Reservas</button>
+        <button id="atab-metrics" onclick="setAdminTab('metrics')" class="px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">Resumen y Métricas</button>
+        <button id="atab-settings" onclick="setAdminTab('settings')" class="px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">Precios y Reglas</button>
       </div>
     </header>
 
     <main class="max-w-7xl mx-auto px-4 py-6">
       <!-- TAB 1: CALENDARIO ADMIN -->
       <section id="asec-calendar">
-        <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div class="flex items-center gap-2">
-              <button onclick="changeAdminMonth(-1)" class="p-2 rounded-xl border border-stone-200 hover:bg-stone-100"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-              <h2 id="admin-cal-title" class="font-extrabold text-lg capitalize min-w-[160px] text-center"></h2>
-              <button onclick="changeAdminMonth(1)" class="p-2 rounded-xl border border-stone-200 hover:bg-stone-100"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-              <button onclick="goAdminToday()" class="text-xs font-bold px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200">Hoy</button>
+              <button onclick="changeAdminMonth(-1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <h2 id="admin-cal-title" class="font-black text-lg capitalize min-w-[160px] text-center"></h2>
+              <button onclick="changeAdminMonth(1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              <button onclick="goAdminToday()" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200">Hoy</button>
             </div>
             <div class="flex items-center gap-2 text-xs">
-              <select id="admin-cal-filter" onchange="renderAdminCalendar()" class="border border-stone-300 rounded-xl px-3 py-2 bg-white font-semibold">
+              <select id="admin-cal-filter" onchange="renderAdminCalendar()" class="border border-slate-300 rounded-xl px-3 py-2 bg-white font-bold">
                 <option value="all">Todas las cabañas</option>
                 <option value="tacuarita">Solo Tacuarita</option>
                 <option value="gaviota">Solo Gaviota</option>
@@ -381,17 +493,17 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-3 text-xs mb-4 text-stone-600">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600"></span> Tacuarita</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-600"></span> Gaviota</span>
-            <span class="text-stone-400">|</span>
+          <div class="flex flex-wrap gap-3 text-xs mb-4 text-slate-600 font-medium">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amblue"></span> Tacuarita</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amorange"></span> Gaviota</span>
+            <span class="text-slate-300">|</span>
             <span>● Confirmada</span>
             <span>✓ Pagada 100%</span>
             <span>◷ Seña pendiente</span>
             <span>✕ Cancelada</span>
           </div>
 
-          <div class="grid grid-cols-7 text-center text-xs font-bold text-stone-500 mb-1">
+          <div class="grid grid-cols-7 text-center text-xs font-bold text-slate-500 mb-1">
             <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
           </div>
           <div id="admin-cal-grid" class="grid grid-cols-7 gap-1"></div>
@@ -400,15 +512,15 @@
 
       <!-- TAB 2: LISTADO DE RESERVAS -->
       <section id="asec-list" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-stone-200 p-4 flex flex-wrap gap-3 items-center justify-between">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap gap-3 items-center justify-between">
           <div class="flex flex-wrap gap-2 flex-1">
-            <input id="list-search" type="text" oninput="renderAdminList()" placeholder="Buscar cliente, DNI o responsable..." class="border border-stone-300 rounded-xl px-3.5 py-2 text-sm flex-1 min-w-[200px] outline-none focus:ring-2 focus:ring-forest-700" />
-            <select id="list-cabin" onchange="renderAdminList()" class="border border-stone-300 rounded-xl px-3 py-2 text-sm bg-white">
+            <input id="list-search" type="text" oninput="renderAdminList()" placeholder="Buscar cliente, DNI o responsable..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm flex-1 min-w-[200px] outline-none focus:ring-2 focus:ring-amblue" />
+            <select id="list-cabin" onchange="renderAdminList()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
               <option value="all">Todas las cabañas</option>
               <option value="tacuarita">Tacuarita</option>
               <option value="gaviota">Gaviota</option>
             </select>
-            <select id="list-status" onchange="renderAdminList()" class="border border-stone-300 rounded-xl px-3 py-2 text-sm bg-white">
+            <select id="list-status" onchange="renderAdminList()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
               <option value="all">Todos los estados</option>
               <option value="confirmada">Confirmada</option>
               <option value="pagada">Pagada al 100%</option>
@@ -416,7 +528,7 @@
               <option value="cancelada">Cancelada</option>
             </select>
           </div>
-          <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 bg-stone-800 hover:bg-stone-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+          <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 bg-night-950 hover:bg-night-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
             <i data-lucide="download" class="w-4 h-4"></i> Exportar Excel (CSV)
           </button>
         </div>
@@ -425,71 +537,71 @@
 
       <!-- TAB 3: RESUMEN Y MÉTRICAS -->
       <section id="asec-metrics" class="hidden space-y-6">
-        <div class="bg-white rounded-2xl border border-stone-200 p-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 class="font-extrabold text-stone-900">Resumen Financiero y de Gestión</h2>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-black text-slate-900">Resumen Financiero y de Gestión</h2>
           <div class="flex items-center gap-2">
-            <label class="text-xs font-bold text-stone-600">Mes:</label>
-            <input id="metrics-month" type="month" onchange="renderAdminMetrics()" class="border border-stone-300 rounded-xl px-3 py-1.5 text-sm" />
-            <button onclick="document.getElementById('metrics-month').value=''; renderAdminMetrics();" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200">Todo</button>
+            <label class="text-xs font-bold text-slate-600">Mes:</label>
+            <input id="metrics-month" type="month" onchange="renderAdminMetrics()" class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm" />
+            <button onclick="document.getElementById('metrics-month').value=''; renderAdminMetrics();" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200">Todo</button>
           </div>
         </div>
 
         <div id="metrics-kpis" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-white rounded-2xl border border-stone-200 p-5">
-            <h3 class="font-extrabold text-stone-900 mb-4">Desglose por Cabaña</h3>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <h3 class="font-black text-slate-900 mb-4">Desglose por Cabaña</h3>
             <div id="metrics-cabins" class="space-y-3"></div>
           </div>
-          <div class="bg-white rounded-2xl border border-stone-200 p-5">
-            <h3 class="font-extrabold text-stone-900 mb-4">Reservas Concretadas por Responsable</h3>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <h3 class="font-black text-slate-900 mb-4">Reservas Concretadas por Responsable</h3>
             <div id="metrics-sellers" class="space-y-3"></div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: CONFIGURACIÓN (PRECIOS, REGLAS, PIN) -->
+      <!-- TAB 4: CONFIGURACIÓN -->
       <section id="asec-settings" class="hidden">
-        <div class="bg-white rounded-2xl border border-stone-200 p-6 max-w-2xl space-y-5 shadow-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 max-w-2xl space-y-5 shadow-sm">
           <div>
-            <h2 class="font-extrabold text-lg text-stone-900">Precios y Reglas de la Web Pública</h2>
-            <p class="text-xs text-stone-500 mt-1">Los cambios se reflejan automáticamente para todos los clientes y dueños.</p>
+            <h2 class="font-black text-lg text-slate-900">Precios y Reglas de la Web Pública</h2>
+            <p class="text-xs text-slate-500 mt-1">Los cambios se reflejan automáticamente para todos los clientes y dueños.</p>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-stone-700 mb-1">Precio por noche — Tacuarita ($)</label>
-              <input id="set-price-tacuarita" type="number" min="0" step="1000" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Precio por noche — Tacuarita ($)</label>
+              <input id="set-price-tacuarita" type="number" min="0" step="1000" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-stone-700 mb-1">Precio por noche — Gaviota ($)</label>
-              <input id="set-price-gaviota" type="number" min="0" step="1000" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Precio por noche — Gaviota ($)</label>
+              <input id="set-price-gaviota" type="number" min="0" step="1000" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold" />
             </div>
           </div>
 
           <div class="grid sm:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-bold text-stone-700 mb-1">Mín. noches (Lun–Vie)</label>
-              <input id="set-min-nights" type="number" min="1" max="14" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm" />
-              <span class="text-[11px] text-stone-500">3 noches = 4 días (ej. Lun a Jue)</span>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mín. noches (Lun–Vie)</label>
+              <input id="set-min-nights" type="number" min="1" max="14" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
+              <span class="text-[11px] text-slate-500">3 noches = 4 días (ej. Lun a Jue)</span>
             </div>
             <div>
-              <label class="block text-xs font-bold text-stone-700 mb-1">Hora Check-In</label>
-              <input id="set-checkin-time" type="time" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hora Check-In</label>
+              <input id="set-checkin-time" type="time" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-stone-700 mb-1">Hora Check-Out</label>
-              <input id="set-checkout-time" type="time" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hora Check-Out</label>
+              <input id="set-checkout-time" type="time" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
           </div>
 
-          <div class="pt-4 border-t border-stone-100">
-            <label class="block text-xs font-bold text-stone-700 mb-1">Cambiar PIN de Dueños (opcional, mínimo 4 dígitos)</label>
-            <input id="set-new-pin" type="password" inputmode="numeric" placeholder="Dejar vacío para mantener el PIN actual" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm" />
+          <div class="pt-4 border-t border-slate-100">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Cambiar PIN de Dueños (opcional, mínimo 4 dígitos)</label>
+            <input id="set-new-pin" type="password" inputmode="numeric" placeholder="Dejar vacío para mantener el PIN actual" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
 
           <div class="flex items-center gap-3">
-            <button onclick="saveSettings()" class="bg-forest-700 hover:bg-forest-800 text-white font-bold px-6 py-3 rounded-xl transition">Guardar cambios</button>
+            <button onclick="saveSettings()" class="bg-amblue hover:bg-amblue-bright text-white font-bold px-6 py-3 rounded-xl transition">Guardar cambios</button>
             <span id="settings-saved-msg" class="hidden text-sm font-bold text-emerald-700">✓ Guardado correctamente</span>
           </div>
         </div>
@@ -498,30 +610,28 @@
   </div>
 
   <!-- ===================== MODAL CREAR / EDITAR RESERVA ===================== -->
-  <div id="res-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+  <div id="res-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto text-slate-900">
     <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl my-8 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-stone-200">
-        <h3 id="res-modal-title" class="font-extrabold text-lg text-stone-900">Nueva Reserva</h3>
-        <button onclick="closeReservationModal()" class="p-1.5 rounded-lg hover:bg-stone-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 id="res-modal-title" class="font-black text-lg text-slate-900">Nueva Reserva</h3>
+        <button onclick="closeReservationModal()" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
       <form id="res-form" onsubmit="saveReservation(event)" class="mt-4 space-y-4">
         <input type="hidden" id="f-id" />
-
-        <!-- Alertas de capacidad y superposición -->
         <div id="f-warning-box" class="hidden space-y-2"></div>
 
         <div class="grid sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Cabaña *</label>
-            <select id="f-cabin" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold" required>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Cabaña *</label>
+            <select id="f-cabin" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold" required>
               <option value="tacuarita">Tacuarita (máx. 4)</option>
               <option value="gaviota">Gaviota (máx. 7)</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Estado *</label>
-            <select id="f-status" onchange="checkFormWarnings()" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold" required>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Estado *</label>
+            <select id="f-status" onchange="checkFormWarnings()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold" required>
               <option value="confirmada">Confirmada</option>
               <option value="pagada">Pagada al 100%</option>
               <option value="pendiente">Seña pendiente</option>
@@ -529,64 +639,64 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Concretada por (Dueño) *</label>
-            <input id="f-seller" type="text" placeholder="Ej. Leo, Vaghinak..." class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" required />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Concretada por (Dueño) *</label>
+            <input id="f-seller" type="text" placeholder="Ej. Leo, Vaghinak..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
           </div>
         </div>
 
         <div class="grid sm:grid-cols-3 gap-3">
-          <div class="sm:col-span-1">
-            <label class="block text-xs font-bold text-stone-600 mb-1">Cliente (Nombre y Apellido) *</label>
-            <input id="f-client" type="text" placeholder="Ej. Juan Pérez" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" required />
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Cliente (Nombre y Apellido) *</label>
+            <input id="f-client" type="text" placeholder="Ej. Juan Pérez" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">DNI</label>
-            <input id="f-dni" type="text" placeholder="Ej. 38.456.789" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">DNI</label>
+            <input id="f-dni" type="text" placeholder="Ej. 38.456.789" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Teléfono (WhatsApp) *</label>
-            <input id="f-phone" type="tel" placeholder="Ej. 11 5555-4444" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" required />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Teléfono (WhatsApp) *</label>
+            <input id="f-phone" type="tel" placeholder="Ej. 11 5555-4444" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
           </div>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Día Entrada *</label>
-            <input id="f-checkin" type="date" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" required />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Día Entrada *</label>
+            <input id="f-checkin" type="date" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Hora Entrada</label>
-            <input id="f-checkin-time" type="time" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Hora Entrada</label>
+            <input id="f-checkin-time" type="time" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Día Salida *</label>
-            <input id="f-checkout" type="date" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" required />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Día Salida *</label>
+            <input id="f-checkout" type="date" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Hora Salida</label>
-            <input id="f-checkout-time" type="time" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Hora Salida</label>
+            <input id="f-checkout-time" type="time" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
           </div>
         </div>
 
-        <div class="grid sm:grid-cols-4 gap-3 items-end bg-sand-50 p-3.5 rounded-2xl border border-sand-200">
+        <div class="grid sm:grid-cols-4 gap-3 items-end bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
           <div>
             <div class="flex items-center justify-between mb-1">
-              <label class="text-xs font-bold text-stone-600">Precio Total ($) *</label>
-              <button type="button" onclick="autoSuggestPrice(true)" class="text-[10px] text-forest-700 font-bold underline">Calcular</button>
+              <label class="text-xs font-bold text-slate-600">Precio Total ($) *</label>
+              <button type="button" onclick="autoSuggestPrice(true)" class="text-[10px] text-amblue font-bold underline">Calcular</button>
             </div>
-            <input id="f-total" type="number" min="0" oninput="updateFormBalance()" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm font-bold bg-white" required />
+            <input id="f-total" type="number" min="0" oninput="updateFormBalance()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white" required />
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Seña / Pagado ($)</label>
-            <input id="f-deposit" type="number" min="0" value="0" oninput="updateFormBalance()" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm font-bold bg-white" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Seña / Pagado ($)</label>
+            <input id="f-deposit" type="number" min="0" value="0" oninput="updateFormBalance()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Falta Pagar ($)</label>
-            <div id="f-balance-display" class="w-full bg-stone-200/70 rounded-xl px-3 py-2 text-sm font-extrabold text-stone-900">$0</div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Falta Pagar ($)</label>
+            <div id="f-balance-display" class="w-full bg-slate-200/70 rounded-xl px-3 py-2 text-sm font-black text-slate-900">$0</div>
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Medio de Pago</label>
-            <select id="f-payment" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm bg-white">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Medio de Pago</label>
+            <select id="f-payment" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
               <option value="Transferencia">Transferencia</option>
               <option value="Efectivo">Efectivo</option>
               <option value="Mercado Pago">Mercado Pago</option>
@@ -598,29 +708,29 @@
 
         <div class="grid sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Cant. Huéspedes *</label>
-            <input id="f-guests" type="number" min="1" max="15" value="2" oninput="checkFormWarnings()" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" required />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Cant. Huéspedes *</label>
+            <input id="f-guests" type="number" min="1" max="15" value="2" oninput="checkFormWarnings()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">¿Traen Mascotas?</label>
-            <select id="f-pets" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm bg-white">
+            <label class="block text-xs font-bold text-slate-600 mb-1">¿Traen Mascotas?</label>
+            <select id="f-pets" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
               <option value="No">No</option>
               <option value="Sí">Sí (autorizado)</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-600 mb-1">Observaciones</label>
-            <input id="f-notes" type="text" placeholder="Ej. Llega tarde, paga saldo en efectivo..." class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Observaciones</label>
+            <input id="f-notes" type="text" placeholder="Ej. Llega tarde, paga saldo en efectivo..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-200">
-          <button id="f-delete-btn" type="button" onclick="deleteCurrentReservation()" class="hidden text-xs font-bold text-rose-600 hover:bg-rose-50 px-3.5 py-2.5 rounded-xl transition">
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+          <button id="f-delete-btn" type="button" onclick="deleteCurrentReservation()" class="hidden text-xs font-bold text-amred hover:bg-rose-50 px-3.5 py-2.5 rounded-xl transition">
             Eliminar reserva
           </button>
           <div class="flex items-center gap-2 ml-auto">
-            <button type="button" onclick="closeReservationModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">Cancelar</button>
-            <button type="submit" class="bg-forest-700 hover:bg-forest-800 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition shadow">Guardar Reserva</button>
+            <button type="button" onclick="closeReservationModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
+            <button type="submit" class="bg-amblue hover:bg-amblue-bright text-white font-bold px-6 py-2.5 rounded-xl text-sm transition shadow">Guardar Reserva</button>
           </div>
         </div>
       </form>
@@ -630,15 +740,15 @@
   <!-- ===================== LÓGICA JAVASCRIPT ===================== -->
   <script>
     const CABINS = {
-      tacuarita: { name: "Cabaña Tacuarita", maxGuests: 4, colorBg: "bg-emerald-600", badge: "bg-emerald-100 text-emerald-800" },
-      gaviota: { name: "Cabaña Gaviota", maxGuests: 7, colorBg: "bg-amber-600", badge: "bg-amber-100 text-amber-800" }
+      tacuarita: { name: "Cabaña Tacuarita", maxGuests: 4, colorBg: "bg-amblue text-white", badge: "bg-blue-100 text-blue-900" },
+      gaviota: { name: "Cabaña Gaviota", maxGuests: 7, colorBg: "bg-amorange text-night-950", badge: "bg-amber-100 text-amber-900" }
     };
 
     const STATUS_META = {
       confirmada: { label: "Confirmada", icon: "●", cls: "bg-sky-100 text-sky-800" },
       pagada: { label: "Pagada 100%", icon: "✓", cls: "bg-emerald-100 text-emerald-800" },
       pendiente: { label: "Seña pendiente", icon: "◷", cls: "bg-amber-100 text-amber-800" },
-      cancelada: { label: "Cancelada", icon: "✕", cls: "bg-stone-200 text-stone-600 line-through" }
+      cancelada: { label: "Cancelada", icon: "✕", cls: "bg-slate-200 text-slate-600 line-through" }
     };
 
     const DEFAULT_LOCAL_DB = {
@@ -667,7 +777,6 @@
       adminTab: "calendar"
     };
 
-    // --- Helpers de fecha y formato ---
     const fmtMoney = (n) => "$" + (Number(n) || 0).toLocaleString("es-AR");
     const toISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const parseISO = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -683,7 +792,6 @@
     }
     function setLocalDB(db) { localStorage.setItem("armentinos_local_db", JSON.stringify(db)); }
 
-    // --- Comunicación con Netlify Blobs API (con fallback local) ---
     async function loadPublicData() {
       try {
         const res = await fetch("/api/data");
@@ -768,7 +876,7 @@
     // ===================== VISTA PÚBLICA =====================
     function selectCabinAndScroll(cabin) {
       setPublicCabin(cabin);
-      document.getElementById("disponibilidad").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("calendario").scrollIntoView({ behavior: "smooth" });
     }
 
     function setPublicCabin(cabin) {
@@ -798,16 +906,15 @@
       const isTac = state.publicCabin === "tacuarita";
       const tBtn = document.getElementById("pub-tab-tacuarita");
       const gBtn = document.getElementById("pub-tab-gaviota");
-      tBtn.className = `px-5 py-3 rounded-2xl font-bold text-sm border-2 transition ${isTac ? "bg-forest-700 text-white border-forest-700 shadow" : "bg-white text-stone-700 border-stone-200 hover:border-forest-700"}`;
-      gBtn.className = `px-5 py-3 rounded-2xl font-bold text-sm border-2 transition ${!isTac ? "bg-forest-700 text-white border-forest-700 shadow" : "bg-white text-stone-700 border-stone-200 hover:border-forest-700"}`;
+      tBtn.className = `px-6 py-3 rounded-2xl font-black text-sm border-2 transition ${isTac ? "bg-amblue text-white border-amblue shadow-lg shadow-amblue/25" : "bg-white text-slate-700 border-slate-200 hover:border-amblue"}`;
+      gBtn.className = `px-6 py-3 rounded-2xl font-black text-sm border-2 transition ${!isTac ? "bg-amblue text-white border-amblue shadow-lg shadow-amblue/25" : "bg-white text-slate-700 border-slate-200 hover:border-amblue"}`;
 
       document.getElementById("quote-cabin-name").textContent = CABINS[state.publicCabin].name;
       document.getElementById("quote-night-price").textContent = fmtMoney(state.settings.prices[state.publicCabin]);
 
       const minN = state.settings.minWeekdayNights || 3;
-      document.getElementById("pub-min-stay-note").innerHTML = `<strong>Regla de estadía:</strong> Si ingresás de lunes a viernes el mínimo es de <strong>${minN} noches (${minN + 1} días, ej. lun a jue)</strong>. Fines de semana (sábado o domingo) sin mínimo de noches.`;
+      document.getElementById("pub-min-stay-note").innerHTML = `<strong>Regla de estadía:</strong> Si ingresás de lunes a viernes el mínimo es de <strong>${minN} noches (${minN + 1} días, ej. lun a jue)</strong>. Sábado y domingo podés reservar desde 1 noche.`;
 
-      // Guest dropdown
       const gSel = document.getElementById("pub-guests");
       const prevG = Number(gSel.value) || 2;
       const maxG = CABINS[state.publicCabin].maxGuests;
@@ -827,7 +934,6 @@
     }
 
     function isDayBooked(cabin, iso) {
-      // A day is occupied if checkIn <= iso < checkOut
       return state.bookedRanges.some((r) => r.cabin === cabin && iso >= r.checkIn && iso < r.checkOut);
     }
 
@@ -846,16 +952,14 @@
       document.getElementById("pub-cal-title").textContent = state.publicMonth.toLocaleDateString("es-AR", { month: "long", year: "numeric" });
 
       const firstDay = new Date(y, m, 1);
-      const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+      const startOffset = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(y, m + 1, 0).getDate();
       const today = todayISO();
 
       const grid = document.getElementById("pub-cal-grid");
       grid.innerHTML = "";
 
-      for (let i = 0; i < startOffset; i++) {
-        grid.innerHTML += `<div></div>`;
-      }
+      for (let i = 0; i < startOffset; i++) grid.innerHTML += `<div></div>`;
 
       for (let day = 1; day <= daysInMonth; day++) {
         const iso = toISO(new Date(y, m, day));
@@ -865,28 +969,27 @@
         const isEnd = state.publicCheckOut === iso;
         const inRange = state.publicCheckIn && state.publicCheckOut && iso > state.publicCheckIn && iso < state.publicCheckOut;
 
-        let cls = "cal-day rounded-xl text-sm font-semibold flex flex-col items-center justify-center border transition ";
+        let cls = "cal-day rounded-xl text-sm font-bold flex flex-col items-center justify-center border transition ";
         let disabled = false;
 
         if (isStart || isEnd) {
-          cls += "bg-forest-700 text-white border-forest-700 shadow";
+          cls += "bg-amblue text-white border-amblue shadow-md";
         } else if (inRange) {
-          cls += "bg-forest-100 text-forest-900 border-forest-200";
+          cls += "bg-amorange/25 text-night-950 border-amorange";
         } else if (booked) {
-          cls += "bg-rose-50 text-rose-400 border-rose-200 line-through cursor-not-allowed";
+          cls += "bg-amred/10 text-amred/60 border-amred/25 line-through cursor-not-allowed";
           disabled = true;
         } else if (isPast) {
-          cls += "bg-stone-50 text-stone-300 border-stone-100 cursor-not-allowed";
+          cls += "bg-slate-100 text-slate-300 border-slate-100 cursor-not-allowed";
           disabled = true;
         } else {
-          cls += "bg-emerald-50/50 hover:bg-emerald-100 text-stone-800 border-emerald-200 cursor-pointer";
+          cls += "bg-white hover:bg-blue-50 hover:border-amblue text-slate-800 border-slate-200 cursor-pointer";
         }
 
-        // Allow clicking a booked day ONLY as check-out if checkIn is already selected and it's after checkIn
         const canSelectAsCheckout = booked && state.publicCheckIn && !state.publicCheckOut && iso > state.publicCheckIn && !rangeHasBooking(state.publicCabin, state.publicCheckIn, iso);
         if (canSelectAsCheckout) {
           disabled = false;
-          cls = "cal-day rounded-xl text-sm font-semibold flex flex-col items-center justify-center border transition bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300 cursor-pointer";
+          cls = "cal-day rounded-xl text-sm font-bold flex flex-col items-center justify-center border transition bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-400 cursor-pointer";
         }
 
         const btn = document.createElement("button");
@@ -944,16 +1047,13 @@
         return;
       }
 
-      // Regla de estadía mínima:
-      // Si ingresa de Lunes (1) a Viernes (5): mínimo minWeekdayNights noches (default 3 noches = 4 días, ej. Lun a Jue).
-      // Si ingresa Sábado (6) o Domingo (0): permitido desde 1 noche.
-      const checkInDay = parseISO(state.publicCheckIn).getDay(); // 0=Dom, 1=Lun .. 5=Vie, 6=Sab
+      const checkInDay = parseISO(state.publicCheckIn).getDay();
       const isWeekdayCheckIn = checkInDay >= 1 && checkInDay <= 5;
       const minNights = state.settings.minWeekdayNights || 3;
 
       if (isWeekdayCheckIn && nights < minNights) {
         showPublicAlert(
-          `Para ingresos de lunes a viernes el mínimo es de ${minNights} noches (${minNights + 1} días, por ejemplo de lunes a jueves). Para fines de semana (sábado/domingo) podés reservar desde 1 noche.`,
+          `Para ingresos de lunes a viernes el mínimo es de ${minNights} noches (${minNights + 1} días, ej. lunes a jueves). Para sábado o domingo podés reservar desde 1 noche.`,
           "warn"
         );
         return;
@@ -973,7 +1073,7 @@
     function showPublicAlert(msg, type) {
       const box = document.getElementById("pub-alert");
       box.textContent = msg;
-      box.className = `p-3.5 rounded-xl text-sm font-medium ${type === "error" ? "bg-rose-50 text-rose-800 border border-rose-200" : "bg-amber-50 text-amber-900 border border-amber-200"}`;
+      box.className = `p-3.5 rounded-2xl text-xs sm:text-sm font-semibold ${type === "error" ? "bg-amred/20 text-rose-200 border border-amred/50" : "bg-amorange/20 text-amber-200 border border-amorange/50"}`;
       box.classList.remove("hidden");
     }
 
@@ -1063,8 +1163,8 @@
         document.getElementById(`asec-${t}`).classList.toggle("hidden", t !== tab);
         const btn = document.getElementById(`atab-${t}`);
         btn.className = t === tab
-          ? "px-4 py-3 border-b-2 border-gold-500 text-white whitespace-nowrap"
-          : "px-4 py-3 border-b-2 border-transparent text-stone-300 hover:text-white whitespace-nowrap";
+          ? "px-4 py-3 border-b-2 border-amorange text-white whitespace-nowrap"
+          : "px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap";
       });
       renderCurrentAdminTab();
     }
@@ -1076,7 +1176,6 @@
       if (state.adminTab === "settings") renderAdminSettings();
     }
 
-    // --- Admin Calendar ---
     function changeAdminMonth(delta) {
       state.adminMonth = new Date(state.adminMonth.getFullYear(), state.adminMonth.getMonth() + delta, 1);
       renderAdminCalendar();
@@ -1099,7 +1198,7 @@
 
       const grid = document.getElementById("admin-cal-grid");
       grid.innerHTML = "";
-      for (let i = 0; i < startOffset; i++) grid.innerHTML += `<div class="bg-stone-50 rounded-xl"></div>`;
+      for (let i = 0; i < startOffset; i++) grid.innerHTML += `<div class="bg-slate-50 rounded-xl"></div>`;
 
       for (let day = 1; day <= daysInMonth; day++) {
         const iso = toISO(new Date(y, m, day));
@@ -1109,10 +1208,10 @@
         });
 
         const cell = document.createElement("div");
-        cell.className = `admin-cal-day border rounded-xl p-1 sm:p-1.5 flex flex-col gap-1 transition cursor-pointer hover:bg-stone-50 ${iso === today ? "border-forest-700 bg-forest-50/40" : "border-stone-200 bg-white"}`;
+        cell.className = `admin-cal-day border rounded-xl p-1 sm:p-1.5 flex flex-col gap-1 transition cursor-pointer hover:bg-slate-50 ${iso === today ? "border-amblue bg-blue-50/40" : "border-slate-200 bg-white"}`;
         cell.onclick = (e) => { if (e.target === cell || e.target.dataset.daynum) openReservationModal(null, iso); };
 
-        cell.innerHTML = `<div data-daynum="1" class="text-[11px] font-bold ${iso === today ? "text-forest-700" : "text-stone-500"}">${day}</div>`;
+        cell.innerHTML = `<div data-daynum="1" class="text-[11px] font-bold ${iso === today ? "text-amblue" : "text-slate-500"}">${day}</div>`;
 
         dayRes.forEach((r) => {
           const st = STATUS_META[r.status] || STATUS_META.confirmada;
@@ -1120,7 +1219,7 @@
           const pill = document.createElement("button");
           pill.type = "button";
           pill.onclick = (e) => { e.stopPropagation(); openReservationModal(r); };
-          pill.className = `w-full text-left text-[10px] sm:text-[11px] font-semibold px-1.5 py-0.5 rounded-md truncate text-white ${isCancelled ? "bg-stone-400 line-through" : CABINS[r.cabin].colorBg}`;
+          pill.className = `w-full text-left text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded-md truncate ${isCancelled ? "bg-slate-400 text-white line-through" : CABINS[r.cabin].colorBg}`;
           pill.title = `${CABINS[r.cabin].name} — ${r.client} (${st.label})`;
           pill.textContent = `${st.icon} ${r.client}`;
           cell.appendChild(pill);
@@ -1130,7 +1229,6 @@
       }
     }
 
-    // --- Admin List ---
     function renderAdminList() {
       const q = document.getElementById("list-search").value.toLowerCase().trim();
       const cabin = document.getElementById("list-cabin").value;
@@ -1150,7 +1248,7 @@
 
       const cont = document.getElementById("admin-list-container");
       if (!filtered.length) {
-        cont.innerHTML = `<div class="bg-white rounded-2xl border border-stone-200 p-10 text-center text-stone-500 text-sm">No hay reservas cargadas con esos filtros.</div>`;
+        cont.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">No hay reservas cargadas con esos filtros.</div>`;
         return;
       }
 
@@ -1160,32 +1258,32 @@
         const cleanPhone = (r.phone || "").replace(/\D/g, "");
         const waLink = cleanPhone ? `https://wa.me/${cleanPhone.startsWith("54") ? cleanPhone : "549" + cleanPhone}` : "";
         return `
-          <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${CABINS[r.cabin].badge}">${CABINS[r.cabin].name}</span>
                 <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${st.cls}">${st.icon} ${st.label}</span>
-                <span class="text-xs text-stone-500">Concretó: <strong class="text-stone-800">${r.seller || "-"}</strong></span>
+                <span class="text-xs text-slate-500">Concretó: <strong class="text-slate-800">${r.seller || "-"}</strong></span>
               </div>
-              <div class="font-extrabold text-stone-900 text-base">${r.client} ${r.dni ? `<span class="text-xs font-normal text-stone-500">· DNI ${r.dni}</span>` : ""}</div>
-              <div class="text-xs text-stone-600 flex flex-wrap gap-x-4 gap-y-1">
+              <div class="font-black text-slate-900 text-base">${r.client} ${r.dni ? `<span class="text-xs font-normal text-slate-500">· DNI ${r.dni}</span>` : ""}</div>
+              <div class="text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
                 <span>📅 <strong>${fmtDateAR(r.checkIn)}</strong> (${r.checkInTime || "14:00"}) → <strong>${fmtDateAR(r.checkOut)}</strong> (${r.checkOutTime || "10:00"})</span>
                 <span>👥 ${r.guests} pers.</span>
                 <span>💳 ${r.paymentMethod || "-"}</span>
                 ${r.pets === "Sí" ? `<span>🐾 Con mascota</span>` : ""}
               </div>
-              ${r.notes ? `<div class="text-xs text-stone-500 italic">Nota: ${r.notes}</div>` : ""}
+              ${r.notes ? `<div class="text-xs text-slate-500 italic">Nota: ${r.notes}</div>` : ""}
             </div>
-            <div class="flex flex-wrap md:flex-col items-end justify-between gap-2 border-t md:border-t-0 pt-3 md:pt-0 border-stone-100">
+            <div class="flex flex-wrap md:flex-col items-end justify-between gap-2 border-t md:border-t-0 pt-3 md:pt-0 border-slate-100">
               <div class="text-right">
-                <div class="text-xs text-stone-500">Total: <strong class="text-stone-900">${fmtMoney(r.total)}</strong> · Seña: <strong class="text-emerald-700">${fmtMoney(r.deposit)}</strong></div>
-                <div class="text-sm font-extrabold ${balance > 0 ? "text-rose-700" : "text-emerald-700"}">
+                <div class="text-xs text-slate-500">Total: <strong class="text-slate-900">${fmtMoney(r.total)}</strong> · Seña: <strong class="text-emerald-700">${fmtMoney(r.deposit)}</strong></div>
+                <div class="text-sm font-black ${balance > 0 ? "text-amred" : "text-emerald-700"}">
                   ${balance > 0 ? `Falta pagar: ${fmtMoney(balance)}` : "Saldado 100%"}
                 </div>
               </div>
               <div class="flex items-center gap-2">
                 ${waLink ? `<a href="${waLink}" target="_blank" class="text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl">WhatsApp</a>` : ""}
-                <button onclick='openReservationModal(${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-800 px-3 py-1.5 rounded-xl">Editar</button>
+                <button onclick='openReservationModal(${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl">Editar</button>
               </div>
             </div>
           </div>
@@ -1208,9 +1306,8 @@
       a.click();
     }
 
-    // --- Admin Metrics ---
     function renderAdminMetrics() {
-      const monthFilter = document.getElementById("metrics-month").value; // YYYY-MM
+      const monthFilter = document.getElementById("metrics-month").value;
       const active = state.reservations.filter((r) => r.status !== "cancelada" && (!monthFilter || (r.checkIn || "").startsWith(monthFilter)));
 
       const totalBilled = active.reduce((s, r) => s + (Number(r.total) || 0), 0);
@@ -1218,25 +1315,23 @@
       const totalPending = Math.max(0, totalBilled - totalCollected);
 
       document.getElementById("metrics-kpis").innerHTML = `
-        <div class="bg-white p-5 rounded-2xl border border-stone-200"><div class="text-xs font-bold text-stone-500">Reservas Activas</div><div class="text-2xl font-extrabold text-stone-900 mt-1">${active.length}</div></div>
-        <div class="bg-white p-5 rounded-2xl border border-stone-200"><div class="text-xs font-bold text-stone-500">Total Facturado</div><div class="text-2xl font-extrabold text-forest-700 mt-1">${fmtMoney(totalBilled)}</div></div>
-        <div class="bg-white p-5 rounded-2xl border border-stone-200"><div class="text-xs font-bold text-stone-500">Total Cobrado</div><div class="text-2xl font-extrabold text-emerald-700 mt-1">${fmtMoney(totalCollected)}</div></div>
-        <div class="bg-white p-5 rounded-2xl border border-stone-200"><div class="text-xs font-bold text-stone-500">Falta Cobrar</div><div class="text-2xl font-extrabold text-rose-700 mt-1">${fmtMoney(totalPending)}</div></div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200"><div class="text-xs font-bold text-slate-500">Reservas Activas</div><div class="text-2xl font-black text-slate-900 mt-1">${active.length}</div></div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200"><div class="text-xs font-bold text-slate-500">Total Facturado</div><div class="text-2xl font-black text-amblue mt-1">${fmtMoney(totalBilled)}</div></div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200"><div class="text-xs font-bold text-slate-500">Total Cobrado</div><div class="text-2xl font-black text-emerald-700 mt-1">${fmtMoney(totalCollected)}</div></div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200"><div class="text-xs font-bold text-slate-500">Falta Cobrar</div><div class="text-2xl font-black text-amred mt-1">${fmtMoney(totalPending)}</div></div>
       `;
 
-      // Por cabaña
       document.getElementById("metrics-cabins").innerHTML = ["tacuarita", "gaviota"].map((c) => {
         const list = active.filter((r) => r.cabin === c);
         const sum = list.reduce((s, r) => s + (Number(r.total) || 0), 0);
         return `
-          <div class="flex items-center justify-between p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-            <div><div class="font-bold text-stone-900">${CABINS[c].name}</div><div class="text-xs text-stone-500">${list.length} reservas</div></div>
-            <div class="font-extrabold text-forest-700">${fmtMoney(sum)}</div>
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div><div class="font-bold text-slate-900">${CABINS[c].name}</div><div class="text-xs text-slate-500">${list.length} reservas</div></div>
+            <div class="font-black text-amblue">${fmtMoney(sum)}</div>
           </div>
         `;
       }).join("");
 
-      // Por responsable
       const sellersMap = {};
       active.forEach((r) => {
         const key = (r.seller || "Sin asignar").trim();
@@ -1247,15 +1342,14 @@
       const sellers = Object.entries(sellersMap).sort((a, b) => b[1].count - a[1].count);
       document.getElementById("metrics-sellers").innerHTML = sellers.length
         ? sellers.map(([name, d]) => `
-            <div class="flex items-center justify-between p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-              <div><div class="font-bold text-stone-900">${name}</div><div class="text-xs text-stone-500">${d.count} ${d.count === 1 ? "reserva concretada" : "reservas concretadas"}</div></div>
-              <div class="font-extrabold text-stone-900">${fmtMoney(d.total)}</div>
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div><div class="font-bold text-slate-900">${name}</div><div class="text-xs text-slate-500">${d.count} ${d.count === 1 ? "reserva concretada" : "reservas concretadas"}</div></div>
+              <div class="font-black text-slate-900">${fmtMoney(d.total)}</div>
             </div>
           `).join("")
-        : `<p class="text-sm text-stone-500">Sin datos en este período.</p>`;
+        : `<p class="text-sm text-slate-500">Sin datos en este período.</p>`;
     }
 
-    // --- Admin Settings ---
     function renderAdminSettings() {
       document.getElementById("set-price-tacuarita").value = state.settings.prices.tacuarita;
       document.getElementById("set-price-gaviota").value = state.settings.prices.gaviota;
@@ -1292,7 +1386,6 @@
       }
     }
 
-    // --- Modal Crear/Editar Reserva ---
     function openReservationModal(res = null, prefillDate = "") {
       document.getElementById("res-modal-title").textContent = res ? "Editar Reserva" : "Nueva Reserva";
       document.getElementById("f-id").value = res ? res.id : "";
@@ -1355,11 +1448,9 @@
       if (guests > CABINS[cabin].maxGuests) {
         warnings.push(`⚠️ Capacidad superada: ${CABINS[cabin].name} es para máximo ${CABINS[cabin].maxGuests} personas.`);
       }
-
       if (ci && co && co <= ci) {
         warnings.push(`⚠️ La fecha de salida debe ser posterior a la fecha de entrada.`);
       }
-
       if (ci && co && co > ci && status !== "cancelada") {
         const clash = state.reservations.find((r) => r.id !== id && r.cabin === cabin && r.status !== "cancelada" && ci < r.checkOut && co > r.checkIn);
         if (clash) {
@@ -1423,7 +1514,6 @@
       }
     }
 
-    // --- Init ---
     window.addEventListener("DOMContentLoaded", async () => {
       lucide.createIcons();
       await loadPublicData();
