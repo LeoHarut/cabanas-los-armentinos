@@ -1,0 +1,10 @@
+CÓMO AGREGAR TUS FOTOS REALES
+=============================
+Guardá tus fotos en esta carpeta 'img/' con estos nombres exactos (en formato .jpg):
+
+1. portada.jpg    -> Foto principal del complejo (pileta / parque)
+2. tacuarita.jpg  -> Foto principal de Cabaña Tacuarita
+3. gaviota.jpg    -> Foto principal de Cabaña Gaviota
+
+Cuando subas los cambios a GitHub, Netlify actualizará las fotos automáticamente.
+Mientras no las subas, la web muestra imágenes ilustrativas de respaldo.
