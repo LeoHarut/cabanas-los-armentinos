@@ -742,10 +742,8 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-3 text-xs mb-4 text-slate-600 font-medium">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amblue"></span> Tacuarita</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amorange"></span> Gaviota</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amred"></span> Ambas cabañas</span>
+          <div class="flex flex-wrap items-center gap-3 text-xs mb-4 text-slate-600 font-medium">
+            <span class="flex items-center gap-1.5"><span class="w-6 h-3 rounded tricolor-bar border border-black/10"></span> Reserva activa (Entrada → Salida)</span>
             <span class="text-slate-300">|</span>
             <span>● Confirmada</span>
             <span>✓ Pagada 100%</span>
@@ -1932,6 +1930,13 @@
       renderAdminCalendar();
     }
 
+    function getShortCabinLabel(cabin) {
+      if (cabin === "tacuarita") return "Tacuarita";
+      if (cabin === "gaviota") return "Gaviota";
+      if (cabin === "ambas") return "Ambas";
+      return cabin;
+    }
+
     function renderAdminCalendar() {
       const y = state.adminMonth.getFullYear();
       const m = state.adminMonth.getMonth();
@@ -1954,23 +1959,92 @@
             if (filter === "ambas" && r.cabin !== "ambas") return false;
             if (filter !== "ambas" && r.cabin !== filter && r.cabin !== "ambas") return false;
           }
-          return iso >= r.checkIn && iso < r.checkOut;
+          return iso >= r.checkIn && iso <= r.checkOut;
         });
 
+        const activeRes = dayRes.filter((r) => r.status !== "cancelada");
+        const cancelledRes = dayRes.filter((r) => r.status === "cancelada");
+
         const cell = document.createElement("div");
-        cell.className = `admin-cal-day border rounded-xl p-1 sm:p-1.5 flex flex-col gap-1 transition cursor-pointer hover:bg-slate-50 ${iso === today ? "border-amblue bg-blue-50/40" : "border-slate-200 bg-white"}`;
-        cell.onclick = (e) => { if (e.target === cell || e.target.dataset.daynum) openReservationModal(null, iso); };
 
-        cell.innerHTML = `<div data-daynum="1" class="text-[11px] font-bold ${iso === today ? "text-amblue" : "text-slate-500"}">${day}</div>`;
-
-        dayRes.forEach((r) => {
+        if (activeRes.length === 1) {
+          const r = activeRes[0];
           const st = STATUS_META[r.status] || STATUS_META.confirmada;
-          const isCancelled = r.status === "cancelada";
+          const totalDays = Math.max(1, diffNights(r.checkIn, r.checkOut) + 1);
+          const idx = Math.max(0, diffNights(r.checkIn, iso));
+          const bg = getArmenianBandBackground(idx, totalDays);
+
+          cell.className = `admin-cal-day border rounded-xl p-1.5 sm:p-2 flex flex-col justify-between transition cursor-pointer overflow-hidden shadow-sm hover:brightness-110 text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.5)] ${iso === today ? "ring-2 ring-night-950 border-white" : "border-black/15"}`;
+          cell.style.background = bg;
+          cell.title = `${CABINS[r.cabin]?.name || r.cabin} — ${r.client} (${st.label}) · ${fmtDateAR(r.checkIn)} al ${fmtDateAR(r.checkOut)}`;
+          cell.onclick = () => openReservationModal(r);
+
+          const topRow = document.createElement("div");
+          topRow.className = "flex items-center justify-between gap-1";
+          topRow.innerHTML = `<span class="text-xs font-black">${day}</span>`;
+
+          if (r.cabin !== "ambas") {
+            const addBtn = document.createElement("button");
+            addBtn.type = "button";
+            addBtn.title = "Agregar otra reserva este día";
+            addBtn.className = "w-5 h-5 rounded-md bg-black/25 hover:bg-black/45 text-white text-xs font-black flex items-center justify-center leading-none";
+            addBtn.textContent = "+";
+            addBtn.onclick = (e) => { e.stopPropagation(); openReservationModal(null, iso); };
+            topRow.appendChild(addBtn);
+          }
+
+          const info = document.createElement("div");
+          info.className = "space-y-0.5 min-w-0";
+          info.innerHTML = `
+            <div class="text-[10px] sm:text-xs font-black truncate">${st.icon} ${r.client}</div>
+            <div class="inline-block text-[9px] sm:text-[10px] font-bold bg-black/25 px-1.5 py-0.5 rounded-md truncate max-w-full">${getShortCabinLabel(r.cabin)}</div>
+          `;
+
+          cell.appendChild(topRow);
+          cell.appendChild(info);
+        } else if (activeRes.length > 1) {
+          cell.className = `admin-cal-day border rounded-xl overflow-hidden flex flex-col transition shadow-sm ${iso === today ? "ring-2 ring-night-950 border-amblue" : "border-black/15"}`;
+
+          const header = document.createElement("div");
+          header.className = "px-1.5 py-0.5 bg-night-950 text-white text-[10px] font-black flex items-center justify-between";
+          header.innerHTML = `<span>${day}</span>`;
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.title = "Agregar reserva";
+          addBtn.className = "hover:text-amorange text-xs leading-none px-1";
+          addBtn.textContent = "+";
+          addBtn.onclick = (e) => { e.stopPropagation(); openReservationModal(null, iso); };
+          header.appendChild(addBtn);
+          cell.appendChild(header);
+
+          activeRes.forEach((r) => {
+            const st = STATUS_META[r.status] || STATUS_META.confirmada;
+            const totalDays = Math.max(1, diffNights(r.checkIn, r.checkOut) + 1);
+            const idx = Math.max(0, diffNights(r.checkIn, iso));
+            const bg = getArmenianBandBackground(idx, totalDays);
+
+            const block = document.createElement("button");
+            block.type = "button";
+            block.style.background = bg;
+            block.className = "flex-1 w-full text-left px-1.5 py-1 text-[10px] font-black text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.5)] truncate border-t border-white/20 hover:brightness-110 transition";
+            block.title = `${CABINS[r.cabin]?.name || r.cabin} — ${r.client} (${st.label}) · ${fmtDateAR(r.checkIn)} al ${fmtDateAR(r.checkOut)}`;
+            block.textContent = `${st.icon} ${getShortCabinLabel(r.cabin)}: ${r.client}`;
+            block.onclick = (e) => { e.stopPropagation(); openReservationModal(r); };
+            cell.appendChild(block);
+          });
+        } else {
+          cell.className = `admin-cal-day border rounded-xl p-1 sm:p-1.5 flex flex-col gap-1 transition cursor-pointer hover:bg-slate-50 ${iso === today ? "border-amblue bg-blue-50/40" : "border-slate-200 bg-white"}`;
+          cell.onclick = (e) => { if (e.target === cell || e.target.dataset.daynum) openReservationModal(null, iso); };
+          cell.innerHTML = `<div data-daynum="1" class="text-[11px] font-bold ${iso === today ? "text-amblue" : "text-slate-500"}">${day}</div>`;
+        }
+
+        cancelledRes.forEach((r) => {
+          const st = STATUS_META.cancelada;
           const pill = document.createElement("button");
           pill.type = "button";
           pill.onclick = (e) => { e.stopPropagation(); openReservationModal(r); };
-          pill.className = `w-full text-left text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded-md truncate ${isCancelled ? "bg-slate-400 text-white line-through" : CABINS[r.cabin].colorBg}`;
-          pill.title = `${CABINS[r.cabin].name} — ${r.client} (${st.label})`;
+          pill.className = "w-full text-left text-[10px] font-bold px-1.5 py-0.5 rounded-md truncate bg-slate-400/90 text-white line-through";
+          pill.title = `${CABINS[r.cabin]?.name || r.cabin} — ${r.client} (${st.label})`;
           pill.textContent = `${st.icon} ${r.client}`;
           cell.appendChild(pill);
         });
