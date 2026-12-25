@@ -36,6 +36,27 @@ const JSON_HEADERS = {
 
 export default async (req) => {
   try {
+    const url = new URL(req.url);
+
+    // Servir fotos o videos subidos a Netlify Blobs
+    if (req.method === "GET") {
+      const mediaKey = url.searchParams.get("media");
+      if (mediaKey) {
+        const mediaStore = getStore("los-armentinos-media");
+        const item = await mediaStore.getWithMetadata(mediaKey, { type: "arrayBuffer" });
+        if (!item || !item.data) {
+          return new Response("Archivo no encontrado", { status: 404 });
+        }
+        return new Response(item.data, {
+          status: 200,
+          headers: {
+            "Content-Type": item.metadata?.contentType || "image/jpeg",
+            "Cache-Control": "public, max-age=31536000, immutable"
+          }
+        });
+      }
+    }
+
     const store = getStore("los-armentinos-db");
     let db = await store.get("state", { type: "json" });
     if (!db || !db.settings) {
@@ -43,6 +64,7 @@ export default async (req) => {
       await store.setJSON("state", db);
     }
     if (!db.settings.media) db.settings.media = structuredClone(DEFAULT_MEDIA);
+    if (!db.settings.media.complejo) db.settings.media.complejo = structuredClone(DEFAULT_MEDIA.complejo);
     if (!db.settings.instagram) db.settings.instagram = "cabaniaslosarmentinos";
     if (!db.settings.checkInFridayTime) {
       db.settings.checkInFridayTime = "22:00";
@@ -52,7 +74,6 @@ export default async (req) => {
     }
     if (!db.settings.checkInWeekendTime) db.settings.checkInWeekendTime = "12:00";
 
-    const url = new URL(req.url);
     const scope = url.searchParams.get("scope") || "public";
     const providedPin = req.headers.get("x-admin-pin") || "";
 
@@ -154,6 +175,40 @@ export default async (req) => {
         });
       }
 
+      if (body.action === "upload_media") {
+        const cabin = body.cabin;
+        if (!["tacuarita", "gaviota", "complejo"].includes(cabin) || !body.dataBase64) {
+          return new Response(JSON.stringify({ error: "Datos de archivo inválidos" }), {
+            status: 400,
+            headers: JSON_HEADERS
+          });
+        }
+        const mediaStore = getStore("los-armentinos-media");
+        const key = `${cabin}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const buf = Buffer.from(body.dataBase64, "base64");
+        const contentType = body.contentType || (body.type === "video" ? "video/mp4" : "image/jpeg");
+        await mediaStore.set(key, buf, {
+          metadata: {
+            contentType,
+            filename: body.filename || key
+          }
+        });
+        const src = `/api/data?media=${key}`;
+        if (!Array.isArray(db.settings.media[cabin])) {
+          db.settings.media[cabin] = [];
+        }
+        db.settings.media[cabin].push({
+          type: body.type === "video" ? "video" : "image",
+          src,
+          name: body.filename || "Archivo subido"
+        });
+        await store.setJSON("state", db);
+        return new Response(JSON.stringify({ ok: true, db, src }), {
+          status: 200,
+          headers: JSON_HEADERS
+        });
+      }
+
       if (body.action === "save_media") {
         if (body.media && typeof body.media === "object") {
           db.settings.media = {
@@ -162,6 +217,12 @@ export default async (req) => {
             complejo: Array.isArray(body.media.complejo) ? body.media.complejo : (db.settings.media.complejo || DEFAULT_MEDIA.complejo)
           };
           await store.setJSON("state", db);
+        }
+        if (body.deleteKey) {
+          try {
+            const mediaStore = getStore("los-armentinos-media");
+            await mediaStore.delete(body.deleteKey);
+          } catch {}
         }
         return new Response(JSON.stringify({ ok: true, db }), {
           status: 200,
