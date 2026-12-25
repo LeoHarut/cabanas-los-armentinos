@@ -354,21 +354,25 @@
             </div>
 
             <div class="mt-5 space-y-4">
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1">Día de Entrada</label>
-                  <div class="relative w-full bg-night-900 border border-white/15 hover:border-amorange/60 rounded-xl px-3 py-2.5 text-sm text-white flex items-center justify-between transition">
-                    <span id="pub-checkin-display" class="text-slate-400">dd/mm/aaaa</span>
-                    <i data-lucide="calendar" class="w-4 h-4 text-amorange shrink-0"></i>
-                    <input id="pub-checkin" type="date" onchange="onPublicDateInput()" onclick="try{this.showPicker()}catch(e){}" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+              <div class="space-y-2">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Día de Entrada</label>
+                    <div class="relative w-full bg-night-900 border border-white/15 hover:border-amorange/60 rounded-xl px-3 py-2.5 text-sm text-white flex items-center justify-between transition">
+                      <span id="pub-checkin-display" class="text-slate-400">dd/mm/aaaa</span>
+                      <i data-lucide="calendar" class="w-4 h-4 text-amorange shrink-0"></i>
+                      <input id="pub-checkin" type="date" onchange="onPublicDateInput()" onclick="try{this.showPicker()}catch(e){}" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                    </div>
+                    <div id="pub-checkin-time-hint" class="text-[11px] text-amorange font-semibold mt-1">Check-In: Vie 22:00 hs · Sáb/Dom 12:00 hs</div>
                   </div>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1">Día de Salida</label>
-                  <div class="relative w-full bg-night-900 border border-white/15 hover:border-amorange/60 rounded-xl px-3 py-2.5 text-sm text-white flex items-center justify-between transition">
-                    <span id="pub-checkout-display" class="text-slate-400">dd/mm/aaaa</span>
-                    <i data-lucide="calendar" class="w-4 h-4 text-amorange shrink-0"></i>
-                    <input id="pub-checkout" type="date" onchange="onPublicDateInput()" onclick="try{this.showPicker()}catch(e){}" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                  <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Día de Salida</label>
+                    <div class="relative w-full bg-night-900 border border-white/15 hover:border-amorange/60 rounded-xl px-3 py-2.5 text-sm text-white flex items-center justify-between transition">
+                      <span id="pub-checkout-display" class="text-slate-400">dd/mm/aaaa</span>
+                      <i data-lucide="calendar" class="w-4 h-4 text-amorange shrink-0"></i>
+                      <input id="pub-checkout" type="date" onchange="onPublicDateInput()" onclick="try{this.showPicker()}catch(e){}" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                    </div>
+                    <div id="pub-checkout-time-hint" class="text-[11px] text-slate-400 font-semibold mt-1">Check-Out: siempre 18:00 hs</div>
                   </div>
                 </div>
               </div>
@@ -402,11 +406,12 @@
 
               <div id="pub-alert" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-semibold"></div>
 
-              <div id="pub-summary" class="hidden bg-night-900 border border-amorange/40 rounded-2xl p-4 space-y-1.5">
+              <div id="pub-summary" class="hidden bg-night-900 border border-amorange/40 rounded-2xl p-4 space-y-2">
                 <div class="flex justify-between text-xs sm:text-sm text-slate-300">
                   <span id="pub-summary-nights"></span>
                   <span id="pub-summary-calc" class="font-semibold text-white"></span>
                 </div>
+                <div id="pub-summary-times" class="text-[11px] text-slate-300 bg-white/5 rounded-xl px-3 py-2 flex flex-wrap justify-between gap-2"></div>
                 <div class="flex justify-between text-xl font-black text-amorange pt-2 border-t border-white/10">
                   <span>Total estimado</span>
                   <span id="pub-summary-total"></span>
@@ -739,18 +744,27 @@
 
           <div class="grid sm:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Mín. noches (Lun–Vie)</label>
-              <input id="set-min-nights" type="number" min="1" max="14" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
-              <span class="text-[11px] text-slate-500">3 noches = 4 días (ej. Lun a Jue)</span>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Check-In Viernes</label>
+              <input id="set-checkin-friday" type="time" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
+              <span class="text-[11px] text-slate-500">Por defecto: 22:00 hs</span>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Hora Check-In</label>
-              <input id="set-checkin-time" type="time" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Check-In Sáb / Dom</label>
+              <input id="set-checkin-weekend" type="time" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
+              <span class="text-[11px] text-slate-500">Por defecto: 12:00 hs</span>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Hora Check-Out</label>
-              <input id="set-checkout-time" type="time" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Check-Out (siempre)</label>
+              <input id="set-checkout-time" type="time" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
+              <span class="text-[11px] text-slate-500">Por defecto: 18:00 hs</span>
             </div>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-slate-700 space-y-1">
+            <div class="font-black text-amblue uppercase tracking-wide text-[11px]">Regla de Estadía Activa en la Web Pública</div>
+            <p>• <strong>Ingreso:</strong> Viernes (tarde/noche) o Sábado / Domingo (mediodía).</p>
+            <p>• <strong>Salida:</strong> Domingo de ese fin de semana, o el siguiente viernes, sábado o domingo.</p>
+            <p>• <strong>Restricción:</strong> No se alquila solamente días de semana.</p>
           </div>
 
           <div>
@@ -825,7 +839,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Día Entrada *</label>
-            <input id="f-checkin" type="date" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
+            <input id="f-checkin" type="date" onchange="autoSetAdminCheckInTime(); checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Hora Entrada</label>
@@ -943,9 +957,9 @@
       settings: {
         pin: "1234",
         prices: { tacuarita: 65000, gaviota: 95000 },
-        minWeekdayNights: 3,
-        defaultCheckInTime: "14:00",
-        defaultCheckOutTime: "10:00",
+        checkInFridayTime: "22:00",
+        checkInWeekendTime: "12:00",
+        defaultCheckOutTime: "18:00",
         whatsapp: "5491164593377",
         instagram: "cabaniaslosarmentinos",
         media: structuredClone(DEFAULT_MEDIA)
@@ -975,12 +989,31 @@
     const diffNights = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 86400000);
     const todayISO = () => toISO(new Date());
 
+    function getCheckInTimeForDate(iso) {
+      const fri = state.settings.checkInFridayTime || "22:00";
+      const wknd = state.settings.checkInWeekendTime || "12:00";
+      if (!iso) return wknd;
+      const day = parseISO(iso).getDay();
+      return day === 5 ? fri : wknd;
+    }
+
+    function getCheckOutTime() {
+      return state.settings.defaultCheckOutTime || "18:00";
+    }
+
     function getLocalDB() {
       try {
         const raw = localStorage.getItem("armentinos_local_db");
         const parsed = raw ? JSON.parse(raw) : structuredClone(DEFAULT_LOCAL_DB);
         if (!parsed.settings.media) parsed.settings.media = structuredClone(DEFAULT_MEDIA);
         if (!parsed.settings.instagram) parsed.settings.instagram = "cabaniaslosarmentinos";
+        if (!parsed.settings.checkInFridayTime) {
+          parsed.settings.checkInFridayTime = "22:00";
+          if (parsed.settings.defaultCheckOutTime === "10:00" || !parsed.settings.defaultCheckOutTime) {
+            parsed.settings.defaultCheckOutTime = "18:00";
+          }
+        }
+        if (!parsed.settings.checkInWeekendTime) parsed.settings.checkInWeekendTime = "12:00";
         return parsed;
       } catch { return structuredClone(DEFAULT_LOCAL_DB); }
     }
@@ -1057,8 +1090,8 @@
           db.settings = {
             ...db.settings,
             prices: s.prices,
-            minWeekdayNights: s.minWeekdayNights,
-            defaultCheckInTime: s.defaultCheckInTime,
+            checkInFridayTime: s.checkInFridayTime,
+            checkInWeekendTime: s.checkInWeekendTime,
             defaultCheckOutTime: s.defaultCheckOutTime,
             instagram: s.instagram || db.settings.instagram,
             pin: s.newPin && s.newPin.length >= 4 ? s.newPin : db.settings.pin
@@ -1168,6 +1201,12 @@
     function syncPublicDateDisplays() {
       const ciEl = document.getElementById("pub-checkin-display");
       const coEl = document.getElementById("pub-checkout-display");
+      const ciHint = document.getElementById("pub-checkin-time-hint");
+      const coHint = document.getElementById("pub-checkout-time-hint");
+      const friT = state.settings.checkInFridayTime || "22:00";
+      const wkndT = state.settings.checkInWeekendTime || "12:00";
+      const coT = getCheckOutTime();
+
       if (ciEl) {
         ciEl.textContent = state.publicCheckIn ? fmtDateAR(state.publicCheckIn) : "dd/mm/aaaa";
         ciEl.className = state.publicCheckIn ? "text-white font-semibold" : "text-slate-400";
@@ -1175,6 +1214,19 @@
       if (coEl) {
         coEl.textContent = state.publicCheckOut ? fmtDateAR(state.publicCheckOut) : "dd/mm/aaaa";
         coEl.className = state.publicCheckOut ? "text-white font-semibold" : "text-slate-400";
+      }
+      if (ciHint) {
+        if (state.publicCheckIn) {
+          const d = parseISO(state.publicCheckIn).getDay();
+          if (d === 5) ciHint.textContent = `Check-In Viernes: ${friT} hs`;
+          else if (d === 6 || d === 0) ciHint.textContent = `Check-In ${d === 6 ? "Sábado" : "Domingo"}: ${wkndT} hs`;
+          else ciHint.textContent = `Ingreso solo Vie (${friT} hs) o Sáb/Dom (${wkndT} hs)`;
+        } else {
+          ciHint.textContent = `Check-In: Vie ${friT} hs · Sáb/Dom ${wkndT} hs`;
+        }
+      }
+      if (coHint) {
+        coHint.textContent = state.publicCheckOut ? `Check-Out: ${coT} hs` : `Check-Out: siempre ${coT} hs`;
       }
     }
 
@@ -1224,7 +1276,11 @@
       document.getElementById("quote-cabin-name").textContent = CABINS[state.publicCabin].name;
       document.getElementById("quote-night-price").textContent = fmtMoney(state.settings.prices[state.publicCabin]);
 
-      document.getElementById("pub-min-stay-note").innerHTML = `<strong>Regla de estadía:</strong> Se ingresa el <strong>viernes (tarde/noche)</strong> o <strong>sábado (mediodía)</strong>, y se sale el <strong>domingo</strong> o el <strong>otro viernes, sábado o domingo</strong>. No se alquila solamente días de semana.`;
+      const friT = state.settings.checkInFridayTime || "22:00";
+      const wkndT = state.settings.checkInWeekendTime || "12:00";
+      const coT = getCheckOutTime();
+      document.getElementById("pub-min-stay-note").innerHTML = `<strong>Regla de estadía y horarios:</strong> Check-In los <strong>viernes a las ${friT} hs</strong> o <strong>sábado/domingo a las ${wkndT} hs</strong>. Check-Out siempre a las <strong>${coT} hs</strong> del día reservado (domingo, o el siguiente viernes, sábado o domingo). No se alquila solamente días de semana.`;
+      syncPublicDateDisplays();
 
       const gSel = document.getElementById("pub-guests");
       const prevG = Number(gSel.value) || 2;
@@ -1362,12 +1418,15 @@
 
       const ciDay = parseISO(state.publicCheckIn).getDay(); // 0=Dom, 1=Lun..4=Jue, 5=Vie, 6=Sab
       const coDay = parseISO(state.publicCheckOut).getDay();
-      const validCheckIn = (ciDay === 5 || ciDay === 6);
-      const validCheckOut = (coDay === 0) || ((coDay === 5 || coDay === 6) && nights >= 6);
+      const friT = state.settings.checkInFridayTime || "22:00";
+      const wkndT = state.settings.checkInWeekendTime || "12:00";
+      const coT = getCheckOutTime();
+      const validCheckIn = (ciDay === 5 || ciDay === 6 || ciDay === 0);
+      const validCheckOut = (coDay === 0) || ((coDay === 5 || coDay === 6) && nights >= 5);
 
       if (!validCheckIn) {
         showPublicAlert(
-          "No se alquila solamente días de semana. El ingreso debe ser viernes (tarde/noche) o sábado (mediodía).",
+          `No se alquila solamente días de semana. El ingreso debe ser viernes (${friT} hs) o sábado/domingo (${wkndT} hs).`,
           "warn"
         );
         return;
@@ -1375,17 +1434,19 @@
 
       if (!validCheckOut) {
         showPublicAlert(
-          "La salida debe ser el domingo de ese fin de semana, o el otro viernes, sábado o domingo.",
+          `La salida debe ser el domingo, o el siguiente viernes, sábado o domingo a las ${coT} hs.`,
           "warn"
         );
         return;
       }
 
+      const ciTime = getCheckInTimeForDate(state.publicCheckIn);
       const pricePerNight = state.settings.prices[state.publicCabin] || 0;
       const total = nights * pricePerNight;
 
       document.getElementById("pub-summary-nights").textContent = `${nights} ${nights === 1 ? "noche" : "noches"} × ${fmtMoney(pricePerNight)}`;
       document.getElementById("pub-summary-calc").textContent = `${fmtDateAR(state.publicCheckIn)} al ${fmtDateAR(state.publicCheckOut)}`;
+      document.getElementById("pub-summary-times").innerHTML = `<span>🕒 <strong>Check-In:</strong> ${ciTime} hs</span><span>🕕 <strong>Check-Out:</strong> ${coT} hs</span>`;
       document.getElementById("pub-summary-total").textContent = fmtMoney(total);
 
       sumBox.classList.remove("hidden");
@@ -1417,8 +1478,8 @@
         `Hola! ${name ? `Soy ${name}. ` : ""}Quería consultar disponibilidad para reservar en *Complejo Cabaña Los Armentinos*:`,
         ``,
         `🏡 *Cabaña:* ${CABINS[state.publicCabin].name}`,
-        `📅 *Entrada:* ${fmtDateAR(state.publicCheckIn)}`,
-        `📅 *Salida:* ${fmtDateAR(state.publicCheckOut)} (${nights} ${nights === 1 ? "noche" : "noches"})`,
+        `📅 *Entrada (Check-In):* ${fmtDateAR(state.publicCheckIn)} a las ${getCheckInTimeForDate(state.publicCheckIn)} hs`,
+        `📅 *Salida (Check-Out):* ${fmtDateAR(state.publicCheckOut)} a las ${getCheckOutTime()} hs (${nights} ${nights === 1 ? "noche" : "noches"})`,
         `👥 *Huéspedes:* ${guests}`,
         `🐾 *Mascota:* ${pets}`,
         `💰 *Total estimado:* ${fmtMoney(total)}`,
@@ -1685,7 +1746,7 @@
               </div>
               <div class="font-black text-slate-900 text-base">${r.client} ${r.dni ? `<span class="text-xs font-normal text-slate-500">· DNI ${r.dni}</span>` : ""}</div>
               <div class="text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
-                <span>📅 <strong>${fmtDateAR(r.checkIn)}</strong> (${r.checkInTime || "14:00"}) → <strong>${fmtDateAR(r.checkOut)}</strong> (${r.checkOutTime || "10:00"})</span>
+                <span>📅 <strong>${fmtDateAR(r.checkIn)}</strong> (${r.checkInTime || "12:00"}) → <strong>${fmtDateAR(r.checkOut)}</strong> (${r.checkOutTime || "18:00"})</span>
                 <span>👥 ${r.guests} pers.</span>
                 <span>💳 ${r.paymentMethod || "-"}</span>
                 ${r.pets === "Sí" ? `<span>🐾 Con mascota</span>` : ""}
@@ -1771,9 +1832,9 @@
     function renderAdminSettings() {
       document.getElementById("set-price-tacuarita").value = state.settings.prices.tacuarita;
       document.getElementById("set-price-gaviota").value = state.settings.prices.gaviota;
-      document.getElementById("set-min-nights").value = state.settings.minWeekdayNights;
-      document.getElementById("set-checkin-time").value = state.settings.defaultCheckInTime;
-      document.getElementById("set-checkout-time").value = state.settings.defaultCheckOutTime;
+      document.getElementById("set-checkin-friday").value = state.settings.checkInFridayTime || "22:00";
+      document.getElementById("set-checkin-weekend").value = state.settings.checkInWeekendTime || "12:00";
+      document.getElementById("set-checkout-time").value = state.settings.defaultCheckOutTime || "18:00";
       document.getElementById("set-instagram").value = state.settings.instagram || "cabaniaslosarmentinos";
       document.getElementById("set-new-pin").value = "";
     }
@@ -1787,9 +1848,9 @@
             tacuarita: Number(document.getElementById("set-price-tacuarita").value) || 0,
             gaviota: Number(document.getElementById("set-price-gaviota").value) || 0
           },
-          minWeekdayNights: Number(document.getElementById("set-min-nights").value) || 3,
-          defaultCheckInTime: document.getElementById("set-checkin-time").value || "14:00",
-          defaultCheckOutTime: document.getElementById("set-checkout-time").value || "10:00",
+          checkInFridayTime: document.getElementById("set-checkin-friday").value || "22:00",
+          checkInWeekendTime: document.getElementById("set-checkin-weekend").value || "12:00",
+          defaultCheckOutTime: document.getElementById("set-checkout-time").value || "18:00",
           instagram: document.getElementById("set-instagram").value.replace(/^@/, "").trim() || "cabaniaslosarmentinos",
           newPin
         }
@@ -1815,10 +1876,11 @@
       document.getElementById("f-client").value = res ? res.client : "";
       document.getElementById("f-dni").value = res ? res.dni : "";
       document.getElementById("f-phone").value = res ? res.phone : "";
-      document.getElementById("f-checkin").value = res ? res.checkIn : (prefillDate || todayISO());
-      document.getElementById("f-checkin-time").value = res ? res.checkInTime : (state.settings.defaultCheckInTime || "14:00");
+      const initCi = res ? res.checkIn : (prefillDate || todayISO());
+      document.getElementById("f-checkin").value = initCi;
+      document.getElementById("f-checkin-time").value = res ? res.checkInTime : getCheckInTimeForDate(initCi);
       document.getElementById("f-checkout").value = res ? res.checkOut : "";
-      document.getElementById("f-checkout-time").value = res ? res.checkOutTime : (state.settings.defaultCheckOutTime || "10:00");
+      document.getElementById("f-checkout-time").value = res ? res.checkOutTime : getCheckOutTime();
       document.getElementById("f-total").value = res ? res.total : "";
       document.getElementById("f-deposit").value = res ? res.deposit : 0;
       document.getElementById("f-payment").value = res ? res.paymentMethod : "Transferencia";
@@ -1830,6 +1892,11 @@
       updateFormBalance();
       checkFormWarnings();
       document.getElementById("res-modal").classList.remove("hidden");
+    }
+
+    function autoSetAdminCheckInTime() {
+      const ci = document.getElementById("f-checkin").value;
+      if (ci) document.getElementById("f-checkin-time").value = getCheckInTimeForDate(ci);
     }
 
     function closeReservationModal() { document.getElementById("res-modal").classList.add("hidden"); }
@@ -1906,9 +1973,9 @@
         dni: document.getElementById("f-dni").value.trim(),
         phone: document.getElementById("f-phone").value.trim(),
         checkIn: ci,
-        checkInTime: document.getElementById("f-checkin-time").value || "14:00",
+        checkInTime: document.getElementById("f-checkin-time").value || getCheckInTimeForDate(ci),
         checkOut: co,
-        checkOutTime: document.getElementById("f-checkout-time").value || "10:00",
+        checkOutTime: document.getElementById("f-checkout-time").value || getCheckOutTime(),
         total,
         deposit,
         paymentMethod: document.getElementById("f-payment").value,
