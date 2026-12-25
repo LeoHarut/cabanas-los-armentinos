@@ -2,13 +2,20 @@ import { getStore } from "@netlify/blobs";
 
 const DEFAULT_MEDIA = {
   tacuarita: [
-    { type: "image", src: "img/tacuarita.jpg", caption: "Cabaña Tacuarita" }
+    { type: "image", src: "img/tacuarita.jpg", name: "Tacuarita 1 — Frente" },
+    { type: "image", src: "img/tacuarita-2.jpg", name: "Tacuarita 2 — Living y comedor" },
+    { type: "image", src: "img/tacuarita-3.jpg", name: "Tacuarita 3 — Cocina" },
+    { type: "image", src: "img/tacuarita-4.jpg", name: "Tacuarita 4 — Habitación" },
+    { type: "image", src: "img/tacuarita-5.jpg", name: "Tacuarita 5 — Patio y pileta" },
+    { type: "image", src: "img/tacuarita-6.jpg", name: "Tacuarita 6 — Sillón cama" },
+    { type: "image", src: "img/tacuarita-7.jpg", name: "Tacuarita 7 — Quincho y parrilla" },
+    { type: "image", src: "img/tacuarita-8.jpg", name: "Tacuarita 8 — Quincho" }
   ],
   gaviota: [
-    { type: "image", src: "img/gaviota.jpg", caption: "Cabaña Gaviota" }
+    { type: "image", src: "img/gaviota.jpg", name: "Gaviota 1" }
   ],
   complejo: [
-    { type: "image", src: "img/pileta.jpg", caption: "Pileta y Canchas" }
+    { type: "image", src: "img/pileta.jpg", name: "Pileta y parque" }
   ]
 };
 
@@ -65,6 +72,10 @@ export default async (req) => {
     }
     if (!db.settings.media) db.settings.media = structuredClone(DEFAULT_MEDIA);
     if (!db.settings.media.complejo) db.settings.media.complejo = structuredClone(DEFAULT_MEDIA.complejo);
+    if (Array.isArray(db.settings.media.tacuarita) && db.settings.media.tacuarita.length === 1 && db.settings.media.tacuarita[0].src === "img/tacuarita.jpg") {
+      db.settings.media.tacuarita = structuredClone(DEFAULT_MEDIA.tacuarita);
+      await store.setJSON("state", db);
+    }
     if (!db.settings.instagram) db.settings.instagram = "cabaniaslosarmentinos";
     if (!db.settings.checkInFridayTime) {
       db.settings.checkInFridayTime = "22:00";
