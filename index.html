@@ -49,6 +49,26 @@
       color: transparent;
       display: inline-block;
     }
+    /* Efecto de agrandado suave al pasar el mouse por todos los botones */
+    button:not(:disabled),
+    a[class*="rounded-"] {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), scale 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      will-change: scale;
+    }
+    button:not(:disabled):hover,
+    a[class*="rounded-"]:hover {
+      scale: 1.05;
+    }
+    button:not(:disabled):active,
+    a[class*="rounded-"]:active {
+      scale: 0.98;
+    }
+    /* Escala sutil para botones de ancho completo y días del calendario */
+    button.w-full:not(:disabled):hover,
+    a.w-full:hover,
+    .cal-day:not(:disabled):hover {
+      scale: 1.03;
+    }
   </style>
 </head>
 <body class="bg-night-950 text-slate-100 antialiased selection:bg-amorange selection:text-night-950">
@@ -97,7 +117,7 @@
         </div>
 
         <!-- Pills de navegación -->
-        <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 text-xs font-bold">
+        <nav class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1.5 px-1 text-xs font-bold">
           <a href="#inicio" class="px-4 py-1.5 rounded-full bg-amblue text-white whitespace-nowrap shadow shadow-amblue/30">Todo</a>
           <a href="#calendario" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white hover:bg-slate-100 text-night-950 whitespace-nowrap transition shadow-sm">
             <span>📅</span><span>Elegir fechas</span>
