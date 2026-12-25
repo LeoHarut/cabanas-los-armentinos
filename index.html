@@ -363,15 +363,18 @@
               <h3 id="pub-cal-title" class="font-black text-lg capitalize text-night-950"></h3>
               <button onclick="changePublicMonth(1)" class="p-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
             </div>
-            <div class="grid grid-cols-7 text-center text-xs font-extrabold text-slate-500 mb-2">
-              <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+            <div id="pub-cal-step" class="mb-3 px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-amblue flex items-center justify-between gap-2">
+              <span>Paso 1: Elegí tu día de entrada (solo Viernes, Sábado o Domingo)</span>
+            </div>
+            <div class="grid grid-cols-7 text-center text-xs font-extrabold text-slate-400 mb-2">
+              <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div class="text-night-950">Vie</div><div class="text-night-950">Sáb</div><div class="text-night-950">Dom</div>
             </div>
             <div id="pub-cal-grid" class="grid grid-cols-7 gap-1.5"></div>
             <div class="flex flex-wrap items-center gap-4 mt-5 pt-4 border-t border-slate-200 text-xs font-semibold text-slate-600">
-              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-white border border-slate-300"></span> Disponible</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-white border border-slate-300"></span> Disponible (Vie–Dom)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-200"></span> No habilitado</span>
               <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amred/15 border border-amred/40"></span> Ocupado</span>
-              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amblue"></span> Entrada / Salida</span>
-              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amorange/30 border border-amorange"></span> Estadía</span>
+              <span class="flex items-center gap-1.5"><span class="w-6 h-3.5 rounded tricolor-bar border border-black/10"></span> Tu estadía</span>
             </div>
             <p id="pub-min-stay-note" class="mt-3 text-xs text-slate-700 bg-amorange/15 p-3.5 rounded-2xl border border-amorange/40"></p>
           </div>
@@ -1352,10 +1355,59 @@
       renderPublicCalendar();
     }
 
+    function isValidCheckInDay(iso) {
+      const d = parseISO(iso).getDay();
+      return d === 5 || d === 6 || d === 0;
+    }
+
+    function isValidCheckOutFor(cabin, checkIn, iso) {
+      if (!checkIn || iso <= checkIn) return false;
+      const nights = diffNights(checkIn, iso);
+      const d = parseISO(iso).getDay();
+      const dayOk = (d === 0) || ((d === 5 || d === 6) && nights >= 5);
+      return dayOk && !rangeHasBooking(cabin, checkIn, iso);
+    }
+
+    function getArmenianBandBackground(index, totalDays) {
+      const t1 = totalDays / 3;
+      const t2 = (2 * totalDays) / 3;
+      const eps = 1e-6;
+      if (index + 1 <= t1 + eps) return "#D90012";
+      if (index >= t2 - eps) return "#F2A800";
+      if (index >= t1 - eps && index + 1 <= t2 + eps) return "#0033A0";
+
+      const p1 = Math.max(0, Math.min(100, (t1 - index) * 100));
+      const p2 = Math.max(0, Math.min(100, (t2 - index) * 100));
+      const stops = [];
+      if (p1 > 0.01) stops.push(`#D90012 0%`, `#D90012 ${p1.toFixed(2)}%`);
+      if (p2 - p1 > 0.01) stops.push(`#0033A0 ${p1.toFixed(2)}%`, `#0033A0 ${p2.toFixed(2)}%`);
+      if (p2 < 99.99) stops.push(`#F2A800 ${p2.toFixed(2)}%`, `#F2A800 100%`);
+      return `linear-gradient(90deg, ${stops.join(", ")})`;
+    }
+
     function renderPublicCalendar() {
       const y = state.publicMonth.getFullYear();
       const m = state.publicMonth.getMonth();
       document.getElementById("pub-cal-title").textContent = state.publicMonth.toLocaleDateString("es-AR", { month: "long", year: "numeric" });
+
+      const stepEl = document.getElementById("pub-cal-step");
+      const selectingCheckout = Boolean(state.publicCheckIn && !state.publicCheckOut);
+      const hasFullRange = Boolean(state.publicCheckIn && state.publicCheckOut && state.publicCheckOut > state.publicCheckIn);
+      const totalSelectedDays = hasFullRange ? diffNights(state.publicCheckIn, state.publicCheckOut) + 1 : 0;
+
+      if (stepEl) {
+        if (selectingCheckout) {
+          stepEl.className = "mb-3 px-3.5 py-2 rounded-xl bg-amber-50 border border-amorange/50 text-xs font-bold text-amber-900 flex items-center justify-between gap-2";
+          stepEl.innerHTML = `<span>Paso 2: Elegí tu día de salida (Domingo, o el próximo Vie, Sáb o Dom)</span>`;
+        } else if (hasFullRange) {
+          const n = diffNights(state.publicCheckIn, state.publicCheckOut);
+          stepEl.className = "mb-3 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 flex items-center justify-between gap-2";
+          stepEl.innerHTML = `<span>✓ Estadía elegida: ${fmtDateAR(state.publicCheckIn)} al ${fmtDateAR(state.publicCheckOut)} (${n} ${n === 1 ? "día" : "días"})</span>`;
+        } else {
+          stepEl.className = "mb-3 px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-amblue flex items-center justify-between gap-2";
+          stepEl.innerHTML = `<span>Paso 1: Elegí tu día de entrada (solo Viernes, Sábado o Domingo)</span>`;
+        }
+      }
 
       const firstDay = new Date(y, m, 1);
       const startOffset = (firstDay.getDay() + 6) % 7;
@@ -1373,34 +1425,79 @@
         const booked = isDayBooked(state.publicCabin, iso);
         const isStart = state.publicCheckIn === iso;
         const isEnd = state.publicCheckOut === iso;
-        const inRange = state.publicCheckIn && state.publicCheckOut && iso > state.publicCheckIn && iso < state.publicCheckOut;
+        const inRange = hasFullRange && iso >= state.publicCheckIn && iso <= state.publicCheckOut;
+        const validCiDay = isValidCheckInDay(iso);
 
         let cls = "cal-day rounded-xl text-sm font-bold flex flex-col items-center justify-center border transition ";
         let disabled = false;
+        let bgStyle = "";
+        let titleAttr = "";
 
-        if (isStart || isEnd) {
-          cls += "bg-amblue text-white border-amblue shadow-md";
-        } else if (inRange) {
-          cls += "bg-amorange/25 text-night-950 border-amorange";
-        } else if (booked) {
-          cls += "bg-amred/10 text-amred/60 border-amred/25 line-through cursor-not-allowed";
-          disabled = true;
-        } else if (isPast) {
-          cls += "bg-slate-100 text-slate-300 border-slate-100 cursor-not-allowed";
-          disabled = true;
+        if (hasFullRange && inRange) {
+          const idx = diffNights(state.publicCheckIn, iso);
+          bgStyle = getArmenianBandBackground(idx, totalSelectedDays);
+          cls += "text-white font-black border-black/10 shadow-md [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] ";
+          if (validCiDay && !isPast && !booked) {
+            cls += "cursor-pointer";
+            titleAttr = "Tocá para elegir una nueva entrada desde este día";
+          } else {
+            disabled = true;
+            cls += "cursor-default";
+          }
+        } else if (selectingCheckout && isStart) {
+          bgStyle = "#D90012";
+          cls += "text-white font-black border-amred shadow-md cursor-pointer";
+          titleAttr = "Entrada seleccionada (tocá para limpiar)";
+        } else if (selectingCheckout) {
+          if (iso > state.publicCheckIn) {
+            if (isValidCheckOutFor(state.publicCabin, state.publicCheckIn, iso)) {
+              cls += "bg-white hover:bg-amber-50 hover:border-amorange text-night-950 border-amorange/80 ring-1 ring-amorange/30 cursor-pointer";
+              titleAttr = "Disponible para Check-Out (18:00 hs)";
+            } else if (booked) {
+              cls += "bg-amred/10 text-amred/60 border-amred/25 line-through cursor-not-allowed";
+              disabled = true;
+              titleAttr = "Ocupado";
+            } else {
+              cls += "bg-slate-100/80 text-slate-300 border-slate-100 cursor-not-allowed";
+              disabled = true;
+              titleAttr = "No habilitado para salida";
+            }
+          } else {
+            if (booked) {
+              cls += "bg-amred/10 text-amred/60 border-amred/25 line-through cursor-not-allowed";
+              disabled = true;
+            } else if (isPast || !validCiDay) {
+              cls += "bg-slate-100/80 text-slate-300 border-slate-100 cursor-not-allowed";
+              disabled = true;
+            } else {
+              cls += "bg-white hover:bg-blue-50 hover:border-amblue text-slate-800 border-slate-200 cursor-pointer";
+              titleAttr = "Cambiar entrada a este día";
+            }
+          }
         } else {
-          cls += "bg-white hover:bg-blue-50 hover:border-amblue text-slate-800 border-slate-200 cursor-pointer";
-        }
-
-        const canSelectAsCheckout = booked && state.publicCheckIn && !state.publicCheckOut && iso > state.publicCheckIn && !rangeHasBooking(state.publicCabin, state.publicCheckIn, iso);
-        if (canSelectAsCheckout) {
-          disabled = false;
-          cls = "cal-day rounded-xl text-sm font-bold flex flex-col items-center justify-center border transition bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-400 cursor-pointer";
+          // Modo elegir entrada (Paso 1)
+          if (booked) {
+            cls += "bg-amred/10 text-amred/60 border-amred/25 line-through cursor-not-allowed";
+            disabled = true;
+            titleAttr = "Ocupado";
+          } else if (isPast) {
+            cls += "bg-slate-100/80 text-slate-300 border-slate-100 cursor-not-allowed";
+            disabled = true;
+          } else if (!validCiDay) {
+            cls += "bg-slate-100/80 text-slate-300 border-slate-100 cursor-not-allowed";
+            disabled = true;
+            titleAttr = "Solo se puede ingresar Viernes, Sábado o Domingo";
+          } else {
+            cls += "bg-white hover:bg-blue-50 hover:border-amblue text-slate-900 border-slate-300 cursor-pointer";
+            titleAttr = "Disponible para Check-In";
+          }
         }
 
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = cls;
+        if (bgStyle) btn.style.background = bgStyle;
+        if (titleAttr) btn.title = titleAttr;
         btn.disabled = disabled;
         btn.innerHTML = `<span>${day}</span>`;
         if (!disabled) btn.onclick = () => onPublicCalendarClick(iso);
@@ -1410,12 +1507,18 @@
 
     function onPublicCalendarClick(iso) {
       if (!state.publicCheckIn || (state.publicCheckIn && state.publicCheckOut)) {
+        if (!isValidCheckInDay(iso)) return;
         state.publicCheckIn = iso;
         state.publicCheckOut = "";
-      } else if (iso <= state.publicCheckIn) {
+      } else if (iso === state.publicCheckIn) {
+        state.publicCheckIn = "";
+        state.publicCheckOut = "";
+      } else if (iso < state.publicCheckIn) {
+        if (!isValidCheckInDay(iso)) return;
         state.publicCheckIn = iso;
         state.publicCheckOut = "";
       } else {
+        if (!isValidCheckOutFor(state.publicCabin, state.publicCheckIn, iso)) return;
         state.publicCheckOut = iso;
       }
       document.getElementById("pub-checkin").value = state.publicCheckIn;
