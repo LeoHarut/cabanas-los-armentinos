@@ -737,6 +737,7 @@
                 <option value="all">Todas las cabañas</option>
                 <option value="tacuarita">Solo Tacuarita</option>
                 <option value="gaviota">Solo Gaviota</option>
+                <option value="ambas">Solo Ambas cabañas</option>
               </select>
             </div>
           </div>
@@ -744,6 +745,7 @@
           <div class="flex flex-wrap gap-3 text-xs mb-4 text-slate-600 font-medium">
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amblue"></span> Tacuarita</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amorange"></span> Gaviota</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amred"></span> Ambas cabañas</span>
             <span class="text-slate-300">|</span>
             <span>● Confirmada</span>
             <span>✓ Pagada 100%</span>
@@ -767,6 +769,7 @@
               <option value="all">Todas las cabañas</option>
               <option value="tacuarita">Tacuarita</option>
               <option value="gaviota">Gaviota</option>
+              <option value="ambas">Ambas cabañas</option>
             </select>
             <select id="list-status" onchange="renderAdminList()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
               <option value="all">Todos los estados</option>
@@ -942,6 +945,7 @@
             <select id="f-cabin" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold" required>
               <option value="tacuarita">Tacuarita (máx. 4)</option>
               <option value="gaviota">Gaviota (máx. 7)</option>
+              <option value="ambas">Ambas cabañas (máx. 11)</option>
             </select>
           </div>
           <div>
@@ -977,7 +981,11 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Día Entrada *</label>
-            <input id="f-checkin" type="date" onchange="autoSetAdminCheckInTime(); checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
+            <div class="relative w-full border border-slate-300 hover:border-amblue rounded-xl px-3 py-2 text-sm bg-white flex items-center justify-between transition">
+              <span id="f-checkin-display" class="text-slate-400">dd/mm/aaaa</span>
+              <i data-lucide="calendar" class="w-4 h-4 text-slate-500 shrink-0"></i>
+              <input id="f-checkin" type="date" onchange="syncAdminDateDisplays(); autoSetAdminCheckInTime(); checkFormWarnings(); autoSuggestPrice(false);" onclick="try{this.showPicker()}catch(e){}" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" required />
+            </div>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Hora Entrada</label>
@@ -985,7 +993,11 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Día Salida *</label>
-            <input id="f-checkout" type="date" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
+            <div class="relative w-full border border-slate-300 hover:border-amblue rounded-xl px-3 py-2 text-sm bg-white flex items-center justify-between transition">
+              <span id="f-checkout-display" class="text-slate-400">dd/mm/aaaa</span>
+              <i data-lucide="calendar" class="w-4 h-4 text-slate-500 shrink-0"></i>
+              <input id="f-checkout" type="date" onchange="syncAdminDateDisplays(); checkFormWarnings(); autoSuggestPrice(false);" onclick="try{this.showPicker()}catch(e){}" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" required />
+            </div>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Hora Salida</label>
@@ -993,31 +1005,37 @@
           </div>
         </div>
 
-        <div class="grid sm:grid-cols-4 gap-3 items-end bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-xs font-bold text-slate-600">Precio Total ($) *</label>
-              <button type="button" onclick="autoSuggestPrice(true)" class="text-[10px] text-amblue font-bold underline">Calcular</button>
+        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3">
+          <div class="grid sm:grid-cols-4 gap-3 items-end">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-bold text-slate-600">Precio Total ($) *</label>
+                <button type="button" onclick="autoSuggestPrice(true)" class="text-[10px] text-amblue font-bold underline">Calcular</button>
+              </div>
+              <input id="f-total" type="number" min="0" oninput="updateFormBalance()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white" required />
             </div>
-            <input id="f-total" type="number" min="0" oninput="updateFormBalance()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white" required />
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Seña / Pagado ($)</label>
+              <input id="f-deposit" type="number" min="0" value="0" oninput="updateFormBalance()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Falta Pagar ($)</label>
+              <div id="f-balance-display" class="w-full bg-slate-200/70 rounded-xl px-3 py-2 text-sm font-black text-slate-900">$0</div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Medio de Pago</label>
+              <select id="f-payment" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
+                <option value="Transferencia">Transferencia</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Mercado Pago">Mercado Pago</option>
+                <option value="Mixto">Mixto</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Seña / Pagado ($)</label>
-            <input id="f-deposit" type="number" min="0" value="0" oninput="updateFormBalance()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Falta Pagar ($)</label>
-            <div id="f-balance-display" class="w-full bg-slate-200/70 rounded-xl px-3 py-2 text-sm font-black text-slate-900">$0</div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Medio de Pago</label>
-            <select id="f-payment" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
-              <option value="Transferencia">Transferencia</option>
-              <option value="Efectivo">Efectivo</option>
-              <option value="Mercado Pago">Mercado Pago</option>
-              <option value="Mixto">Mixto</option>
-              <option value="Otro">Otro</option>
-            </select>
+            <label class="block text-xs font-bold text-slate-600 mb-1">¿A quién le pagaron la seña?</label>
+            <input id="f-deposit-recipient" type="text" placeholder="Ej. Leo, Vaghinak, cuenta banco..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white" />
           </div>
         </div>
 
@@ -1068,6 +1086,13 @@
         colorBg: "bg-amorange text-night-950",
         badge: "bg-amber-100 text-amber-900",
         fallbackImg: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80"
+      },
+      ambas: {
+        name: "Ambas Cabañas (Tacuarita + Gaviota)",
+        maxGuests: 11,
+        colorBg: "bg-amred text-white",
+        badge: "bg-rose-100 text-rose-900",
+        fallbackImg: "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80"
       },
       complejo: {
         name: "Complejo (Pileta y Canchas)",
@@ -1439,11 +1464,11 @@
     }
 
     function isDayBooked(cabin, iso) {
-      return state.bookedRanges.some((r) => r.cabin === cabin && iso >= r.checkIn && iso < r.checkOut);
+      return state.bookedRanges.some((r) => (r.cabin === cabin || r.cabin === "ambas") && iso >= r.checkIn && iso < r.checkOut);
     }
 
     function rangeHasBooking(cabin, checkIn, checkOut) {
-      return state.bookedRanges.some((r) => r.cabin === cabin && checkIn < r.checkOut && checkOut > r.checkIn);
+      return state.bookedRanges.some((r) => (r.cabin === cabin || r.cabin === "ambas") && checkIn < r.checkOut && checkOut > r.checkIn);
     }
 
     function changePublicMonth(delta) {
@@ -1925,7 +1950,10 @@
       for (let day = 1; day <= daysInMonth; day++) {
         const iso = toISO(new Date(y, m, day));
         const dayRes = state.reservations.filter((r) => {
-          if (filter !== "all" && r.cabin !== filter) return false;
+          if (filter !== "all") {
+            if (filter === "ambas" && r.cabin !== "ambas") return false;
+            if (filter !== "ambas" && r.cabin !== filter && r.cabin !== "ambas") return false;
+          }
           return iso >= r.checkIn && iso < r.checkOut;
         });
 
@@ -1958,10 +1986,13 @@
 
       const filtered = [...state.reservations]
         .filter((r) => {
-          if (cabin !== "all" && r.cabin !== cabin) return false;
+          if (cabin !== "all") {
+            if (cabin === "ambas" && r.cabin !== "ambas") return false;
+            if (cabin !== "ambas" && r.cabin !== cabin && r.cabin !== "ambas") return false;
+          }
           if (status !== "all" && r.status !== status) return false;
           if (q) {
-            const hay = `${r.client} ${r.dni} ${r.seller} ${r.phone} ${r.notes}`.toLowerCase();
+            const hay = `${r.client} ${r.dni} ${r.seller} ${r.depositRecipient || ""} ${r.phone} ${r.notes}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1998,7 +2029,7 @@
             </div>
             <div class="flex flex-wrap md:flex-col items-end justify-between gap-2 border-t md:border-t-0 pt-3 md:pt-0 border-slate-100">
               <div class="text-right">
-                <div class="text-xs text-slate-500">Total: <strong class="text-slate-900">${fmtMoney(r.total)}</strong> · Seña: <strong class="text-emerald-700">${fmtMoney(r.deposit)}</strong></div>
+                <div class="text-xs text-slate-500">Total: <strong class="text-slate-900">${fmtMoney(r.total)}</strong> · Seña: <strong class="text-emerald-700">${fmtMoney(r.deposit)}</strong>${r.depositRecipient ? ` <span class="text-slate-600">(a <strong>${r.depositRecipient}</strong>)</span>` : ""}</div>
                 <div class="text-sm font-black ${balance > 0 ? "text-amred" : "text-emerald-700"}">
                   ${balance > 0 ? `Falta pagar: ${fmtMoney(balance)}` : "Saldado 100%"}
                 </div>
@@ -2014,11 +2045,11 @@
     }
 
     function exportCSV() {
-      const headers = ["Cabaña", "Estado", "Responsable", "Cliente", "DNI", "Teléfono", "Entrada", "Hora Entrada", "Salida", "Hora Salida", "Huéspedes", "Total", "Seña", "Falta Pagar", "Medio Pago", "Mascotas", "Observaciones"];
+      const headers = ["Cabaña", "Estado", "Responsable", "Cliente", "DNI", "Teléfono", "Entrada", "Hora Entrada", "Salida", "Hora Salida", "Huéspedes", "Total", "Seña", "Seña pagada a", "Falta Pagar", "Medio Pago", "Mascotas", "Observaciones"];
       const rows = state.reservations.map((r) => [
         CABINS[r.cabin]?.name || r.cabin, r.status, r.seller, r.client, r.dni, r.phone,
-        r.checkIn, r.checkInTime, r.checkOut, r.checkOutTime, r.guests,
-        r.total, r.deposit, Math.max(0, (Number(r.total) || 0) - (Number(r.deposit) || 0)),
+        fmtDateAR(r.checkIn), r.checkInTime, fmtDateAR(r.checkOut), r.checkOutTime, r.guests,
+        r.total, r.deposit, r.depositRecipient || "", Math.max(0, (Number(r.total) || 0) - (Number(r.deposit) || 0)),
         r.paymentMethod, r.pets, r.notes
       ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
       const blob = new Blob(["\uFEFF" + headers.join(",") + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
@@ -2043,7 +2074,7 @@
         <div class="bg-white p-5 rounded-2xl border border-slate-200"><div class="text-xs font-bold text-slate-500">Falta Cobrar</div><div class="text-2xl font-black text-amred mt-1">${fmtMoney(totalPending)}</div></div>
       `;
 
-      document.getElementById("metrics-cabins").innerHTML = ["tacuarita", "gaviota"].map((c) => {
+      document.getElementById("metrics-cabins").innerHTML = ["tacuarita", "gaviota", "ambas"].map((c) => {
         const list = active.filter((r) => r.cabin === c);
         const sum = list.reduce((s, r) => s + (Number(r.total) || 0), 0);
         return `
@@ -2126,15 +2157,33 @@
       document.getElementById("f-checkout-time").value = res ? res.checkOutTime : getCheckOutTime();
       document.getElementById("f-total").value = res ? res.total : "";
       document.getElementById("f-deposit").value = res ? res.deposit : 0;
+      document.getElementById("f-deposit-recipient").value = res ? (res.depositRecipient || "") : "";
       document.getElementById("f-payment").value = res ? res.paymentMethod : "Transferencia";
       document.getElementById("f-guests").value = res ? res.guests : 2;
       document.getElementById("f-pets").value = res ? res.pets : "No";
       document.getElementById("f-notes").value = res ? res.notes : "";
       document.getElementById("f-delete-btn").classList.toggle("hidden", !res);
 
+      syncAdminDateDisplays();
       updateFormBalance();
       checkFormWarnings();
       document.getElementById("res-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function syncAdminDateDisplays() {
+      const ci = document.getElementById("f-checkin").value;
+      const co = document.getElementById("f-checkout").value;
+      const ciDisp = document.getElementById("f-checkin-display");
+      const coDisp = document.getElementById("f-checkout-display");
+      if (ciDisp) {
+        ciDisp.textContent = ci ? fmtDateAR(ci) : "dd/mm/aaaa";
+        ciDisp.className = ci ? "text-slate-900 font-semibold" : "text-slate-400";
+      }
+      if (coDisp) {
+        coDisp.textContent = co ? fmtDateAR(co) : "dd/mm/aaaa";
+        coDisp.className = co ? "text-slate-900 font-semibold" : "text-slate-400";
+      }
     }
 
     function autoSetAdminCheckInTime() {
@@ -2153,7 +2202,10 @@
       if (nights <= 0) return;
       if (force || !totalEl.value) {
         const cabin = document.getElementById("f-cabin").value;
-        totalEl.value = nights * (state.settings.prices[cabin] || 0);
+        const unitPrice = cabin === "ambas"
+          ? ((state.settings.prices.tacuarita || 0) + (state.settings.prices.gaviota || 0))
+          : (state.settings.prices[cabin] || 0);
+        totalEl.value = nights * unitPrice;
         updateFormBalance();
       }
     }
@@ -2182,9 +2234,12 @@
         warnings.push(`⚠️ La fecha de salida debe ser posterior a la fecha de entrada.`);
       }
       if (ci && co && co > ci && status !== "cancelada") {
-        const clash = state.reservations.find((r) => r.id !== id && r.cabin === cabin && r.status !== "cancelada" && ci < r.checkOut && co > r.checkIn);
+        const clash = state.reservations.find((r) => {
+          const sameOrOverlapCabin = (r.cabin === cabin || r.cabin === "ambas" || cabin === "ambas");
+          return r.id !== id && sameOrOverlapCabin && r.status !== "cancelada" && ci < r.checkOut && co > r.checkIn;
+        });
         if (clash) {
-          warnings.push(`🚨 Superposición detectada: choca con la reserva de ${clash.client} (${fmtDateAR(clash.checkIn)} al ${fmtDateAR(clash.checkOut)}).`);
+          warnings.push(`🚨 Superposición detectada: choca con la reserva de ${clash.client} en ${CABINS[clash.cabin]?.name || clash.cabin} (${fmtDateAR(clash.checkIn)} al ${fmtDateAR(clash.checkOut)}).`);
         }
       }
 
@@ -2221,6 +2276,7 @@
         checkOutTime: document.getElementById("f-checkout-time").value || getCheckOutTime(),
         total,
         deposit,
+        depositRecipient: document.getElementById("f-deposit-recipient").value.trim(),
         paymentMethod: document.getElementById("f-payment").value,
         guests: Number(document.getElementById("f-guests").value) || 1,
         pets: document.getElementById("f-pets").value,
