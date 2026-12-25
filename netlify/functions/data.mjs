@@ -6,6 +6,9 @@ const DEFAULT_MEDIA = {
   ],
   gaviota: [
     { type: "image", src: "img/gaviota.jpg", caption: "Cabaña Gaviota" }
+  ],
+  complejo: [
+    { type: "image", src: "img/pileta.jpg", caption: "Pileta y Canchas" }
   ]
 };
 
@@ -148,7 +151,8 @@ export default async (req) => {
         if (body.media && typeof body.media === "object") {
           db.settings.media = {
             tacuarita: Array.isArray(body.media.tacuarita) ? body.media.tacuarita : db.settings.media.tacuarita,
-            gaviota: Array.isArray(body.media.gaviota) ? body.media.gaviota : db.settings.media.gaviota
+            gaviota: Array.isArray(body.media.gaviota) ? body.media.gaviota : db.settings.media.gaviota,
+            complejo: Array.isArray(body.media.complejo) ? body.media.complejo : (db.settings.media.complejo || DEFAULT_MEDIA.complejo)
           };
           await store.setJSON("state", db);
         }
