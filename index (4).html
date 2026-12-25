@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complejo Cabaña Los Armentinos | Vuelta de Obligado, San Pedro</title>
+  <meta name="description" content="Alquiler de cabañas en Vuelta de Obligado, San Pedro, a 180km de CABA. Cabaña Tacuarita (hasta 4 personas) y Cabaña Gaviota (hasta 7 personas). Pileta, WiFi Starlink, parrilla privada." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            amred:    { DEFAULT: '#D90012', dark: '#B0000F', light: '#FF3344' },
+            amblue:   { DEFAULT: '#0033A0', dark: '#002270', bright: '#1A56DB', soft: '#3B82F6' },
+            amorange: { DEFAULT: '#F2A800', dark: '#CC8D00', light: '#FFC233' },
+            night:    { 950: '#05070C', 900: '#0A0F1C', 850: '#0F1629', 800: '#161F36' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .cal-day { min-height: 46px; }
+    @media (min-width: 768px) { .admin-cal-day { min-height: 92px; } }
+    .admin-cal-day { min-height: 68px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tricolor-bar {
+      background: linear-gradient(90deg, #D90012 0%, #D90012 33.3%, #0033A0 33.3%, #0033A0 66.6%, #F2A800 66.6%, #F2A800 100%);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 18% 20%, rgba(0, 51, 160, 0.55) 0%, rgba(10, 15, 28, 0.96) 58%),
+                  radial-gradient(circle at 85% 85%, rgba(217, 0, 18, 0.25) 0%, transparent 55%),
+                  #080C17;
+    }
+    .banner-blue-gradient {
+      background: linear-gradient(135deg, #0033A0 0%, #0044CC 55%, #002370 100%);
+    }
+    .ig-ring {
+      background: linear-gradient(45deg, #F2A800 0%, #D90012 45%, #C13584 75%, #0033A0 100%);
+    }
+    .armenia-text-equal {
+      background: linear-gradient(90deg, #D90012 0%, #D90012 33.33%, #3B82F6 33.33%, #3B82F6 66.66%, #F2A800 66.66%, #F2A800 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="bg-night-950 text-slate-100 antialiased selection:bg-amorange selection:text-night-950">
+
+  <!-- ===================== VISTA PÚBLICA (CLIENTES) ===================== -->
+  <div id="public-view">
+    <div class="h-1 w-full tricolor-bar"></div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-night-950/90 backdrop-blur-md border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <!-- Logo + Nombre tricolor solicitado -->
+          <a href="#inicio" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-tr from-amred via-amblue to-amorange p-[2px] shadow-md shrink-0">
+              <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCAC0ALQDASIAAhEBAxEB/8QAHQAAAQUBAQEBAAAAAAAAAAAABQADBAYHAgEICf/EAEoQAAIBAwMCAwUGAgUJBQkAAAECAwAEEQUSIQYxE0FRByJhcYEUIzKRobFCwRUWUmLRCCQzY3Ki4fDxQ3OCksIXJSZTZKOys9L/xAAaAQADAQEBAQAAAAAAAAAAAAACAwQFAQAG/8QANBEAAgECBQIDBwMDBQAAAAAAAQIAAxEEEhMhMUFRBWGxFCIyM3GBkSNCwbLR8FJyoaLh/9oADAMBAAIRAxEAPwD6KCV7sp8R174fwrAFeW6cj7K5KkVKMfrXJjo1rwTTkbFLFSPCpbMVSla8S1OMbM1wYz5dqlhKjX96ljNY2/htLc3svhxRJjOAMu59FVeSfiB3IqpHvFFY1t5rk8VKlQAmo7DB5pwaKKzjaK9Feha62GmBoorOMClinAlehQDR3gFY1jNIR5p/b8KWK7eCRaKFcODnB9fSs/m6H1vW73Upru7kMqstsjz7EjnjBLeIAFbHcADGeO9aDyKdjc5FLq0lqiz8QlcrxPmHqPRrjQ72e3lgaW4hbwyCu7eO4Zs8A57fDnHNUZLPUb+S5uEULNGQJFGCMnsOeM57fOvpDrkQ3vVspv54pbLTLdLl7MWmx3zgDEwOWOc+76ACse1tH1fV7y16asWhE106iMQP93uKncWOdpAI45OO1fMvh6mHZlpWIP8Ax9fKXXDgFtoEvNLikRbueTFtDG2ArnYxJwoGMnhyc9+QRVUltZL430NsY1khA3BsqFOe+R2Xv345rUZLC707on7bfbtJvUdkBuEVZZAFKoUPOFOD7uOPUd6i2d7rPWGlPaSW6TeFCW3RQxx7k2+GSXX05/EB5kDzohQegjMWLEcbTuzG1rSnXfs+WJozPrumwyOm4xGQPs5IxkZyOKVHbgz6c4tLuPwJoFEfhxbGwFGBnOOePyxSrO9t7k/9f7QzR32n2itox8j+VdfY2H8P6UZ07W+m9T2iy13TLgngCO4Qk9vLPxH50cXT43UMhVgexHIojmHMv1E7ykNbH+zTTQYq7yaUp/hBofcaOOcDFdDkToKniVNoseVceHRmfT3jJ901FFqd3Y1TTrGAySKiRxRvNM6xxRqXd3OAqgZJPwA5rNeh+qJ+rPaT1BMVZLGLT1jtI2GCkfiKcn0Zs7j9B5UY9pWs5EfT1s2SwSW929ypOUh/8WNx/ugD+Kqx7I4m/wDaF1SzYJ+zY/Jkz+tXYatqu6D9oBJ8ydh+LmPbDDD4XWcXL7AeXVvzYCafMnvEVHZcfKptwPePFRjxVivMcrI+3HavR8adIzXojJ8s05XvFlY1XQUmnVg7nB45qDrOsJoNpb3UsLeBOu7xGB93se3yP/XGKM1Aouxiyl+JKkMVuN0sgQcZJ7DJwCT5DNPm1bcVxlgASPMA9qwP2ke1m/i0+SwhniiMshbxI5BueHG0qV527u/1qL0t7ahZSjUtRR5polEYiM2TcMCeWPG1VDH1zx6V1a2ZQyjaKJANjPoHZ7oYEFT2I5FcA7T2rPvZx7R7TqZI9OhEn9KzzEtbqhKwLkl5G4wo4AAz6edaPKgVjxxTA/eesDvBuv6Fb9S6Pc6fI628k7Rt9oWMM6lGBHpnt61RNR9lltbaxLN01eNaalaw4ihupwivuUDchUggfiyCOeRnGK0dn8GSM4yr+6BnnORUbTtQ6X6j1+ewU2NzrNg7I8MiDxl24BOCOR7wHPqfjSqlJX36wlYrtMXm9nd5A323Vp9BeUhYpRdO0UKlgDtRuAcKpwVPxJ5or0XEen1EWjCy1cW4Evh2hWFpkCk72Qj70ZcoAcEnt2NFOrm0TpzpRU1K/tp7i5uCmm6fAokhiUvhgIpMj0HHAI488gp78TaXqOn2mlwaTfbBbPcvbOI53bCMruSQRtDAEcBgW93vWYVGGa/HX6ylSam0c0+E6fHLbp0xdoySt4kenxxxQo/8SgPvJ5zzux6AAYpVmE8/VVne3kNpfw3aJLta4n1WOF5GAAydwJbgAbvMClSFfOM1+fpHcbWjSXKjBBhY54KvRmx17VNMYPaXl7bkecMzL8PI1kgNzCSN4bHmFOKfg1S8QgKzc8YDEfvWwaStD1WHIm9W3tg6ysgBH1HekDPE2H9f7QPrVi0//KM6uteLhtOvh/roNp8/NSP+RXzlb9Q3jMFVnYgFsZB4HJqUvUcjt76KxHfKUk4OmeQJ3VB6T6osv8pmJgBqnTXze0uf/Sw/nRMf5Q/SU1pO6WGpx3yoTHBNCpR3xwC6twM9z6V8kJ1DED70S4+BIqQ2rJh3BO5eNpOcGhTwtKjhUG5jadamDeobKNzNks+sdHN1dXV9fePfSu0rO3ubnYEljn44wPIYHlVo9ickF51p1JN40arLbEx73A35kXt6187aLaPq9y5dyIYxukbzPwHzop1KI4BAr7EBcsgPpgdqpxuBw2BKYSgSWO7fUj/PtDo4yv4gtXFVgAgACjyB/wA+8+2p9HmbLCJyPUDIodLYOpwVNfFNnq1/YkSWmo3cBHZoLp0x+Rq16d7YOuNMAEPUl9Ki/wDZ3W2dfruBP61MMMw4MmK34n1Otk5YcUG1XVja2d2Y5Le2kt4y5a5dQkn90H5Hv61itp/lK9WWhUXWm6Nd4PLNA8RP/lbH6VWus/atJ1hdSXEukC1yoAht7jeg8iPeAO05Jx6k15qdReIBptbYTatF9pdh1TYvZ2MISWKGNGuLgbEeU4G1e/G4H3jx5DJqj+0fqu9uembrTrm7kt7cXTlHt4y8Emw44c+9jzHGeSKw6LXbi1vHmML424iRcrHHjtwM5GM/Uk5qJf67c3r5uWV4o9xRHLDGfXP0/Ku1KLsdjtJTqBd1M61u4s5bKKG2tzuinbxr+VSJJQQMLsJIAXHbzyOaDxxoJJgspCgEITwT6cV5PcyXChNpKONuEIOBn4fLzqFO7wN7sUqS8Yds4xVq3AtIGv1E2n2LWrWPUyX7av8AZ4lmVXWNgPEU95CDwEQckmvqwSWd7L4VreW9w+3cAkquxGAc8H0IP1r8521iVsoLgBCNpO4gY9KM9LdfXnSi659ltEktdUtHsXWaU70DAfeKRjkEZH5VwqeSYxG2sZ97auosNOklliuGAZMCBNz53AcDz75+QNfD3tR62n1vrXVr6KWS2bxinhW8ze6V4IyefxDPzJx5VBs/a31Pb2OqWU+s3d1p15B9mkhupy4C9l255Uj1GKz+WaISblOVbvngZ9a8onWbMLCT7vWbu6ug0jM0rHsWyd2fI5455q1Re2DXrfT5bO/vpLtCSoV53ZQe34c4P/OKz1JEcz75kUuhwSM5I5A+GSMUMmk9wJu47d8UFfC0665KguIdNmTdTNo07qGD7HHNNcNLJPmQj3m8PJxtyuO2PPmlWMpdSRoqZDYGORmlWW3gdFiTvKRinE05L+ALykyn1WT/ABpC4gccyzfIqpqaehdfHAtIpP8Au50P86ZfpHXoT72mynH9kqf51q6ZHSaWem3URqMxSOoaRAvq0dEIbeMx4+0wHnPDEYoFh4WVXUqxUNg47GiNjp95qnirZRGV413EZAwPrQWvwYRpBRcyW0ADgLh2Hve64am4LCUy/dIxMzYOcYzTM+nXumpH9tgMUkoLA8YOPTHpxTCXTW00cqtho2DDPb602lVqUWDodxFHDJVWzcGaNpcEOl2TgMAoG6SQ8Z9TVJ6n1K41+8DROqWsAKwpnBbPcn511rPUL6hGkFuTHbgBnUHlm9M+goWk8g7yMfgTmo6aVGc16huxltULkFGmLKJAKXcRwHwSccHP7V2l/fQHIkOceeaJeOzIQ6xuP7yimpAjZzEnPpVOoZOMLGDrV+qEvtIyV7jnFcnqKVR95BnIzzmntygYZW+Stx+tMOkLtkoQPkM1zU7ieOGI4MbPUkb94ivyNIdRWjj33ZT6jkV5JbwysMqo9WYenbtUK501X/AYSB5AkH9RQkqek6KdReslS6vp8gC7t+f4io4po3ULHEV2V/u7jj96GSaPEWJCxqDj8L4/lQ97CGOXkSFefd3fDjn4V4ZehnitTkgGHTEJwSJYXwP4gPy5FMTWMuHzbZVhzsBUY+hoGbRwPdmdW8q8H9IRD7u7cE/w5Irtz0aAaVM/GknzQK4RSsyqowF3Aj9QKhta7GG2T3f76HPy4zXLX+rRHH2gMPU0l1q9JAkgt5MkD3lH5/Kuh3HaKOFoHoRI11DcDBARgPRwD+RxUSWyuRIPunKjnj3v2owNbCkeJpyEf6tiK8/p3TLmJ0+ySIcEZDDvj86IVXP7Yl8LRX99oGjnKKVVmwDz86VORSAr2C/AUqfILzatbdbjUvHEghZlGVt5mwuPI4xzU/oWeb+tkFvLcXUkctvMPCnZmXIUEHknninrfonX4ZGR9KnkjwecJ6cc5qf0p03rVp1bYXd5pt1FDFHKryOgCjKEDmosJr6q5gbTWxIo6bZSLyg64QuqsFBUeGAcjHIJBrvTNWutMeRrWXYZVCsdoORnPn8a86llFxq7JHwyBoyR672piTp3VbckPKVI9cH+VKSqqKAxtNKqAeRcSdqmt3urSI15KJCmcEKF74Hl8h+VNWL5kkz29zI9RvFBrqK9s5FWWZT+E/hHIzgjtRG3P3j84wufyYGu1agZCRO0VW4CiaDfpYLd3EB6f0t443KggujED1we9MrZ6O3DdOov/d3jj9xUHW9f+ya5qEJgDbJSN275VGj6pjzhrZvowq45uw/AmKGt+4/kw5Z6HoN9dpbnTryAuGwVuwwGBnttoSsPTk6lvs2ux+nET/saMdM6rDfa7ZokJRyH944/sGsug61EbbTbxEgkf6QjtQ1VYICqi8JK7hiM5tLjLadLg4e/1mA9vfsQwH5Go2s6LY2GkwapaX73FlcJujkki8Mkh9pBU896rEHWMWo3cFuEEZmcJkyZCknGTV16osJIfZ/odozqWXxdzLkg/f5xz86nY+6cwsdu/cCV0atQuAGuN+3YmVMMrqGXlT51y4J4AHPrTCC8VQI7cSKB3B2/pXIuJmYpLB4fukj3s5wcGgzAmwMvVgdjLN/UTWJIw6nTm3AZX7bGGBIBwQ2MHB7VHl6A19VLDT0dR/FHcxN+zVctVEIkuVITAucc48okoFrP2WOztGYRhfDvDnIHGxKpZEF9jtMpcXV24/H/ALKvedJ6tYxGW602VIs43naR+hNCPBaRBhXZc+QJq49LPbz6D1SYCpCi2BCPuH43/KqvBbuyZaVSD2IcfyepKj5SLdRf1mjRJqKS3e3pBzpsyPeXHwNMiFScgqfh/wAKMsjquPF88j7w/wD9GvVuJ4yvvKyr3Bkzn8xQahPSNCDrAlxAXhZREgA5yqUL6d0Kz1O4t4dTvpLKKScI05QFY1PGSCQc5/IVZ7uVJklkZXE2PdJcYH0A7UNj1ZJLWWOMvFeoTIhiHib2Xgd+2ASeO/rVFF2sbTJ8Ryh1h2f2TXNoyi7luojKokjjVVZkjP4Q5JHvY74GKVURtW1jIP2m6YNyCVYceX6Uqb7/APqmf7vafRs1mLW9gvoLYeJaHlDxvTByD9BXmiatbXnXVjJHbmHxXZAM9/cf0qelpqwQeHoeppxg+4Oe/qvxodp3T2q23VmhXn9D3sUMdwWnkcAIi7WGT9TWN4XRrrVTUU7W7959F4kaZR2Vhv5iUDqDcmtuTjiaQAAY7Smr5qEklxdMrIxRBxnB/nVF6sGzXrkelxN/+dXy6u457lnjI2MBk7cZ+lLxl8ym3Gb1jz8Fr829JRuqwFkBIC+6McAc7x8aiQhnlKoOdrfpz/Kp/WQC7CD3Xt9RQuKZreQupGdrKc+hFU0jfDn7zlFbMJYOpnhPUOoliuTIG5PqimhiNAWwGQH/AGqJa3oeoapq95c2sKPExQbnmSPnw0zwzA/WoS9J6r/EtoufW+gGP9+voVpki4ny7OAxEsfQ7xjqjTlVlLFmHBz/AAmqI3tL19XdTrYIVjw0UR8/ilX7ojp660/qfT7me4sgqucql3E5OVOMAMSayq79nt1FcSyS6703EjStgvqS+p44XvRsjhRY2gqyljeFl9oevyy4W+t5G4I/zO3JH+5V61vVbrWugenNQvPD+03CzFzGgRcifAwB8AKzSy6Tjt5d0nVXS+NmONRJ/ZK0bWLdbL2c9KwJdW12irLia1cvE+Z88EgZ/KosSH0mzeX9Ql+AK665fP0MCWMZkQgFRyeTQm+4uR6iNz/vmitg4WM5baScUIvHBnPOT4cgP/nNY9G+u02Le9NA1S7lhuNREcNpKTqD5+0xB8YjTtnt3oF1RrL2+jQM2naPIWtr1ts1mrL7oj4AzwDnn149KsNzZ2NzcXzXGpLC/wBulPhiF3KnYgwSOPQ/WgXWFnpA0y2WbWHiQWd6Ay2LPuB8Lccbh24488/CvobnORPmSNgYL6E1j7f0f1g507TLMRPag/0faiHdkv8AiwTmgcCuAsrSkcYI2sD8u1GejINMtuiOr/6M1Ge+LzWayeLZm328vjGWbdnn0oIumbkyYifrGKzMYP1N+w/mbvh3ydu59BJZhmkG6ISFWHA2tz+leol7EoRoWAPA3Rkj9UqIdNCbSIIcE8l5VAA+J28VKS1WJcnwdw7bpAcfQpipCABLlJJtIl5b/dMjuVLkhiVxtznn8I/ega9M2UeQL6aRQeVjQc1Yb2RioGYMFs+4FGPyUfvVee9XxGjy7OCc+Edv6+dNps4HuxVWjRc/qC5hsXum2xb7RYyXUkrGTxJN+7BPY7WGcfHmlVYv5fFmU/erhAP9Lgn4+dKmhSdyZC9OkGICzZPAaSX3vHYbe7OxqVpFksXUWiyrERi8j5wT34/nXltZdVQoqtpmqSJ5F7djj5EiptlZ9SjV9JL6ZcRW63cTymbamFDDJwWz+lQ4bCYrWRiDYEd+8uxHiGH0XXbcHt2lL6yLf1ivxxtS6lAx8SDXKdSXe1QRGCABnBrrrMY6p1ZSe145x8wKEjAABNVtSVmYMOCfWEouiHyHoI/ql1JqS++w3YK58sZHl9KbDbmXHHf9jUYXEDyyRxzKzocMoPINOowyvHr+xoXUJTIUdI2lYsLHrCPVxjGuTs6KS8UB7c/6JKChoS3uquPPgUY6yRm1ZGAzutLc/wD2lqvqCoyeK2V+ET5Z/jP1l29nU6/1s0tfsyJmTORxn3TzWU6vd3kl5drK52xTuEXb6uf8K032e7f636RtckmXBB/2TVf1HXOmor66CdKGVhNIGa41SU5O45OFUYoioKC56wL2Y27TOyzs+XDYA4yK28HPsm6PHok5/K4qlN1NpKtmHo/SAf8AWz3Mn/rFaBqV4l77O+l5ktLWzR4rgiC1UrGmJh2BJPx71LigBQYg9v6hLcAT7Slx39DKkZCM8024UqxwM4xmo11cxwjLnJPZR51Hg1KO4uWhHDHkZP6VEF6ibbVUVsp6zQ9esLuZ9Qe1Vyw1CZjtPkUT/CgGuaVq17o1ktvpl9cyCzvQQkDscs0OB27nBx8quVxc3EVtqzQyyRk3MpJjYj+AelZ11NqF7JodqGvLg7rC8Ylpm5PiQgE8+la+UbmfLknjzhDo/RdU6f6H6uOp6bdWIuLi0EQuUKlwN+cA/MUKDYjX1xTfs+k/+A+sXdw3+d2Qzuz/APMpu4dre2MpRsAZ/Caz8QP1BbsP5m54e4FE37n0EV5l7eVf4ipA+deSOW254OPWo0E8l2CoibsefkOakWulX08FoVjULMvuEuMHA/wFLyXjtdL3JntqRJe28bhSm8blYZDD0I8xRPrKK0senfEhjiGZYwuxQhAJPY+lDYdOuhqcVuPCM3cDxAAfPucCnb3SbjqGL7AHW3dWDlplwOPLP1o1UWtIa9YGoCDKNK0MhDPKI2I5BUyfXOaVF9V6XutCmjtpLuIl0Eg8McYJI9fhSpgpmJNYE8TQr1Hu7g+Nc3c7efjTuf3NQLO2ii6i0F9o3LqMHPc/6QVdrHovWZbgk6W8QI/FLtUfqa6foHUIdRs557rToEtrqOdt90ucKwJGBnnAqbDYfFaillNtuY2viMPptlYX8pVuvo1i6w1g+Zud35oKqeoXpjAx2BxV86pto9Z6zvihke0muwGljHAAQAkH0z51WOq+mhZystok0sQwRITnP5U/IdV/9x9ZR7SiUaak75R6QPbafG12txvkDE8qCMftU+3kDShRwM4/So8G9QuILlmHOEgdv2FWTT9Hae1Qm3ZGJy0hCggfInNBUpM6kWjVr0aJBB5O886pgM2owMM4aztv/wBS0GWzB44/OtGW/tbdIjLZ6ZdTQxrF4kkYZyFGASN5HbjtXE3WC2aApdabaYH4Y7VE/XbWkmQKLmYFQsWJA6wH0Hp7xdV6RMsUhVJwSwU4AwfOgNz7NOpLzULt4dDv2Rp5GDGEqCCx5y2Kt59odxNFvj1iaRezBHAQfL/pQy967eKIyFXmc92Jzn88CvNVpWyzi0qt81oGX2R9SKN01ta2w/8AqLyJP03GrZqemTad0f0/ou+G4vLZJhL9lkEiKHlBHvDjtVX0zrWbWNSgtm02cQSSbGlBO2MepIBFW+a4iRFKb2ZfwxgZz9SaXURaiFAObet/4jKNVqNQOTx/a0ofU2jpbLapvlbxRkkYBVucj9BUjSdKeQE3FvIqleCARz9KCdVXjydTyboNm+OMbXAZhx8OKtPR0/2T7fbzWzSAOpJBxt93tUopgtklpquqGqW5ltE2mTqyHSZ52kczSb7tgu8gA/hA447GuWewMaxP03pjRKjRqs4aTCsQWHvMQclVOCPKnIp7RS21Hjc8A+8QfliqX1J1zH07qv2SWwmkiCrItwjhd+R8R5HI71bmcTOAVuJapI1vNPm04WVlbWcjrI0VpbLCHK5wTsAzjJ71ButNs5IxDKqFMbeWIBHpyaBWvtP0Odcz2V4n98r4n7NxRa0676IklDnwIZj3eSAg/mV/nSiMxuYwEqLCcQ6Docal4JVJJ5Tc79x6DPFEU06CNAkaySooAVRGQq+gGaKW/VHTFxlbfUYvw7gvr9fXyxTumarpGoziG1kn3HJ2yQsi/VsYz9aLTA5gapMDpp5iwwtUTaM/eP3+YA4/On3s7p2PgNZoCePuyx/erMbIBtxXOAc47fCuTamI5Kbl/tKMYORx8aIIIJcyhXvSuq6hMJZLyE4G0f5qpwMn/GlWgKhAGxgy+pfmlRZBBzmZxP15pU1um67klPcZkGD9CaGTdf6bCfu9ufgf8BQaL2eWQmzJqVyLc9iI1DfU81QdQhEF/cW6FwscjINx5wDxXHDL8UYhVvhmnP7Uo4h9zbjOfxbMn9aYf2n3Mxbwbdg55zFEgz+QNZ4t6dOCiLAmI5kZQ2Phg8VofSPV089i8N14QnhZQkscYXcp9QuPiK4q5p52yxpeoOqNYL/Z7Kc7sEli2MevkK7/AKD6nuFzcXUFoG8sqD+gJo82uSS3G3IKYJLHgHHYDHwqNPc3Vywjjwct3IBIwex+nlTdIRWsYIHRl5Jj7TrcjZOCsasf3IFPx9GaFauourm8nZjjG8L+w/nRlLS6mUhd4cd1A2gg+ePSuk0x5ImaTaPIgMfe/If8a7pW6QDVJ6zJrrUJoJZbeKeSGKORgEBwRz610uv3FhEptriRZ2PMm7J/WtVuOk9OcFprcT8lSSpJHpwKak6L0BFLNYKxUjAKsPqRn9KX7KQb3j/bAVy2jPTPVM+paNbvcTZudxDAAANzgH0586Jz3ckgA3OAAR7vn86J6f07CifZ4LaO32rhEY7dxz2H/IoovS9+y7o7VwTw0cmFx643cEfWnqVtYG8mZGvci312mL9SrL/Tm+GOXCRp7+0kEjPOaOdLXlw737XaSGaRkbOCoOAQcdvhWqHo26AJZoFQjHDr6eYrqPofUZbdmWSFnAHZhz8Mk8DFLFIK+ff8R7V2alpG35lNi1EhcASc+b5od1H1JLYaJdz27IZ1QBS6hguSBnB7nvV4m6I1OK2G6P77IGIiDx8SPpQm96OuZm+yvbJKXXDrGpYL65yAD+dNLC3aTCmb7C/03mHPqt1q+RdyeJKg3K+0KceY4Ap2JbQqkLxvcTSEAYYhjz24rTZehNNguH8SzeOSPgxY90/89+K7j6e0+2DtHBFHggkBSMH1GBnz/SkezsTmvK/a1UZSu8By+z3Qpt4try8hfGVHDj88fzqBL7PZI5YltddOWJwsispyO+CDVxWHw5Pu7pWRTxwTg45xn60kSSBDGhjB5yvOB549aeaS9pIKrDrKjHoHWNhzZ63I3GQq3TfsRiplt1B7R9OOEknl88lEfP1HNWBrm4jUnDZ48+Acehpk6hKyKX8Rjn3QwHb+f50JoLDFdoKX2o9ZQ5SS3kLg+9usGJz9KVE21kRHDKcnnjBH6kUq5ojvO6x7SfLYLcqylXiPltPb44qvX3QcN3GWz4jHnenD5/nVM03rXVtGAhNwJoF7RT5Zfoe4/OrrpHtM06+KxzILOfsDKSyH/wAQGR9QaRm+8oKj6QW/s0hEm+5vpJEPZEXD4Hr6VY9N6TstJjVLNG2M2ZJJWLNnyA4xVqs7pb2GOVoGkjP4ZYyHQ/EMP54NPSaRBNv8GSRJG7B+R8h6fIU5KlMci0Q9OoeDeCI7e2t0Dxx5VV3c4Y5yMeXA+Px+deQRRxZjCfeLySrEgDPpx/jROXTb21RjFbb1I52Ac/E+nP0oat3bRnw/Ad5GcjYp4IGOT2/4VUrK24MkZWXkSQ7PKPCZSgIxzwW71xKDFECZFygUkrk5x6Y+POO3rXBtla5WIgAt7wG4ktkHPxxmmmgJjCtGA/AEbAkDnGTjH/SuzkfMymESq7AY77hznHf8+fSpNjrI04TF4XdSq5aMAyHJAOf7oz3obIEDCMll3E4ZRkAeZ/eoMUCQM8ke9PEBBkkbc47HA8/LNT4gMUsspwrKtQEzRLF72wvBcaWbO4nddphIJJGc8EKNp4780cbqqNHWC6S4hnb8SxBZgD6ZTP7Vlb6w39H+Ig3Oo2y+vz+GfWoGl6u2h6m0lk9yiPiISK59zd3+RzUeu1H3V4mgaC4i71OfKbGb3RZneGe7WJxwUljkQ59O1OwX2gRykxavamUjBUOSePhj5+VY7a61faHrcfg38ssiEYduQxPzqMusavo2spdx6hcytuMgMagn3s/rzRDHN1EA+HJ0Y8Tbx1HpUQcw3U90YwGP2W1klwPXIGP1oPedTXfUcMlpa6XMYW/7SVlMo+IiU5B+Z+lZVBrmoadrMV9Df3viB/EZFGz5qcV1fXy3esG/Txp55JBISZThGPwoXxbuLKJ2ngqVM5jc/eXafU7NLW5hkuo7j7OAZLJNyzd8fhIxnPxqv2ruPEYEBFOBvc+9x3/P0oZCFmvriRBmO6O4+GpB45JJ+hr2xWfbl4ipIJZDkg47fPn/AKU7Bq4vm4isfUR7ZeYYlRZkDIQJA2SCPLHIBPauYblJVAYyKHH415yc5Ix378Y+FcRmMRhEEzsUzubgDjkBiAB2P8qUsVwiST26dtzEL7pz6DOefhgd6u2HMzfpOVVbllO9HRsggj3j3yBn+fFI+EheNogd5wrc8ADOM9vrXLtGsYYhWdiQQCDg5wMgYxnOfXyNOSRXckStDGsuXYM/ibERfUHzyf3NczACdykmwkCOKIoDbGGWM/xAqRn5k0qMQ6ajBmlKlmOQFUNgYA7nvSoNZO8ZpN2mFwdN30/vyAQxDlmJB49aNSdHm4tkksboTThfejfALc9xjt3HBo3JbrK6btybgFAccHPZhmubS4lbfDbxeKoGXiPAGDg9sD/D86mWkqm0paqzbyn2uoav07c7ree4spQedpwCfQjsavGk+1kuUTW7Es68farI7JB817GmpZ1u4TBcLbTQ+9kbQ+0nzU/AflQm96MEiztbMsLxZLRsxK4+Z7frQmnfidFS3M2jRep7HWIQ2malHdMvJiIxIvzQ4P5ZqfeNaTgG7tzlsjIBPz7dq+Yp7K80yZGdZIZBgq6n68MKtuje1TqHSNsc8qX9uP4Ljlvo45/PNCAVMZswmv3mgRXDJLbXCqSwbDKASPTcOcUJube4tiz/AGF3tuRtALZ+o+XPaomk+07pvVyq3aS6XdH+N/ejB/2h2+oq8W9x4Vm16NQt5LLuJg6lT9c4pq1nHMU9BDxtKetyzM48LxFUDaA2CDj0I4+WajiEwx4EIGTgl+TjHGAPTH7/AArvWvaV0vHuRmeWeNsqbRQ4JHmTkL+dDdI1teobWa8s4ZI0Sdh4czjOMDnjjz9MU9aobaTtSKydBaQySPFK7qE90k5HYYAYnuPhiu0jeazWwSVlhLBguBsyo4J47Z8+9drcXEyMi3GFABVtuwgeec/8eKjI0njJPCY3mySrxrsLpwQV/X/Cj2ixcTyfTkRHXcHEa5Y7uWP9nn+WfIedI2trBC8kkrRbj7ylyvfny5xwee37UB6w1J7O9tlukJWVWZjGwIJzgEc847fQ0CttVi3gGSIxquMSLgn557fSpalZFbLYbSylQqOoa53l6S0tF2gOdzEDww5Pit6H48ivbaytYfD8FFl3AN4ix8ofXI788Y/Wqnd6vC8ShbhQW4ZVk4A+GO9HOn9Z/wDdzOCjRxSiNHlI44BOATnj+Y9BR0qys1rWg1qDquYm8LQpCgimSXAZiu0kkA5/TGD+VTHEqlXO4JL7rkRgbAMnORz35z8aj20zFNuwPL7uxAMBhk8/HuPOvGcSziMEkxAuEQ5yCOQwHoDny/SqbyS0nJp080iMiyyNlN20kIcHuW9fPHlRSLp5ZY45by7jG5mASEbixB4+uD6Z/esJ6w6p1XTerL59Ovrq1jZUBRHKq3uDnb2579qmaT7XNVhUJdIkmDxNCoR1PrjsTUr1jewlSUBYEzbLuOC2KrFbgSschmABx68/vQ/UpliiaWRm8JM+8SI0x/tMeay7V/ahdyKBYW7JJsCtcTcuT5nA4GapV7ql7qcvi3lzJKe/vngfIeVTM9zKFS01y5670K1lMSzxuF/iWNnH5+dKsjgtVmTcbmCPn8Lk5/QGlQw7eU0VZd1pMFVUWKJ8Bc+9hT3z39frUXwUn378khe+fLHb9aVKr+shisdCsYZ4jHEV8RlBwx88k/tRO0RTPblB4ZecKdvPBz657Y/WlSpZ2G0YNyLzjq2LwIp443ZUYEMBj3vnWWXI2Se72x2pUqjuS80qqqEFhPEYnNe7m8No9x8POdueM+uPWlSpskMjsxLEZ7mtU9mUXi9O6jKXdXS442tjHCmlSplP4oqp8MOPcGyjSZER3cSt95k7eCMDzxRLTGlv9Nt2mmky6SEYP4Ni5AGew4pUqptJryk+0W3WG704qWw8bHBPAw+OPyFVVOGHxFKlWRi/mGb+B+UIvwlgO2atnR0kn2OVd/uBi20qpBIXI7jPlSpV3BfNnMd8oy3tfTvPPGWGFi90hQNgJbIH5fvTy5ma3kY/6TBZccEnK55+C0qVa5mBKv1f07p13ppuXgxcxIAJVPvMMLwfXuayK5iWGaQLn3TgUqVR1vjllL5c98R8cseKSe+4JJNKlUzSunyIatkHgjilSpUEqn//2Q==" alt="Complejo Cabaña Los Armentinos" class="w-full h-full rounded-full object-cover bg-night-950" />
+            </div>
+            <div class="leading-tight min-w-0">
+              <div class="font-black tracking-tight text-xs sm:text-base truncate">
+                <span class="text-amred">Complejo</span>
+                <span class="text-amblue-soft"> Cabaña Los</span>
+                <span class="text-amorange"> Armentinos</span>
+              </div>
+              <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate mt-0.5">
+                Vuelta de Obligado, San Pedro, a 180km de CABA
+              </div>
+            </div>
+          </a>
+
+          <!-- Barra rápida -->
+          <a href="#calendario" class="hidden lg:flex items-center gap-2.5 flex-1 max-w-xs bg-night-900 hover:bg-night-850 border border-white/10 hover:border-amblue-soft/50 rounded-full px-4 py-2 text-xs text-slate-400 transition">
+            <i data-lucide="calendar-search" class="w-4 h-4 text-amorange shrink-0"></i>
+            <span class="truncate">Elegí tus fechas y cotizá...</span>
+          </a>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="#calendario" class="inline-flex items-center gap-1.5 bg-amred hover:bg-amred-dark text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition shadow-lg shadow-amred/25">
+              <span>Reservar</span>
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+            </a>
+            <a id="nav-wa-btn" href="https://wa.me/5491164593377" target="_blank" title="WhatsApp" class="inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition shadow-lg shadow-emerald-500/25">
+              <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42ZM12.06 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+              <span class="hidden sm:inline">WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pills de navegación -->
+        <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 text-xs font-semibold">
+          <a href="#inicio" class="px-4 py-1.5 rounded-full bg-amblue text-white whitespace-nowrap shadow shadow-amblue/30">Todo</a>
+          <a href="#calendario" class="px-4 py-1.5 rounded-full bg-night-900 border border-amorange/60 text-amorange hover:bg-amorange hover:text-night-950 whitespace-nowrap transition">Elegir fechas</a>
+          <a href="#cabanas" onclick="setPublicCabin('tacuarita')" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Cabaña Tacuarita</a>
+          <a href="#cabanas" onclick="setPublicCabin('gaviota')" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Cabaña Gaviota</a>
+          <a href="#complejo" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Pileta y Parque</a>
+          <a href="#instagram" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Instagram</a>
+          <a href="#ubicacion" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Ubicación</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO CARD -->
+    <section id="inicio" class="max-w-6xl mx-auto px-4 pt-6 pb-8">
+      <div class="hero-gradient rounded-3xl border border-white/10 p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden relative">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3.5 py-1.5 text-xs font-bold">
+              <span class="flex gap-1">
+                <span class="w-2 h-2 rounded-full bg-amred"></span>
+                <span class="w-2 h-2 rounded-full bg-amblue-soft"></span>
+                <span class="w-2 h-2 rounded-full bg-amorange"></span>
+              </span>
+              <span class="text-slate-200">VUELTA DE OBLIGADO · SAN PEDRO · A 180 KM DE CABA</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.05]">
+              <span class="block text-amred">Tu escapada en</span>
+              <span class="block text-amorange">Vuelta de</span>
+              <span class="block text-amblue-soft">Obligado</span>
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-base max-w-lg leading-relaxed">
+              Elegí tus días directo en el calendario, mirá el precio al instante y coordiná tu reserva por WhatsApp. Pileta 16×6 m, WiFi Starlink y parrilla privada.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="#calendario" class="inline-flex items-center gap-2 bg-amred hover:bg-amred-dark text-white font-bold text-sm px-6 py-3.5 rounded-2xl transition shadow-lg shadow-amred/25">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i> Elegir mis fechas
+              </a>
+              <a href="#cabanas" class="inline-flex items-center gap-2 bg-night-900/80 hover:bg-night-800 border border-white/15 text-white font-bold text-sm px-6 py-3.5 rounded-2xl transition">
+                Ver fotos y videos
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-3 shadow-2xl">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="col-span-2 relative h-44 sm:h-48 rounded-2xl overflow-hidden bg-slate-100">
+                  <img src="img/portada.jpg" onerror="this.src='https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80'" alt="Complejo Cabaña Los Armentinos" class="w-full h-full object-cover" />
+                  <span class="absolute top-2.5 left-2.5 bg-amred text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow">Río Paraná 807</span>
+                </div>
+                <div class="relative h-28 rounded-2xl overflow-hidden bg-slate-100">
+                  <img src="img/tacuarita.jpg" onerror="this.src='https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=600&q=80'" alt="Cabaña Tacuarita" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-2 left-2 bg-night-950/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">Tacuarita · 4 pers.</span>
+                </div>
+                <div class="relative h-28 rounded-2xl overflow-hidden bg-slate-100">
+                  <img src="img/gaviota.jpg" onerror="this.src='https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80'" alt="Cabaña Gaviota" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-2 left-2 bg-night-950/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">Gaviota · 7 pers.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARJETAS DE CABAÑAS CON GALERÍA DE FOTOS Y VIDEOS -->
+    <section id="cabanas" class="max-w-6xl mx-auto px-4 py-8">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <span class="text-xs font-black uppercase tracking-widest text-amorange">Nuestras Cabañas</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Recorré cada cabaña en fotos y videos</h2>
+        </div>
+        <div class="text-xs text-slate-400 bg-night-900 border border-white/10 px-3.5 py-2 rounded-xl">
+          ⚡ Ambas incluyen WiFi Starlink, Aire Acondicionado y Parrilla Privada
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Cabaña Tacuarita -->
+        <article class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-xl flex flex-col hover:border-amblue-soft/50 transition">
+          <!-- Carrusel Multimedia Tacuarita -->
+          <div class="bg-white p-2.5">
+            <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-tacuarita"></div>
+            <div id="gallery-thumbs-tacuarita" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block bg-amred text-white text-[10px] font-black uppercase tracking-wide px-2.5 py-0.5 rounded-full mb-1.5">Hasta 4 personas · 28 m²</span>
+                <h3 class="text-2xl font-black text-white">Cabaña Tacuarita</h3>
+                <p class="text-xs text-slate-400 mt-0.5">1 habitación + living con sillón cama · 1 baño</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[11px] text-slate-400">Desde</div>
+                <div class="text-2xl font-black text-amorange"><span id="price-card-tacuarita">$65.000</span></div>
+                <div class="text-[11px] text-slate-400">por noche</div>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+              Cuenta con <strong class="text-white">1 habitación</strong> con cama matrimonial y ventilador de techo, <strong class="text-white">living</strong> con sillón cama cómodo para 2 personas y <strong class="text-white">1 baño</strong> con ducha (sin bidet).
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2"><i data-lucide="utensils" class="w-4 h-4 text-amorange mt-0.5 shrink-0"></i> Cocina completa: comedor, microondas, pava eléctrica, anafe eléctrico, heladera y cubiertos.</li>
+              <li class="flex items-start gap-2"><i data-lucide="wifi" class="w-4 h-4 text-amblue-soft mt-0.5 shrink-0"></i> TV, Aire Acondicionado y WiFi Starlink.</li>
+              <li class="flex items-start gap-2"><i data-lucide="flame" class="w-4 h-4 text-amred-light mt-0.5 shrink-0"></i> Quincho parrilla privada y estacionamiento privado (sin techo).</li>
+              <li class="flex items-start gap-2"><i data-lucide="paw-print" class="w-4 h-4 text-amorange mt-0.5 shrink-0"></i> <span><strong class="text-white">Mascotas:</strong> Sí, ¡pero consulte!</span></li>
+              <li class="flex items-start gap-2 text-rose-400"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 shrink-0"></i> <span><strong>No incluye toallas.</strong></span></li>
+            </ul>
+
+            <div class="mt-6 pt-4 border-t border-white/10">
+              <button onclick="selectCabinAndScroll('tacuarita')" class="w-full bg-amblue hover:bg-amblue-bright text-white font-bold py-3.5 rounded-2xl transition shadow-lg shadow-amblue/25 flex items-center justify-center gap-2">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i> Elegir fechas en Tacuarita
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cabaña Gaviota -->
+        <article class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-xl flex flex-col hover:border-amorange/50 transition">
+          <!-- Carrusel Multimedia Gaviota -->
+          <div class="bg-white p-2.5">
+            <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-gaviota"></div>
+            <div id="gallery-thumbs-gaviota" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block bg-amorange text-night-950 text-[10px] font-black uppercase tracking-wide px-2.5 py-0.5 rounded-full mb-1.5">Hasta 7 personas · 72 m²</span>
+                <h3 class="text-2xl font-black text-white">Cabaña Gaviota</h3>
+                <p class="text-xs text-slate-400 mt-0.5">3 habitaciones + sillón grande · 2 baños</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[11px] text-slate-400">Desde</div>
+                <div class="text-2xl font-black text-amorange"><span id="price-card-gaviota">$95.000</span></div>
+                <div class="text-[11px] text-slate-400">por noche</div>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+              Cuenta con <strong class="text-white">3 habitaciones</strong> (todas con ventilador de techo): 1ª con cama matrimonial y baño privado, 2ª con cama matrimonial, 3ª con cama individual. Total: <strong class="text-white">2 baños</strong> con ducha (sin bidet) y sillón de gran tamaño.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2"><i data-lucide="utensils" class="w-4 h-4 text-amorange mt-0.5 shrink-0"></i> Cocina completa: comedor, microondas, pava eléctrica, anafe eléctrico, heladera y cubiertos.</li>
+              <li class="flex items-start gap-2"><i data-lucide="wifi" class="w-4 h-4 text-amblue-soft mt-0.5 shrink-0"></i> TV, Aire Acondicionado y WiFi Starlink.</li>
+              <li class="flex items-start gap-2"><i data-lucide="flame" class="w-4 h-4 text-amred-light mt-0.5 shrink-0"></i> Quincho parrilla privada y estacionamiento privado (sin techo).</li>
+              <li class="flex items-start gap-2"><i data-lucide="paw-print" class="w-4 h-4 text-amorange mt-0.5 shrink-0"></i> <span><strong class="text-white">Mascotas:</strong> Sí, ¡pero consulte!</span></li>
+              <li class="flex items-start gap-2 text-rose-400"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 shrink-0"></i> <span><strong>No incluye toallas.</strong></span></li>
+            </ul>
+
+            <div class="mt-6 pt-4 border-t border-white/10">
+              <button onclick="selectCabinAndScroll('gaviota')" class="w-full bg-amblue hover:bg-amblue-bright text-white font-bold py-3.5 rounded-2xl transition shadow-lg shadow-amblue/25 flex items-center justify-center gap-2">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i> Elegir fechas en Gaviota
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BANNER AZUL: ESPACIOS DEL COMPLEJO -->
+    <section id="complejo" class="max-w-6xl mx-auto px-4 py-8">
+      <div class="banner-blue-gradient rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/15 overflow-hidden relative">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-white border border-white/20">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amorange"></i> ESPACIOS DEL COMPLEJO
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight uppercase tracking-tight">
+              ¡PILETA 16×6 M, PARQUE Y PATIO DE JUEGOS!
+            </h2>
+            <p class="text-blue-100 text-sm sm:text-base max-w-xl">
+              Playa húmeda 6×6 m, profundidad 1,60 mts (no climatizada) con cerco perimetral y reposeras. Además: amplio espacio verde, sector de fogata, fútbol, tejo y fútbol tenis.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="bg-sky-300 text-sky-950 text-xs font-black px-3.5 py-2 rounded-xl shadow">Pileta con cerco</span>
+              <span class="bg-emerald-500 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow">Fogata y parque</span>
+              <span class="bg-white text-night-950 text-xs font-black px-3.5 py-2 rounded-xl shadow">Fútbol · Tejo · Fútbol Tenis</span>
+            </div>
+            <div class="pt-2">
+              <a id="banner-wa-btn" href="https://wa.me/5491164593377" target="_blank" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-black text-sm px-5 py-3 rounded-xl transition shadow-lg shadow-black/25">
+                <svg class="w-5 h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42ZM12.06 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg> Consultar por WhatsApp
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative w-full max-w-md bg-white/10 backdrop-blur-sm p-2.5 rounded-3xl border border-white/25 shadow-2xl">
+              <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-complejo"></div>
+              <div id="gallery-thumbs-complejo" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
+              <div class="absolute -bottom-3 left-4 bg-amred text-white text-xs font-black px-4 py-1.5 rounded-2xl shadow-lg pointer-events-none">
+                WiFi Starlink incluido
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN CLARA: CALENDARIO INTERACTIVO Y COTIZADOR -->
+    <section id="calendario" class="bg-white text-slate-900 py-14 mt-6">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-block text-xs font-black uppercase tracking-widest text-amred mb-1">Disponibilidad en vivo</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-night-950">Elegí tus días en el calendario</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">
+            Tocá el día de entrada y el día de salida para ver el valor total al instante y enviar tu consulta por WhatsApp.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+          <button id="pub-tab-tacuarita" onclick="setPublicCabin('tacuarita')" class="px-6 py-3 rounded-2xl border-2 transition text-center min-w-[220px]">
+            <div class="font-black text-sm">Cabaña Tacuarita (hasta 4)</div>
+            <div class="text-xs font-bold opacity-90 mt-0.5"><span id="tab-price-tacuarita">$65.000</span> / día</div>
+          </button>
+          <button id="pub-tab-gaviota" onclick="setPublicCabin('gaviota')" class="px-6 py-3 rounded-2xl border-2 transition text-center min-w-[220px]">
+            <div class="font-black text-sm">Cabaña Gaviota (hasta 7)</div>
+            <div class="text-xs font-bold opacity-90 mt-0.5"><span id="tab-price-gaviota">$95.000</span> / día</div>
+          </button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 bg-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <button onclick="changePublicMonth(-1)" class="p-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+              <h3 id="pub-cal-title" class="font-black text-lg capitalize text-night-950"></h3>
+              <button onclick="changePublicMonth(1)" class="p-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+            <div class="grid grid-cols-7 text-center text-xs font-extrabold text-slate-500 mb-2">
+              <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+            </div>
+            <div id="pub-cal-grid" class="grid grid-cols-7 gap-1.5"></div>
+            <div class="flex flex-wrap items-center gap-4 mt-5 pt-4 border-t border-slate-200 text-xs font-semibold text-slate-600">
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-white border border-slate-300"></span> Disponible</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amred/15 border border-amred/40"></span> Ocupado</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amblue"></span> Entrada / Salida</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amorange/30 border border-amorange"></span> Estadía</span>
+            </div>
+            <p id="pub-min-stay-note" class="mt-3 text-xs text-slate-700 bg-amorange/15 p-3.5 rounded-2xl border border-amorange/40"></p>
+          </div>
+
+          <div class="lg:col-span-5 bg-night-950 text-white rounded-3xl p-6 shadow-xl border border-white/10">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+              <div>
+                <div class="text-xs font-black uppercase tracking-wider text-amorange" id="quote-cabin-name">Cabaña Tacuarita</div>
+                <div class="text-3xl font-black text-white mt-0.5"><span id="quote-night-price">$65.000</span> <span class="text-sm font-normal text-slate-400">/ noche</span></div>
+              </div>
+              <button onclick="clearPublicSelection()" class="text-xs text-slate-400 hover:text-white underline">Limpiar</button>
+            </div>
+
+            <div class="mt-5 space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Día de Entrada</label>
+                  <div class="relative w-full bg-night-900 border border-white/15 hover:border-amorange/60 rounded-xl px-3 py-2.5 text-sm text-white flex items-center justify-between transition">
+                    <span id="pub-checkin-display" class="text-slate-400">dd/mm/aaaa</span>
+                    <i data-lucide="calendar" class="w-4 h-4 text-amorange shrink-0"></i>
+                    <input id="pub-checkin" type="date" onchange="onPublicDateInput()" onclick="try{this.showPicker()}catch(e){}" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Día de Salida</label>
+                  <div class="relative w-full bg-night-900 border border-white/15 hover:border-amorange/60 rounded-xl px-3 py-2.5 text-sm text-white flex items-center justify-between transition">
+                    <span id="pub-checkout-display" class="text-slate-400">dd/mm/aaaa</span>
+                    <i data-lucide="calendar" class="w-4 h-4 text-amorange shrink-0"></i>
+                    <input id="pub-checkout" type="date" onchange="onPublicDateInput()" onclick="try{this.showPicker()}catch(e){}" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Huéspedes</label>
+                  <select id="pub-guests" onchange="updatePublicQuote()" class="w-full bg-night-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:ring-2 focus:ring-amorange outline-none"></select>
+                </div>
+                <div class="bg-night-900/70 border border-white/10 rounded-2xl p-3 space-y-2.5">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <label class="flex items-center gap-2 text-sm text-slate-200 cursor-pointer select-none shrink-0 font-semibold">
+                      <input id="pub-pets" type="checkbox" onchange="togglePetsFields(); updatePublicQuote();" class="w-4 h-4 accent-amorange rounded" />
+                      <span>¿Traen mascota?</span>
+                    </label>
+                    <div id="pub-pets-fields" class="hidden flex-1 min-w-[190px] grid grid-cols-12 gap-2">
+                      <input id="pub-pets-count" type="number" min="1" max="10" value="1" placeholder="Cant." title="Cantidad de mascotas" class="col-span-4 bg-night-950 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs text-white focus:ring-2 focus:ring-amorange outline-none" />
+                      <input id="pub-pets-type" type="text" placeholder="¿Qué tipo? (ej. perro chico)" class="col-span-8 bg-night-950 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-amorange outline-none" />
+                    </div>
+                  </div>
+                  <div id="pub-pets-warning" class="hidden text-[11px] leading-relaxed text-amber-200 bg-amorange/15 border border-amorange/40 rounded-xl p-2.5">
+                    ⚠️ <strong>Importante:</strong> Si la mascota rompe o daña algo en la cabaña o el complejo, la persona a cargo de la mascota deberá abonar los daños ocasionados.
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Tu nombre (opcional)</label>
+                <input id="pub-name" type="text" placeholder="Ej. Martín Gómez" class="w-full bg-night-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-amorange outline-none" />
+              </div>
+
+              <div id="pub-alert" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-semibold"></div>
+
+              <div id="pub-summary" class="hidden bg-night-900 border border-amorange/40 rounded-2xl p-4 space-y-1.5">
+                <div class="flex justify-between text-xs sm:text-sm text-slate-300">
+                  <span id="pub-summary-nights"></span>
+                  <span id="pub-summary-calc" class="font-semibold text-white"></span>
+                </div>
+                <div class="flex justify-between text-xl font-black text-amorange pt-2 border-t border-white/10">
+                  <span>Total estimado</span>
+                  <span id="pub-summary-total"></span>
+                </div>
+              </div>
+
+              <button id="pub-wa-submit" onclick="sendWhatsAppQuote()" disabled class="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] disabled:bg-[#25D366]/35 disabled:text-white/65 disabled:cursor-not-allowed text-white font-black py-3.5 rounded-2xl transition shadow-lg">
+                <svg class="w-5 h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42ZM12.06 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg> Consultar reserva por WhatsApp
+              </button>
+              <p class="text-[11px] text-slate-400 text-center">
+                La reserva no se cobra en esta web: se coordina y confirma con seña por WhatsApp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN INSTAGRAM -->
+    <section id="instagram" class="max-w-6xl mx-auto px-4 pt-12 pb-6">
+      <div class="bg-night-900 rounded-3xl border border-white/10 p-6 sm:p-10 shadow-2xl">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Izquierda -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amred via-amblue to-amorange p-[2px] shadow-lg shrink-0">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCAC0ALQDASIAAhEBAxEB/8QAHQAAAQUBAQEBAAAAAAAAAAAABQADBAYHAgEICf/EAEoQAAIBAwMCAwUGAgUJBQkAAAECAwAEEQUSIQYxE0FRByJhcYEUIzKRobFCwRUWUmLRCCQzY3Ki4fDxQ3OCksIXJSZTZKOys9L/xAAaAQADAQEBAQAAAAAAAAAAAAACAwQFAQAG/8QANBEAAgECBQIDBwMDBQAAAAAAAQIAAxEEEhMhMUFRBWGxFCIyM3GBkSNCwbLR8FJyoaLh/9oADAMBAAIRAxEAPwD6KCV7sp8R174fwrAFeW6cj7K5KkVKMfrXJjo1rwTTkbFLFSPCpbMVSla8S1OMbM1wYz5dqlhKjX96ljNY2/htLc3svhxRJjOAMu59FVeSfiB3IqpHvFFY1t5rk8VKlQAmo7DB5pwaKKzjaK9Feha62GmBoorOMClinAlehQDR3gFY1jNIR5p/b8KWK7eCRaKFcODnB9fSs/m6H1vW73Upru7kMqstsjz7EjnjBLeIAFbHcADGeO9aDyKdjc5FLq0lqiz8QlcrxPmHqPRrjQ72e3lgaW4hbwyCu7eO4Zs8A57fDnHNUZLPUb+S5uEULNGQJFGCMnsOeM57fOvpDrkQ3vVspv54pbLTLdLl7MWmx3zgDEwOWOc+76ACse1tH1fV7y16asWhE106iMQP93uKncWOdpAI45OO1fMvh6mHZlpWIP8Ax9fKXXDgFtoEvNLikRbueTFtDG2ArnYxJwoGMnhyc9+QRVUltZL430NsY1khA3BsqFOe+R2Xv345rUZLC707on7bfbtJvUdkBuEVZZAFKoUPOFOD7uOPUd6i2d7rPWGlPaSW6TeFCW3RQxx7k2+GSXX05/EB5kDzohQegjMWLEcbTuzG1rSnXfs+WJozPrumwyOm4xGQPs5IxkZyOKVHbgz6c4tLuPwJoFEfhxbGwFGBnOOePyxSrO9t7k/9f7QzR32n2itox8j+VdfY2H8P6UZ07W+m9T2iy13TLgngCO4Qk9vLPxH50cXT43UMhVgexHIojmHMv1E7ykNbH+zTTQYq7yaUp/hBofcaOOcDFdDkToKniVNoseVceHRmfT3jJ901FFqd3Y1TTrGAySKiRxRvNM6xxRqXd3OAqgZJPwA5rNeh+qJ+rPaT1BMVZLGLT1jtI2GCkfiKcn0Zs7j9B5UY9pWs5EfT1s2SwSW929ypOUh/8WNx/ugD+Kqx7I4m/wDaF1SzYJ+zY/Jkz+tXYatqu6D9oBJ8ydh+LmPbDDD4XWcXL7AeXVvzYCafMnvEVHZcfKptwPePFRjxVivMcrI+3HavR8adIzXojJ8s05XvFlY1XQUmnVg7nB45qDrOsJoNpb3UsLeBOu7xGB93se3yP/XGKM1Aouxiyl+JKkMVuN0sgQcZJ7DJwCT5DNPm1bcVxlgASPMA9qwP2ke1m/i0+SwhniiMshbxI5BueHG0qV527u/1qL0t7ahZSjUtRR5polEYiM2TcMCeWPG1VDH1zx6V1a2ZQyjaKJANjPoHZ7oYEFT2I5FcA7T2rPvZx7R7TqZI9OhEn9KzzEtbqhKwLkl5G4wo4AAz6edaPKgVjxxTA/eesDvBuv6Fb9S6Pc6fI628k7Rt9oWMM6lGBHpnt61RNR9lltbaxLN01eNaalaw4ihupwivuUDchUggfiyCOeRnGK0dn8GSM4yr+6BnnORUbTtQ6X6j1+ewU2NzrNg7I8MiDxl24BOCOR7wHPqfjSqlJX36wlYrtMXm9nd5A323Vp9BeUhYpRdO0UKlgDtRuAcKpwVPxJ5or0XEen1EWjCy1cW4Evh2hWFpkCk72Qj70ZcoAcEnt2NFOrm0TpzpRU1K/tp7i5uCmm6fAokhiUvhgIpMj0HHAI488gp78TaXqOn2mlwaTfbBbPcvbOI53bCMruSQRtDAEcBgW93vWYVGGa/HX6ylSam0c0+E6fHLbp0xdoySt4kenxxxQo/8SgPvJ5zzux6AAYpVmE8/VVne3kNpfw3aJLta4n1WOF5GAAydwJbgAbvMClSFfOM1+fpHcbWjSXKjBBhY54KvRmx17VNMYPaXl7bkecMzL8PI1kgNzCSN4bHmFOKfg1S8QgKzc8YDEfvWwaStD1WHIm9W3tg6ysgBH1HekDPE2H9f7QPrVi0//KM6uteLhtOvh/roNp8/NSP+RXzlb9Q3jMFVnYgFsZB4HJqUvUcjt76KxHfKUk4OmeQJ3VB6T6osv8pmJgBqnTXze0uf/Sw/nRMf5Q/SU1pO6WGpx3yoTHBNCpR3xwC6twM9z6V8kJ1DED70S4+BIqQ2rJh3BO5eNpOcGhTwtKjhUG5jadamDeobKNzNks+sdHN1dXV9fePfSu0rO3ubnYEljn44wPIYHlVo9ickF51p1JN40arLbEx73A35kXt6187aLaPq9y5dyIYxukbzPwHzop1KI4BAr7EBcsgPpgdqpxuBw2BKYSgSWO7fUj/PtDo4yv4gtXFVgAgACjyB/wA+8+2p9HmbLCJyPUDIodLYOpwVNfFNnq1/YkSWmo3cBHZoLp0x+Rq16d7YOuNMAEPUl9Ki/wDZ3W2dfruBP61MMMw4MmK34n1Otk5YcUG1XVja2d2Y5Le2kt4y5a5dQkn90H5Hv61itp/lK9WWhUXWm6Nd4PLNA8RP/lbH6VWus/atJ1hdSXEukC1yoAht7jeg8iPeAO05Jx6k15qdReIBptbYTatF9pdh1TYvZ2MISWKGNGuLgbEeU4G1e/G4H3jx5DJqj+0fqu9uembrTrm7kt7cXTlHt4y8Emw44c+9jzHGeSKw6LXbi1vHmML424iRcrHHjtwM5GM/Uk5qJf67c3r5uWV4o9xRHLDGfXP0/Ku1KLsdjtJTqBd1M61u4s5bKKG2tzuinbxr+VSJJQQMLsJIAXHbzyOaDxxoJJgspCgEITwT6cV5PcyXChNpKONuEIOBn4fLzqFO7wN7sUqS8Yds4xVq3AtIGv1E2n2LWrWPUyX7av8AZ4lmVXWNgPEU95CDwEQckmvqwSWd7L4VreW9w+3cAkquxGAc8H0IP1r8521iVsoLgBCNpO4gY9KM9LdfXnSi659ltEktdUtHsXWaU70DAfeKRjkEZH5VwqeSYxG2sZ97auosNOklliuGAZMCBNz53AcDz75+QNfD3tR62n1vrXVr6KWS2bxinhW8ze6V4IyefxDPzJx5VBs/a31Pb2OqWU+s3d1p15B9mkhupy4C9l255Uj1GKz+WaISblOVbvngZ9a8onWbMLCT7vWbu6ug0jM0rHsWyd2fI5455q1Re2DXrfT5bO/vpLtCSoV53ZQe34c4P/OKz1JEcz75kUuhwSM5I5A+GSMUMmk9wJu47d8UFfC0665KguIdNmTdTNo07qGD7HHNNcNLJPmQj3m8PJxtyuO2PPmlWMpdSRoqZDYGORmlWW3gdFiTvKRinE05L+ALykyn1WT/ABpC4gccyzfIqpqaehdfHAtIpP8Au50P86ZfpHXoT72mynH9kqf51q6ZHSaWem3URqMxSOoaRAvq0dEIbeMx4+0wHnPDEYoFh4WVXUqxUNg47GiNjp95qnirZRGV413EZAwPrQWvwYRpBRcyW0ADgLh2Hve64am4LCUy/dIxMzYOcYzTM+nXumpH9tgMUkoLA8YOPTHpxTCXTW00cqtho2DDPb602lVqUWDodxFHDJVWzcGaNpcEOl2TgMAoG6SQ8Z9TVJ6n1K41+8DROqWsAKwpnBbPcn511rPUL6hGkFuTHbgBnUHlm9M+goWk8g7yMfgTmo6aVGc16huxltULkFGmLKJAKXcRwHwSccHP7V2l/fQHIkOceeaJeOzIQ6xuP7yimpAjZzEnPpVOoZOMLGDrV+qEvtIyV7jnFcnqKVR95BnIzzmntygYZW+Stx+tMOkLtkoQPkM1zU7ieOGI4MbPUkb94ivyNIdRWjj33ZT6jkV5JbwysMqo9WYenbtUK501X/AYSB5AkH9RQkqek6KdReslS6vp8gC7t+f4io4po3ULHEV2V/u7jj96GSaPEWJCxqDj8L4/lQ97CGOXkSFefd3fDjn4V4ZehnitTkgGHTEJwSJYXwP4gPy5FMTWMuHzbZVhzsBUY+hoGbRwPdmdW8q8H9IRD7u7cE/w5Irtz0aAaVM/GknzQK4RSsyqowF3Aj9QKhta7GG2T3f76HPy4zXLX+rRHH2gMPU0l1q9JAkgt5MkD3lH5/Kuh3HaKOFoHoRI11DcDBARgPRwD+RxUSWyuRIPunKjnj3v2owNbCkeJpyEf6tiK8/p3TLmJ0+ySIcEZDDvj86IVXP7Yl8LRX99oGjnKKVVmwDz86VORSAr2C/AUqfILzatbdbjUvHEghZlGVt5mwuPI4xzU/oWeb+tkFvLcXUkctvMPCnZmXIUEHknninrfonX4ZGR9KnkjwecJ6cc5qf0p03rVp1bYXd5pt1FDFHKryOgCjKEDmosJr6q5gbTWxIo6bZSLyg64QuqsFBUeGAcjHIJBrvTNWutMeRrWXYZVCsdoORnPn8a86llFxq7JHwyBoyR672piTp3VbckPKVI9cH+VKSqqKAxtNKqAeRcSdqmt3urSI15KJCmcEKF74Hl8h+VNWL5kkz29zI9RvFBrqK9s5FWWZT+E/hHIzgjtRG3P3j84wufyYGu1agZCRO0VW4CiaDfpYLd3EB6f0t443KggujED1we9MrZ6O3DdOov/d3jj9xUHW9f+ya5qEJgDbJSN275VGj6pjzhrZvowq45uw/AmKGt+4/kw5Z6HoN9dpbnTryAuGwVuwwGBnttoSsPTk6lvs2ux+nET/saMdM6rDfa7ZokJRyH944/sGsug61EbbTbxEgkf6QjtQ1VYICqi8JK7hiM5tLjLadLg4e/1mA9vfsQwH5Go2s6LY2GkwapaX73FlcJujkki8Mkh9pBU896rEHWMWo3cFuEEZmcJkyZCknGTV16osJIfZ/odozqWXxdzLkg/f5xz86nY+6cwsdu/cCV0atQuAGuN+3YmVMMrqGXlT51y4J4AHPrTCC8VQI7cSKB3B2/pXIuJmYpLB4fukj3s5wcGgzAmwMvVgdjLN/UTWJIw6nTm3AZX7bGGBIBwQ2MHB7VHl6A19VLDT0dR/FHcxN+zVctVEIkuVITAucc48okoFrP2WOztGYRhfDvDnIHGxKpZEF9jtMpcXV24/H/ALKvedJ6tYxGW602VIs43naR+hNCPBaRBhXZc+QJq49LPbz6D1SYCpCi2BCPuH43/KqvBbuyZaVSD2IcfyepKj5SLdRf1mjRJqKS3e3pBzpsyPeXHwNMiFScgqfh/wAKMsjquPF88j7w/wD9GvVuJ4yvvKyr3Bkzn8xQahPSNCDrAlxAXhZREgA5yqUL6d0Kz1O4t4dTvpLKKScI05QFY1PGSCQc5/IVZ7uVJklkZXE2PdJcYH0A7UNj1ZJLWWOMvFeoTIhiHib2Xgd+2ASeO/rVFF2sbTJ8Ryh1h2f2TXNoyi7luojKokjjVVZkjP4Q5JHvY74GKVURtW1jIP2m6YNyCVYceX6Uqb7/APqmf7vafRs1mLW9gvoLYeJaHlDxvTByD9BXmiatbXnXVjJHbmHxXZAM9/cf0qelpqwQeHoeppxg+4Oe/qvxodp3T2q23VmhXn9D3sUMdwWnkcAIi7WGT9TWN4XRrrVTUU7W7959F4kaZR2Vhv5iUDqDcmtuTjiaQAAY7Smr5qEklxdMrIxRBxnB/nVF6sGzXrkelxN/+dXy6u457lnjI2MBk7cZ+lLxl8ym3Gb1jz8Fr829JRuqwFkBIC+6McAc7x8aiQhnlKoOdrfpz/Kp/WQC7CD3Xt9RQuKZreQupGdrKc+hFU0jfDn7zlFbMJYOpnhPUOoliuTIG5PqimhiNAWwGQH/AGqJa3oeoapq95c2sKPExQbnmSPnw0zwzA/WoS9J6r/EtoufW+gGP9+voVpki4ny7OAxEsfQ7xjqjTlVlLFmHBz/AAmqI3tL19XdTrYIVjw0UR8/ilX7ojp660/qfT7me4sgqucql3E5OVOMAMSayq79nt1FcSyS6703EjStgvqS+p44XvRsjhRY2gqyljeFl9oevyy4W+t5G4I/zO3JH+5V61vVbrWugenNQvPD+03CzFzGgRcifAwB8AKzSy6Tjt5d0nVXS+NmONRJ/ZK0bWLdbL2c9KwJdW12irLia1cvE+Z88EgZ/KosSH0mzeX9Ql+AK665fP0MCWMZkQgFRyeTQm+4uR6iNz/vmitg4WM5baScUIvHBnPOT4cgP/nNY9G+u02Le9NA1S7lhuNREcNpKTqD5+0xB8YjTtnt3oF1RrL2+jQM2naPIWtr1ts1mrL7oj4AzwDnn149KsNzZ2NzcXzXGpLC/wBulPhiF3KnYgwSOPQ/WgXWFnpA0y2WbWHiQWd6Ay2LPuB8Lccbh24488/CvobnORPmSNgYL6E1j7f0f1g507TLMRPag/0faiHdkv8AiwTmgcCuAsrSkcYI2sD8u1GejINMtuiOr/6M1Ge+LzWayeLZm328vjGWbdnn0oIumbkyYifrGKzMYP1N+w/mbvh3ydu59BJZhmkG6ISFWHA2tz+leol7EoRoWAPA3Rkj9UqIdNCbSIIcE8l5VAA+J28VKS1WJcnwdw7bpAcfQpipCABLlJJtIl5b/dMjuVLkhiVxtznn8I/ega9M2UeQL6aRQeVjQc1Yb2RioGYMFs+4FGPyUfvVee9XxGjy7OCc+Edv6+dNps4HuxVWjRc/qC5hsXum2xb7RYyXUkrGTxJN+7BPY7WGcfHmlVYv5fFmU/erhAP9Lgn4+dKmhSdyZC9OkGICzZPAaSX3vHYbe7OxqVpFksXUWiyrERi8j5wT34/nXltZdVQoqtpmqSJ5F7djj5EiptlZ9SjV9JL6ZcRW63cTymbamFDDJwWz+lQ4bCYrWRiDYEd+8uxHiGH0XXbcHt2lL6yLf1ivxxtS6lAx8SDXKdSXe1QRGCABnBrrrMY6p1ZSe145x8wKEjAABNVtSVmYMOCfWEouiHyHoI/ql1JqS++w3YK58sZHl9KbDbmXHHf9jUYXEDyyRxzKzocMoPINOowyvHr+xoXUJTIUdI2lYsLHrCPVxjGuTs6KS8UB7c/6JKChoS3uquPPgUY6yRm1ZGAzutLc/wD2lqvqCoyeK2V+ET5Z/jP1l29nU6/1s0tfsyJmTORxn3TzWU6vd3kl5drK52xTuEXb6uf8K032e7f636RtckmXBB/2TVf1HXOmor66CdKGVhNIGa41SU5O45OFUYoioKC56wL2Y27TOyzs+XDYA4yK28HPsm6PHok5/K4qlN1NpKtmHo/SAf8AWz3Mn/rFaBqV4l77O+l5ktLWzR4rgiC1UrGmJh2BJPx71LigBQYg9v6hLcAT7Slx39DKkZCM8024UqxwM4xmo11cxwjLnJPZR51Hg1KO4uWhHDHkZP6VEF6ibbVUVsp6zQ9esLuZ9Qe1Vyw1CZjtPkUT/CgGuaVq17o1ktvpl9cyCzvQQkDscs0OB27nBx8quVxc3EVtqzQyyRk3MpJjYj+AelZ11NqF7JodqGvLg7rC8Ylpm5PiQgE8+la+UbmfLknjzhDo/RdU6f6H6uOp6bdWIuLi0EQuUKlwN+cA/MUKDYjX1xTfs+k/+A+sXdw3+d2Qzuz/APMpu4dre2MpRsAZ/Caz8QP1BbsP5m54e4FE37n0EV5l7eVf4ipA+deSOW254OPWo0E8l2CoibsefkOakWulX08FoVjULMvuEuMHA/wFLyXjtdL3JntqRJe28bhSm8blYZDD0I8xRPrKK0senfEhjiGZYwuxQhAJPY+lDYdOuhqcVuPCM3cDxAAfPucCnb3SbjqGL7AHW3dWDlplwOPLP1o1UWtIa9YGoCDKNK0MhDPKI2I5BUyfXOaVF9V6XutCmjtpLuIl0Eg8McYJI9fhSpgpmJNYE8TQr1Hu7g+Nc3c7efjTuf3NQLO2ii6i0F9o3LqMHPc/6QVdrHovWZbgk6W8QI/FLtUfqa6foHUIdRs557rToEtrqOdt90ucKwJGBnnAqbDYfFaillNtuY2viMPptlYX8pVuvo1i6w1g+Zud35oKqeoXpjAx2BxV86pto9Z6zvihke0muwGljHAAQAkH0z51WOq+mhZystok0sQwRITnP5U/IdV/9x9ZR7SiUaak75R6QPbafG12txvkDE8qCMftU+3kDShRwM4/So8G9QuILlmHOEgdv2FWTT9Hae1Qm3ZGJy0hCggfInNBUpM6kWjVr0aJBB5O886pgM2owMM4aztv/wBS0GWzB44/OtGW/tbdIjLZ6ZdTQxrF4kkYZyFGASN5HbjtXE3WC2aApdabaYH4Y7VE/XbWkmQKLmYFQsWJA6wH0Hp7xdV6RMsUhVJwSwU4AwfOgNz7NOpLzULt4dDv2Rp5GDGEqCCx5y2Kt59odxNFvj1iaRezBHAQfL/pQy967eKIyFXmc92Jzn88CvNVpWyzi0qt81oGX2R9SKN01ta2w/8AqLyJP03GrZqemTad0f0/ou+G4vLZJhL9lkEiKHlBHvDjtVX0zrWbWNSgtm02cQSSbGlBO2MepIBFW+a4iRFKb2ZfwxgZz9SaXURaiFAObet/4jKNVqNQOTx/a0ofU2jpbLapvlbxRkkYBVucj9BUjSdKeQE3FvIqleCARz9KCdVXjydTyboNm+OMbXAZhx8OKtPR0/2T7fbzWzSAOpJBxt93tUopgtklpquqGqW5ltE2mTqyHSZ52kczSb7tgu8gA/hA447GuWewMaxP03pjRKjRqs4aTCsQWHvMQclVOCPKnIp7RS21Hjc8A+8QfliqX1J1zH07qv2SWwmkiCrItwjhd+R8R5HI71bmcTOAVuJapI1vNPm04WVlbWcjrI0VpbLCHK5wTsAzjJ71ButNs5IxDKqFMbeWIBHpyaBWvtP0Odcz2V4n98r4n7NxRa0676IklDnwIZj3eSAg/mV/nSiMxuYwEqLCcQ6Docal4JVJJ5Tc79x6DPFEU06CNAkaySooAVRGQq+gGaKW/VHTFxlbfUYvw7gvr9fXyxTumarpGoziG1kn3HJ2yQsi/VsYz9aLTA5gapMDpp5iwwtUTaM/eP3+YA4/On3s7p2PgNZoCePuyx/erMbIBtxXOAc47fCuTamI5Kbl/tKMYORx8aIIIJcyhXvSuq6hMJZLyE4G0f5qpwMn/GlWgKhAGxgy+pfmlRZBBzmZxP15pU1um67klPcZkGD9CaGTdf6bCfu9ufgf8BQaL2eWQmzJqVyLc9iI1DfU81QdQhEF/cW6FwscjINx5wDxXHDL8UYhVvhmnP7Uo4h9zbjOfxbMn9aYf2n3Mxbwbdg55zFEgz+QNZ4t6dOCiLAmI5kZQ2Phg8VofSPV089i8N14QnhZQkscYXcp9QuPiK4q5p52yxpeoOqNYL/Z7Kc7sEli2MevkK7/AKD6nuFzcXUFoG8sqD+gJo82uSS3G3IKYJLHgHHYDHwqNPc3Vywjjwct3IBIwex+nlTdIRWsYIHRl5Jj7TrcjZOCsasf3IFPx9GaFauourm8nZjjG8L+w/nRlLS6mUhd4cd1A2gg+ePSuk0x5ImaTaPIgMfe/If8a7pW6QDVJ6zJrrUJoJZbeKeSGKORgEBwRz610uv3FhEptriRZ2PMm7J/WtVuOk9OcFprcT8lSSpJHpwKak6L0BFLNYKxUjAKsPqRn9KX7KQb3j/bAVy2jPTPVM+paNbvcTZudxDAAANzgH0586Jz3ckgA3OAAR7vn86J6f07CifZ4LaO32rhEY7dxz2H/IoovS9+y7o7VwTw0cmFx643cEfWnqVtYG8mZGvci312mL9SrL/Tm+GOXCRp7+0kEjPOaOdLXlw737XaSGaRkbOCoOAQcdvhWqHo26AJZoFQjHDr6eYrqPofUZbdmWSFnAHZhz8Mk8DFLFIK+ff8R7V2alpG35lNi1EhcASc+b5od1H1JLYaJdz27IZ1QBS6hguSBnB7nvV4m6I1OK2G6P77IGIiDx8SPpQm96OuZm+yvbJKXXDrGpYL65yAD+dNLC3aTCmb7C/03mHPqt1q+RdyeJKg3K+0KceY4Ap2JbQqkLxvcTSEAYYhjz24rTZehNNguH8SzeOSPgxY90/89+K7j6e0+2DtHBFHggkBSMH1GBnz/SkezsTmvK/a1UZSu8By+z3Qpt4try8hfGVHDj88fzqBL7PZI5YltddOWJwsispyO+CDVxWHw5Pu7pWRTxwTg45xn60kSSBDGhjB5yvOB549aeaS9pIKrDrKjHoHWNhzZ63I3GQq3TfsRiplt1B7R9OOEknl88lEfP1HNWBrm4jUnDZ48+Acehpk6hKyKX8Rjn3QwHb+f50JoLDFdoKX2o9ZQ5SS3kLg+9usGJz9KVE21kRHDKcnnjBH6kUq5ojvO6x7SfLYLcqylXiPltPb44qvX3QcN3GWz4jHnenD5/nVM03rXVtGAhNwJoF7RT5Zfoe4/OrrpHtM06+KxzILOfsDKSyH/wAQGR9QaRm+8oKj6QW/s0hEm+5vpJEPZEXD4Hr6VY9N6TstJjVLNG2M2ZJJWLNnyA4xVqs7pb2GOVoGkjP4ZYyHQ/EMP54NPSaRBNv8GSRJG7B+R8h6fIU5KlMci0Q9OoeDeCI7e2t0Dxx5VV3c4Y5yMeXA+Px+deQRRxZjCfeLySrEgDPpx/jROXTb21RjFbb1I52Ac/E+nP0oat3bRnw/Ad5GcjYp4IGOT2/4VUrK24MkZWXkSQ7PKPCZSgIxzwW71xKDFECZFygUkrk5x6Y+POO3rXBtla5WIgAt7wG4ktkHPxxmmmgJjCtGA/AEbAkDnGTjH/SuzkfMymESq7AY77hznHf8+fSpNjrI04TF4XdSq5aMAyHJAOf7oz3obIEDCMll3E4ZRkAeZ/eoMUCQM8ke9PEBBkkbc47HA8/LNT4gMUsspwrKtQEzRLF72wvBcaWbO4nddphIJJGc8EKNp4780cbqqNHWC6S4hnb8SxBZgD6ZTP7Vlb6w39H+Ig3Oo2y+vz+GfWoGl6u2h6m0lk9yiPiISK59zd3+RzUeu1H3V4mgaC4i71OfKbGb3RZneGe7WJxwUljkQ59O1OwX2gRykxavamUjBUOSePhj5+VY7a61faHrcfg38ssiEYduQxPzqMusavo2spdx6hcytuMgMagn3s/rzRDHN1EA+HJ0Y8Tbx1HpUQcw3U90YwGP2W1klwPXIGP1oPedTXfUcMlpa6XMYW/7SVlMo+IiU5B+Z+lZVBrmoadrMV9Df3viB/EZFGz5qcV1fXy3esG/Txp55JBISZThGPwoXxbuLKJ2ngqVM5jc/eXafU7NLW5hkuo7j7OAZLJNyzd8fhIxnPxqv2ruPEYEBFOBvc+9x3/P0oZCFmvriRBmO6O4+GpB45JJ+hr2xWfbl4ipIJZDkg47fPn/AKU7Bq4vm4isfUR7ZeYYlRZkDIQJA2SCPLHIBPauYblJVAYyKHH415yc5Ix378Y+FcRmMRhEEzsUzubgDjkBiAB2P8qUsVwiST26dtzEL7pz6DOefhgd6u2HMzfpOVVbllO9HRsggj3j3yBn+fFI+EheNogd5wrc8ADOM9vrXLtGsYYhWdiQQCDg5wMgYxnOfXyNOSRXckStDGsuXYM/ibERfUHzyf3NczACdykmwkCOKIoDbGGWM/xAqRn5k0qMQ6ajBmlKlmOQFUNgYA7nvSoNZO8ZpN2mFwdN30/vyAQxDlmJB49aNSdHm4tkksboTThfejfALc9xjt3HBo3JbrK6btybgFAccHPZhmubS4lbfDbxeKoGXiPAGDg9sD/D86mWkqm0paqzbyn2uoav07c7ree4spQedpwCfQjsavGk+1kuUTW7Es68farI7JB817GmpZ1u4TBcLbTQ+9kbQ+0nzU/AflQm96MEiztbMsLxZLRsxK4+Z7frQmnfidFS3M2jRep7HWIQ2malHdMvJiIxIvzQ4P5ZqfeNaTgG7tzlsjIBPz7dq+Yp7K80yZGdZIZBgq6n68MKtuje1TqHSNsc8qX9uP4Ljlvo45/PNCAVMZswmv3mgRXDJLbXCqSwbDKASPTcOcUJube4tiz/AGF3tuRtALZ+o+XPaomk+07pvVyq3aS6XdH+N/ejB/2h2+oq8W9x4Vm16NQt5LLuJg6lT9c4pq1nHMU9BDxtKetyzM48LxFUDaA2CDj0I4+WajiEwx4EIGTgl+TjHGAPTH7/AArvWvaV0vHuRmeWeNsqbRQ4JHmTkL+dDdI1teobWa8s4ZI0Sdh4czjOMDnjjz9MU9aobaTtSKydBaQySPFK7qE90k5HYYAYnuPhiu0jeazWwSVlhLBguBsyo4J47Z8+9drcXEyMi3GFABVtuwgeec/8eKjI0njJPCY3mySrxrsLpwQV/X/Cj2ixcTyfTkRHXcHEa5Y7uWP9nn+WfIedI2trBC8kkrRbj7ylyvfny5xwee37UB6w1J7O9tlukJWVWZjGwIJzgEc847fQ0CttVi3gGSIxquMSLgn557fSpalZFbLYbSylQqOoa53l6S0tF2gOdzEDww5Pit6H48ivbaytYfD8FFl3AN4ix8ofXI788Y/Wqnd6vC8ShbhQW4ZVk4A+GO9HOn9Z/wDdzOCjRxSiNHlI44BOATnj+Y9BR0qys1rWg1qDquYm8LQpCgimSXAZiu0kkA5/TGD+VTHEqlXO4JL7rkRgbAMnORz35z8aj20zFNuwPL7uxAMBhk8/HuPOvGcSziMEkxAuEQ5yCOQwHoDny/SqbyS0nJp080iMiyyNlN20kIcHuW9fPHlRSLp5ZY45by7jG5mASEbixB4+uD6Z/esJ6w6p1XTerL59Ovrq1jZUBRHKq3uDnb2579qmaT7XNVhUJdIkmDxNCoR1PrjsTUr1jewlSUBYEzbLuOC2KrFbgSschmABx68/vQ/UpliiaWRm8JM+8SI0x/tMeay7V/ahdyKBYW7JJsCtcTcuT5nA4GapV7ql7qcvi3lzJKe/vngfIeVTM9zKFS01y5670K1lMSzxuF/iWNnH5+dKsjgtVmTcbmCPn8Lk5/QGlQw7eU0VZd1pMFVUWKJ8Bc+9hT3z39frUXwUn378khe+fLHb9aVKr+shisdCsYZ4jHEV8RlBwx88k/tRO0RTPblB4ZecKdvPBz657Y/WlSpZ2G0YNyLzjq2LwIp443ZUYEMBj3vnWWXI2Se72x2pUqjuS80qqqEFhPEYnNe7m8No9x8POdueM+uPWlSpskMjsxLEZ7mtU9mUXi9O6jKXdXS442tjHCmlSplP4oqp8MOPcGyjSZER3cSt95k7eCMDzxRLTGlv9Nt2mmky6SEYP4Ni5AGew4pUqptJryk+0W3WG704qWw8bHBPAw+OPyFVVOGHxFKlWRi/mGb+B+UIvwlgO2atnR0kn2OVd/uBi20qpBIXI7jPlSpV3BfNnMd8oy3tfTvPPGWGFi90hQNgJbIH5fvTy5ma3kY/6TBZccEnK55+C0qVa5mBKv1f07p13ppuXgxcxIAJVPvMMLwfXuayK5iWGaQLn3TgUqVR1vjllL5c98R8cseKSe+4JJNKlUzSunyIatkHgjilSpUEqn//2Q==" alt="Complejo Cabaña Los Armentinos" class="w-full h-full rounded-full object-cover bg-night-950" />
+              </div>
+              <a id="ig-handle-link" href="https://www.instagram.com/cabaniaslosarmentinos/" target="_blank" class="font-black text-lg sm:text-xl tracking-tight hover:opacity-85 transition">
+                <span class="armenia-text-equal">@<span id="ig-handle-text">cabaniaslosarmentinos</span></span>
+              </a>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+              Seguinos en Instagram
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-md">
+              Mirá fotos reales, videos de la pileta, fechas disponibles de último momento y todo lo que pasa en Complejo Cabaña Los Armentinos.
+            </p>
+            <div class="pt-2">
+              <a id="ig-cta-btn" href="https://www.instagram.com/cabaniaslosarmentinos/" target="_blank" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);" class="inline-flex items-center justify-center gap-2.5 hover:opacity-90 text-white font-black text-sm px-7 py-3.5 rounded-2xl transition shadow-lg shadow-pink-500/25">
+                <svg class="w-5 h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> <span>Seguinos en Instagram</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Derecha: Nueva foto horizontal de la cuenta de Instagram -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <a id="ig-card-link" href="https://www.instagram.com/cabaniaslosarmentinos/" target="_blank" class="block w-full max-w-md rounded-3xl overflow-hidden border-2 border-white/15 hover:border-amorange transition shadow-2xl bg-black">
+              <img src="data:image/jpeg;base64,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" alt="Cuenta de Instagram @cabaniaslosarmentinos" class="w-full h-auto block" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN UBICACIÓN CON MAPA INTERACTIVO (estilo Onn Point) -->
+    <section id="ubicacion" class="max-w-6xl mx-auto px-4 py-8">
+      <div class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
+        <div class="grid lg:grid-cols-12">
+          <!-- Mapa interactivo Izquierda -->
+          <div class="lg:col-span-6 relative min-h-[300px] sm:min-h-[360px] bg-slate-800">
+            <iframe
+              title="Mapa Complejo Cabaña Los Armentinos"
+              src="https://maps.google.com/maps?q=Rio+Parana+807,+Vuelta+de+Obligado,+Buenos+Aires&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full min-h-[300px] sm:min-h-[360px] border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <div class="absolute top-4 left-4 bg-night-950/85 backdrop-blur text-white text-[11px] font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-white/15 pointer-events-none">
+              Vuelta de Obligado
+            </div>
+            <a href="https://maps.app.goo.gl/3X1kA9fHF71pfsmg6" target="_blank" class="absolute bottom-4 right-4 bg-amblue-bright hover:bg-amblue text-white text-xs font-black px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 transition">
+              Abrir en Google Maps <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Info + Botones Derecha -->
+          <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-center space-y-4">
+            <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+              Estamos en Vuelta de Obligado
+            </h2>
+            <p class="text-white font-bold text-base sm:text-lg leading-snug">
+              Disfrutá de la tranquilidad en San Pedro, a solo 180 km de CABA y 20 km del centro de San Pedro. Coordinamos tu llegada por WhatsApp.
+            </p>
+            <p class="text-slate-400 text-sm">
+              Dirección exacta: Río Paraná 807, Vuelta de Obligado, Provincia de Buenos Aires. Estacionamiento privado (sin techo) dentro del complejo.
+            </p>
+            <div class="space-y-3 pt-2 max-w-sm">
+              <a href="https://maps.app.goo.gl/3X1kA9fHF71pfsmg6" target="_blank" class="w-full flex items-center justify-center gap-2 bg-amblue-bright hover:bg-amblue text-white font-black text-sm px-5 py-3.5 rounded-2xl transition shadow-lg shadow-amblue-bright/25">
+                <i data-lucide="map-pin" class="w-4 h-4"></i> Ver ubicación en Google Maps
+              </a>
+              <a id="loc-wa-btn" href="https://wa.me/5491164593377" target="_blank" class="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-black text-sm px-5 py-3.5 rounded-2xl transition shadow-lg shadow-emerald-500/25">
+                <svg class="w-5 h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42ZM12.06 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg> Coordinar por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer compacto -->
+    <footer class="bg-night-950 border-t border-white/10 text-slate-400 py-8 mt-4">
+      <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <div class="font-black text-sm">
+            <span class="text-amred">Complejo</span>
+            <span class="text-amblue-soft"> Cabaña Los</span>
+            <span class="text-amorange"> Armentinos</span>
+          </div>
+          <div class="text-xs text-slate-500 mt-0.5">Río Paraná 807 · Vuelta de Obligado, San Pedro, a 180km de CABA · WhatsApp +54 9 11 6459-3377</div>
+        </div>
+        <button onclick="openAdminLogin()" class="inline-flex items-center gap-1.5 border border-white/15 hover:border-amorange text-slate-400 hover:text-amorange text-xs font-bold px-3.5 py-2 rounded-xl transition">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Acceso Dueños
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================== LIGHTBOX PANTALLA COMPLETA (FOTOS) ===================== -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+    <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- ===================== MODAL LOGIN ADMIN (PIN) ===================== -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-night-900 border border-white/15 text-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-black text-lg text-white">Panel de Dueños</h3>
+        <button onclick="closePinModal()" class="p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-sm text-slate-300 mb-4">Ingresá el PIN de acceso para ver y cargar reservas.</p>
+      <input id="pin-input" type="password" inputmode="numeric" placeholder="PIN (inicial: 1234)" onkeydown="if(event.key==='Enter') submitPin()" class="w-full bg-night-950 border border-white/20 text-white rounded-xl px-4 py-3 text-center text-lg tracking-widest font-bold focus:ring-2 focus:ring-amorange outline-none" />
+      <p id="pin-error" class="hidden text-xs text-rose-400 font-semibold mt-2 text-center"></p>
+      <button onclick="submitPin()" class="mt-4 w-full bg-amred hover:bg-amred-dark text-white font-bold py-3 rounded-xl transition">
+        Ingresar
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== PANEL PRIVADO (DUEÑOS) ===================== -->
+  <div id="admin-view" class="hidden min-h-screen bg-slate-100 text-slate-900">
+    <div class="h-1 w-full tricolor-bar"></div>
+    <header class="sticky top-0 z-40 bg-night-950 text-white shadow">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amorange text-night-950 flex items-center justify-center font-bold"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          <div>
+            <div class="font-black text-sm sm:text-base leading-tight">Control de Reservas — Los Armentinos</div>
+            <div id="sync-badge" class="text-[11px] text-emerald-400 flex items-center gap-1">● Conectado</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openReservationModal()" class="inline-flex items-center gap-1.5 bg-amred hover:bg-amred-dark text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition shadow">
+            <i data-lucide="plus" class="w-4 h-4"></i> Nueva Reserva
+          </button>
+          <button onclick="refreshAdminData()" title="Actualizar" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
+          <button onclick="exitAdmin(false)" class="text-xs font-semibold bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl transition">Web pública</button>
+          <button onclick="exitAdmin(true)" title="Cerrar sesión" class="p-2 rounded-xl bg-amred/25 hover:bg-amred/50 text-rose-200 transition"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <!-- Admin Tabs -->
+      <div class="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-white/10 text-xs sm:text-sm font-bold">
+        <button id="atab-calendar" onclick="setAdminTab('calendar')" class="px-4 py-3 border-b-2 border-amorange text-white whitespace-nowrap">Calendario</button>
+        <button id="atab-list" onclick="setAdminTab('list')" class="px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">Reservas</button>
+        <button id="atab-metrics" onclick="setAdminTab('metrics')" class="px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">Resumen y Métricas</button>
+        <button id="atab-media" onclick="setAdminTab('media')" class="px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">Fotos y Videos</button>
+        <button id="atab-settings" onclick="setAdminTab('settings')" class="px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">Precios y Reglas</button>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+      <!-- TAB 1: CALENDARIO ADMIN -->
+      <section id="asec-calendar">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2">
+              <button onclick="changeAdminMonth(-1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <h2 id="admin-cal-title" class="font-black text-lg capitalize min-w-[160px] text-center"></h2>
+              <button onclick="changeAdminMonth(1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              <button onclick="goAdminToday()" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200">Hoy</button>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <select id="admin-cal-filter" onchange="renderAdminCalendar()" class="border border-slate-300 rounded-xl px-3 py-2 bg-white font-bold">
+                <option value="all">Todas las cabañas</option>
+                <option value="tacuarita">Solo Tacuarita</option>
+                <option value="gaviota">Solo Gaviota</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 text-xs mb-4 text-slate-600 font-medium">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amblue"></span> Tacuarita</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amorange"></span> Gaviota</span>
+            <span class="text-slate-300">|</span>
+            <span>● Confirmada</span>
+            <span>✓ Pagada 100%</span>
+            <span>◷ Seña pendiente</span>
+            <span>✕ Cancelada</span>
+          </div>
+
+          <div class="grid grid-cols-7 text-center text-xs font-bold text-slate-500 mb-1">
+            <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+          </div>
+          <div id="admin-cal-grid" class="grid grid-cols-7 gap-1"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LISTADO DE RESERVAS -->
+      <section id="asec-list" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap gap-3 items-center justify-between">
+          <div class="flex flex-wrap gap-2 flex-1">
+            <input id="list-search" type="text" oninput="renderAdminList()" placeholder="Buscar cliente, DNI o responsable..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm flex-1 min-w-[200px] outline-none focus:ring-2 focus:ring-amblue" />
+            <select id="list-cabin" onchange="renderAdminList()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
+              <option value="all">Todas las cabañas</option>
+              <option value="tacuarita">Tacuarita</option>
+              <option value="gaviota">Gaviota</option>
+            </select>
+            <select id="list-status" onchange="renderAdminList()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
+              <option value="all">Todos los estados</option>
+              <option value="confirmada">Confirmada</option>
+              <option value="pagada">Pagada al 100%</option>
+              <option value="pendiente">Seña pendiente</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+          </div>
+          <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 bg-night-950 hover:bg-night-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+            <i data-lucide="download" class="w-4 h-4"></i> Exportar Excel (CSV)
+          </button>
+        </div>
+        <div id="admin-list-container" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 3: RESUMEN Y MÉTRICAS -->
+      <section id="asec-metrics" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-black text-slate-900">Resumen Financiero y de Gestión</h2>
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-bold text-slate-600">Mes:</label>
+            <input id="metrics-month" type="month" onchange="renderAdminMetrics()" class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm" />
+            <button onclick="document.getElementById('metrics-month').value=''; renderAdminMetrics();" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200">Todo</button>
+          </div>
+        </div>
+
+        <div id="metrics-kpis" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <h3 class="font-black text-slate-900 mb-4">Desglose por Cabaña</h3>
+            <div id="metrics-cabins" class="space-y-3"></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <h3 class="font-black text-slate-900 mb-4">Reservas Concretadas por Responsable</h3>
+            <div id="metrics-sellers" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: GESTOR DE FOTOS Y VIDEOS POR CABAÑA -->
+      <section id="asec-media" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="font-black text-lg text-slate-900">Galería de Fotos y Videos por Cabaña</h2>
+          <p class="text-xs text-slate-600 mt-1">
+            Subí tus fotos (<code>.jpg</code>, <code>.png</code>, <code>.webp</code>) o videos (<code>.mp4</code>) a la carpeta <strong><code>img/</code></strong> de tu repositorio en GitHub y luego agregá el nombre acá (ej. <code>img/tacuarita-2.jpg</code> o <code>img/tacuarita-tour.mp4</code>). También podés pegar links directos de imágenes o videos.
+          </p>
+
+          <div class="mt-4 grid sm:grid-cols-12 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Cabaña</label>
+              <select id="media-add-cabin" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold">
+                <option value="tacuarita">Cabaña Tacuarita</option>
+                <option value="gaviota">Cabaña Gaviota</option>
+                <option value="complejo">Complejo (Pileta y Canchas)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tipo</label>
+              <select id="media-add-type" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold">
+                <option value="image">Foto</option>
+                <option value="video">Video (.mp4)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Archivo en img/ o URL</label>
+              <input id="media-add-src" type="text" oninput="autoDetectMediaType()" placeholder="Ej. img/tacuarita-2.jpg o img/tour.mp4" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="button" onclick="addMediaItem()" class="w-full bg-amblue hover:bg-amblue-bright text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
+                + Agregar
+              </button>
+            </div>
+          </div>
+          <div id="media-saved-msg" class="hidden mt-3 text-xs font-bold text-emerald-700">✓ Galería actualizada en vivo</div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="font-black text-slate-900 mb-3">Cabaña Tacuarita</h3>
+            <div id="admin-media-tacuarita" class="space-y-2"></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="font-black text-slate-900 mb-3">Cabaña Gaviota</h3>
+            <div id="admin-media-gaviota" class="space-y-2"></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="font-black text-slate-900 mb-3">Complejo (Pileta y Canchas)</h3>
+            <div id="admin-media-complejo" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CONFIGURACIÓN -->
+      <section id="asec-settings" class="hidden">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 max-w-2xl space-y-5 shadow-sm">
+          <div>
+            <h2 class="font-black text-lg text-slate-900">Precios y Reglas de la Web Pública</h2>
+            <p class="text-xs text-slate-500 mt-1">Los cambios se reflejan automáticamente para todos los clientes y dueños.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Precio por noche — Tacuarita ($)</label>
+              <input id="set-price-tacuarita" type="number" min="0" step="1000" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Precio por noche — Gaviota ($)</label>
+              <input id="set-price-gaviota" type="number" min="0" step="1000" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mín. noches (Lun–Vie)</label>
+              <input id="set-min-nights" type="number" min="1" max="14" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
+              <span class="text-[11px] text-slate-500">3 noches = 4 días (ej. Lun a Jue)</span>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hora Check-In</label>
+              <input id="set-checkin-time" type="time" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hora Check-Out</label>
+              <input id="set-checkout-time" type="time" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Usuario de Instagram (sin @)</label>
+            <input id="set-instagram" type="text" placeholder="Ej. cabaniaslosarmentinos" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <div class="pt-4 border-t border-slate-100">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Cambiar PIN de Dueños (opcional, mínimo 4 dígitos)</label>
+            <input id="set-new-pin" type="password" inputmode="numeric" placeholder="Dejar vacío para mantener el PIN actual" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button onclick="saveSettings()" class="bg-amblue hover:bg-amblue-bright text-white font-bold px-6 py-3 rounded-xl transition">Guardar cambios</button>
+            <span id="settings-saved-msg" class="hidden text-sm font-bold text-emerald-700">✓ Guardado correctamente</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================== MODAL CREAR / EDITAR RESERVA ===================== -->
+  <div id="res-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto text-slate-900">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl my-8 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 id="res-modal-title" class="font-black text-lg text-slate-900">Nueva Reserva</h3>
+        <button onclick="closeReservationModal()" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form id="res-form" onsubmit="saveReservation(event)" class="mt-4 space-y-4">
+        <input type="hidden" id="f-id" />
+        <div id="f-warning-box" class="hidden space-y-2"></div>
+
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Cabaña *</label>
+            <select id="f-cabin" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold" required>
+              <option value="tacuarita">Tacuarita (máx. 4)</option>
+              <option value="gaviota">Gaviota (máx. 7)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Estado *</label>
+            <select id="f-status" onchange="checkFormWarnings()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold" required>
+              <option value="confirmada">Confirmada</option>
+              <option value="pagada">Pagada al 100%</option>
+              <option value="pendiente">Seña pendiente</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Concretada por (Dueño) *</label>
+            <input id="f-seller" type="text" placeholder="Ej. Leo, Vaghinak..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Cliente (Nombre y Apellido) *</label>
+            <input id="f-client" type="text" placeholder="Ej. Juan Pérez" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">DNI</label>
+            <input id="f-dni" type="text" placeholder="Ej. 38.456.789" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Teléfono (WhatsApp) *</label>
+            <input id="f-phone" type="tel" placeholder="Ej. 11 5555-4444" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Día Entrada *</label>
+            <input id="f-checkin" type="date" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Hora Entrada</label>
+            <input id="f-checkin-time" type="time" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Día Salida *</label>
+            <input id="f-checkout" type="date" onchange="checkFormWarnings(); autoSuggestPrice(false);" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Hora Salida</label>
+            <input id="f-checkout-time" type="time" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-4 gap-3 items-end bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-bold text-slate-600">Precio Total ($) *</label>
+              <button type="button" onclick="autoSuggestPrice(true)" class="text-[10px] text-amblue font-bold underline">Calcular</button>
+            </div>
+            <input id="f-total" type="number" min="0" oninput="updateFormBalance()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Seña / Pagado ($)</label>
+            <input id="f-deposit" type="number" min="0" value="0" oninput="updateFormBalance()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Falta Pagar ($)</label>
+            <div id="f-balance-display" class="w-full bg-slate-200/70 rounded-xl px-3 py-2 text-sm font-black text-slate-900">$0</div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Medio de Pago</label>
+            <select id="f-payment" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
+              <option value="Transferencia">Transferencia</option>
+              <option value="Efectivo">Efectivo</option>
+              <option value="Mercado Pago">Mercado Pago</option>
+              <option value="Mixto">Mixto</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Cant. Huéspedes *</label>
+            <input id="f-guests" type="number" min="1" max="15" value="2" oninput="checkFormWarnings()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">¿Traen Mascotas?</label>
+            <select id="f-pets" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
+              <option value="No">No</option>
+              <option value="Sí">Sí (autorizado)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Observaciones</label>
+            <input id="f-notes" type="text" placeholder="Ej. Llega tarde, paga saldo en efectivo..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+          <button id="f-delete-btn" type="button" onclick="deleteCurrentReservation()" class="hidden text-xs font-bold text-amred hover:bg-rose-50 px-3.5 py-2.5 rounded-xl transition">
+            Eliminar reserva
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeReservationModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
+            <button type="submit" class="bg-amblue hover:bg-amblue-bright text-white font-bold px-6 py-2.5 rounded-xl text-sm transition shadow">Guardar Reserva</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== LÓGICA JAVASCRIPT ===================== -->
+  <script>
+    const CABINS = {
+      tacuarita: {
+        name: "Cabaña Tacuarita",
+        maxGuests: 4,
+        colorBg: "bg-amblue text-white",
+        badge: "bg-blue-100 text-blue-900",
+        fallbackImg: "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80"
+      },
+      gaviota: {
+        name: "Cabaña Gaviota",
+        maxGuests: 7,
+        colorBg: "bg-amorange text-night-950",
+        badge: "bg-amber-100 text-amber-900",
+        fallbackImg: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80"
+      },
+      complejo: {
+        name: "Complejo (Pileta y Canchas)",
+        maxGuests: 11,
+        colorBg: "bg-amblue text-white",
+        badge: "bg-sky-100 text-sky-900",
+        fallbackImg: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=80"
+      }
+    };
+
+    const DEFAULT_MEDIA = {
+      tacuarita: [{ type: "image", src: "img/tacuarita.jpg" }],
+      gaviota: [{ type: "image", src: "img/gaviota.jpg" }],
+      complejo: [{ type: "image", src: "img/pileta.jpg" }]
+    };
+
+    const STATUS_META = {
+      confirmada: { label: "Confirmada", icon: "●", cls: "bg-sky-100 text-sky-800" },
+      pagada: { label: "Pagada 100%", icon: "✓", cls: "bg-emerald-100 text-emerald-800" },
+      pendiente: { label: "Seña pendiente", icon: "◷", cls: "bg-amber-100 text-amber-800" },
+      cancelada: { label: "Cancelada", icon: "✕", cls: "bg-slate-200 text-slate-600 line-through" }
+    };
+
+    const DEFAULT_LOCAL_DB = {
+      settings: {
+        pin: "1234",
+        prices: { tacuarita: 65000, gaviota: 95000 },
+        minWeekdayNights: 3,
+        defaultCheckInTime: "14:00",
+        defaultCheckOutTime: "10:00",
+        whatsapp: "5491164593377",
+        instagram: "cabaniaslosarmentinos",
+        media: structuredClone(DEFAULT_MEDIA)
+      },
+      reservations: []
+    };
+
+    let state = {
+      isCloud: true,
+      settings: structuredClone(DEFAULT_LOCAL_DB.settings),
+      bookedRanges: [],
+      reservations: [],
+      adminPin: sessionStorage.getItem("armentinos_pin") || "",
+      publicCabin: "tacuarita",
+      publicMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+      publicCheckIn: "",
+      publicCheckOut: "",
+      adminMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+      adminTab: "calendar",
+      galleryIdx: { tacuarita: 0, gaviota: 0, complejo: 0 }
+    };
+
+    const fmtMoney = (n) => "$" + (Number(n) || 0).toLocaleString("es-AR");
+    const toISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const parseISO = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+    const fmtDateAR = (s) => { if (!s) return ""; const [y, m, d] = s.split("-"); return `${d}/${m}/${y}`; };
+    const diffNights = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 86400000);
+    const todayISO = () => toISO(new Date());
+
+    function getLocalDB() {
+      try {
+        const raw = localStorage.getItem("armentinos_local_db");
+        const parsed = raw ? JSON.parse(raw) : structuredClone(DEFAULT_LOCAL_DB);
+        if (!parsed.settings.media) parsed.settings.media = structuredClone(DEFAULT_MEDIA);
+        if (!parsed.settings.instagram) parsed.settings.instagram = "cabaniaslosarmentinos";
+        return parsed;
+      } catch { return structuredClone(DEFAULT_LOCAL_DB); }
+    }
+    function setLocalDB(db) { localStorage.setItem("armentinos_local_db", JSON.stringify(db)); }
+
+    async function loadPublicData() {
+      try {
+        const res = await fetch("/api/data");
+        if (!res.ok) throw new Error("API offline");
+        const data = await res.json();
+        state.isCloud = true;
+        state.settings = { ...state.settings, ...data.settings };
+        if (!state.settings.media) state.settings.media = structuredClone(DEFAULT_MEDIA);
+        state.bookedRanges = data.bookedRanges || [];
+      } catch {
+        state.isCloud = false;
+        const db = getLocalDB();
+        state.settings = db.settings;
+        state.bookedRanges = (db.reservations || [])
+          .filter((r) => r.status !== "cancelada")
+          .map((r) => ({ cabin: r.cabin, checkIn: r.checkIn, checkOut: r.checkOut }));
+      }
+      renderPublicUI();
+    }
+
+    async function loadAdminData(pin) {
+      try {
+        const res = await fetch("/api/data?scope=admin", { headers: { "x-admin-pin": pin } });
+        if (res.status === 401) return { ok: false, error: "PIN incorrecto" };
+        if (!res.ok) throw new Error("API offline");
+        const db = await res.json();
+        state.isCloud = true;
+        state.settings = db.settings;
+        if (!state.settings.media) state.settings.media = structuredClone(DEFAULT_MEDIA);
+        state.reservations = db.reservations || [];
+        return { ok: true };
+      } catch {
+        state.isCloud = false;
+        const db = getLocalDB();
+        if (String(pin) !== String(db.settings.pin)) return { ok: false, error: "PIN incorrecto" };
+        state.settings = db.settings;
+        state.reservations = db.reservations || [];
+        return { ok: true };
+      }
+    }
+
+    async function postAdminAction(payload) {
+      if (state.isCloud) {
+        const res = await fetch("/api/data", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-admin-pin": state.adminPin },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          alert(err.error || "Error al guardar en la nube");
+          return false;
+        }
+        const data = await res.json();
+        state.settings = data.db.settings;
+        if (!state.settings.media) state.settings.media = structuredClone(DEFAULT_MEDIA);
+        state.reservations = data.db.reservations || [];
+        return true;
+      } else {
+        const db = getLocalDB();
+        if (payload.action === "save_reservation") {
+          const idx = db.reservations.findIndex((r) => r.id === payload.reservation.id);
+          if (idx >= 0) db.reservations[idx] = payload.reservation;
+          else db.reservations.push(payload.reservation);
+        } else if (payload.action === "delete_reservation") {
+          db.reservations = db.reservations.filter((r) => r.id !== payload.id);
+        } else if (payload.action === "save_settings") {
+          const s = payload.settings;
+          db.settings = {
+            ...db.settings,
+            prices: s.prices,
+            minWeekdayNights: s.minWeekdayNights,
+            defaultCheckInTime: s.defaultCheckInTime,
+            defaultCheckOutTime: s.defaultCheckOutTime,
+            instagram: s.instagram || db.settings.instagram,
+            pin: s.newPin && s.newPin.length >= 4 ? s.newPin : db.settings.pin
+          };
+        } else if (payload.action === "save_media") {
+          db.settings.media = payload.media;
+        }
+        setLocalDB(db);
+        state.settings = db.settings;
+        state.reservations = db.reservations;
+        return true;
+      }
+    }
+
+    // ===================== GALERÍA MULTIMEDIA (FOTOS + VIDEOS) =====================
+    function getCabinMedia(cabin) {
+      const list = state.settings.media?.[cabin];
+      return (Array.isArray(list) && list.length) ? list : DEFAULT_MEDIA[cabin];
+    }
+
+    function renderCabinGallery(cabin) {
+      const items = getCabinMedia(cabin);
+      if (state.galleryIdx[cabin] >= items.length) state.galleryIdx[cabin] = 0;
+      const idx = state.galleryIdx[cabin];
+      const item = items[idx];
+      const stage = document.getElementById(`gallery-stage-${cabin}`);
+      const thumbs = document.getElementById(`gallery-thumbs-${cabin}`);
+      const fallback = CABINS[cabin].fallbackImg;
+
+      let mediaHtml = "";
+      if (item.type === "video") {
+        mediaHtml = `
+          <video src="${item.src}" controls playsinline preload="metadata" class="w-full h-full object-cover bg-black"></video>
+          <span class="absolute top-3 left-3 bg-amred text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow pointer-events-none">▶ VIDEO</span>
+        `;
+      } else {
+        mediaHtml = `
+          <img src="${item.src}" onerror="this.src='${fallback}'" alt="${CABINS[cabin].name}" onclick="openLightbox(this.src)" class="w-full h-full object-cover cursor-zoom-in" />
+          <button type="button" onclick="openLightbox(this.previousElementSibling.src)" title="Ampliar foto" class="absolute top-3 left-3 bg-night-950/75 hover:bg-night-950 text-white p-1.5 rounded-xl transition">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+          </button>
+        `;
+      }
+
+      const navHtml = items.length > 1 ? `
+        <button type="button" onclick="stepGallery('${cabin}', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-night-950/75 hover:bg-night-950 text-white flex items-center justify-center shadow transition">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <button type="button" onclick="stepGallery('${cabin}', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-night-950/75 hover:bg-night-950 text-white flex items-center justify-center shadow transition">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+        <div class="absolute bottom-2.5 right-2.5 bg-night-950/80 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+          ${idx + 1} / ${items.length}
+        </div>
+      ` : "";
+
+      stage.innerHTML = mediaHtml + navHtml;
+
+      if (items.length > 1) {
+        thumbs.innerHTML = items.map((m, i) => `
+          <button type="button" onclick="setGalleryIndex('${cabin}', ${i})" class="relative w-16 h-12 rounded-xl overflow-hidden shrink-0 border-2 transition ${i === idx ? "border-amblue shadow" : "border-transparent opacity-65 hover:opacity-100"}">
+            ${m.type === "video"
+              ? `<div class="w-full h-full bg-night-900 text-amorange flex items-center justify-center"><i data-lucide="play-circle" class="w-5 h-5"></i></div>`
+              : `<img src="${m.src}" onerror="this.src='${fallback}'" class="w-full h-full object-cover" />`
+            }
+          </button>
+        `).join("");
+      } else {
+        thumbs.innerHTML = "";
+      }
+      lucide.createIcons();
+    }
+
+    function stepGallery(cabin, delta) {
+      const items = getCabinMedia(cabin);
+      state.galleryIdx[cabin] = (state.galleryIdx[cabin] + delta + items.length) % items.length;
+      renderCabinGallery(cabin);
+    }
+
+    function setGalleryIndex(cabin, i) {
+      state.galleryIdx[cabin] = i;
+      renderCabinGallery(cabin);
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-modal").classList.remove("hidden");
+    }
+    function closeLightbox() { document.getElementById("lightbox-modal").classList.add("hidden"); }
+
+    // ===================== VISTA PÚBLICA =====================
+    function selectCabinAndScroll(cabin) {
+      setPublicCabin(cabin);
+      document.getElementById("calendario").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setPublicCabin(cabin) {
+      state.publicCabin = cabin;
+      state.publicCheckIn = "";
+      state.publicCheckOut = "";
+      document.getElementById("pub-checkin").value = "";
+      document.getElementById("pub-checkout").value = "";
+      syncPublicDateDisplays();
+      renderPublicUI();
+    }
+
+    function syncPublicDateDisplays() {
+      const ciEl = document.getElementById("pub-checkin-display");
+      const coEl = document.getElementById("pub-checkout-display");
+      if (ciEl) {
+        ciEl.textContent = state.publicCheckIn ? fmtDateAR(state.publicCheckIn) : "dd/mm/aaaa";
+        ciEl.className = state.publicCheckIn ? "text-white font-semibold" : "text-slate-400";
+      }
+      if (coEl) {
+        coEl.textContent = state.publicCheckOut ? fmtDateAR(state.publicCheckOut) : "dd/mm/aaaa";
+        coEl.className = state.publicCheckOut ? "text-white font-semibold" : "text-slate-400";
+      }
+    }
+
+    function togglePetsFields() {
+      const checked = document.getElementById("pub-pets").checked;
+      document.getElementById("pub-pets-fields").classList.toggle("hidden", !checked);
+      document.getElementById("pub-pets-warning").classList.toggle("hidden", !checked);
+    }
+
+    function clearPublicSelection() {
+      state.publicCheckIn = "";
+      state.publicCheckOut = "";
+      document.getElementById("pub-checkin").value = "";
+      document.getElementById("pub-checkout").value = "";
+      syncPublicDateDisplays();
+      renderPublicCalendar();
+      updatePublicQuote();
+    }
+
+    function renderPublicUI() {
+      document.getElementById("price-card-tacuarita").textContent = fmtMoney(state.settings.prices.tacuarita);
+      document.getElementById("price-card-gaviota").textContent = fmtMoney(state.settings.prices.gaviota);
+      document.getElementById("tab-price-tacuarita").textContent = fmtMoney(state.settings.prices.tacuarita);
+      document.getElementById("tab-price-gaviota").textContent = fmtMoney(state.settings.prices.gaviota);
+      const wa = state.settings.whatsapp || "5491164593377";
+      document.getElementById("nav-wa-btn").href = `https://wa.me/${wa}`;
+      document.getElementById("banner-wa-btn").href = `https://wa.me/${wa}`;
+      document.getElementById("loc-wa-btn").href = `https://wa.me/${wa}`;
+
+      const ig = (state.settings.instagram || "cabaniaslosarmentinos").replace(/^@/, "");
+      const igUrl = `https://www.instagram.com/${ig}/`;
+      document.getElementById("ig-handle-text").textContent = ig;
+      document.getElementById("ig-handle-link").href = igUrl;
+      document.getElementById("ig-cta-btn").href = igUrl;
+      document.getElementById("ig-card-link").href = igUrl;
+
+      renderCabinGallery("tacuarita");
+      renderCabinGallery("gaviota");
+      renderCabinGallery("complejo");
+
+      const isTac = state.publicCabin === "tacuarita";
+      const tBtn = document.getElementById("pub-tab-tacuarita");
+      const gBtn = document.getElementById("pub-tab-gaviota");
+      tBtn.className = `px-6 py-3 rounded-2xl border-2 transition text-center min-w-[220px] ${isTac ? "bg-amblue text-white border-amblue shadow-lg shadow-amblue/25" : "bg-white text-slate-700 border-slate-200 hover:border-amblue"}`;
+      gBtn.className = `px-6 py-3 rounded-2xl border-2 transition text-center min-w-[220px] ${!isTac ? "bg-amblue text-white border-amblue shadow-lg shadow-amblue/25" : "bg-white text-slate-700 border-slate-200 hover:border-amblue"}`;
+
+      document.getElementById("quote-cabin-name").textContent = CABINS[state.publicCabin].name;
+      document.getElementById("quote-night-price").textContent = fmtMoney(state.settings.prices[state.publicCabin]);
+
+      document.getElementById("pub-min-stay-note").innerHTML = `<strong>Regla de estadía:</strong> Se ingresa el <strong>viernes (tarde/noche)</strong> o <strong>sábado (mediodía)</strong>, y se sale el <strong>domingo</strong> o el <strong>otro viernes, sábado o domingo</strong>. No se alquila solamente días de semana.`;
+
+      const gSel = document.getElementById("pub-guests");
+      const prevG = Number(gSel.value) || 2;
+      const maxG = CABINS[state.publicCabin].maxGuests;
+      gSel.innerHTML = "";
+      for (let i = 1; i <= maxG; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `${i} ${i === 1 ? "persona" : "personas"}`;
+        if (i === Math.min(prevG, maxG)) opt.selected = true;
+        gSel.appendChild(opt);
+      }
+
+      document.getElementById("pub-checkin").min = todayISO();
+      document.getElementById("pub-checkout").min = todayISO();
+      renderPublicCalendar();
+      updatePublicQuote();
+    }
+
+    function isDayBooked(cabin, iso) {
+      return state.bookedRanges.some((r) => r.cabin === cabin && iso >= r.checkIn && iso < r.checkOut);
+    }
+
+    function rangeHasBooking(cabin, checkIn, checkOut) {
+      return state.bookedRanges.some((r) => r.cabin === cabin && checkIn < r.checkOut && checkOut > r.checkIn);
+    }
+
+    function changePublicMonth(delta) {
+      state.publicMonth = new Date(state.publicMonth.getFullYear(), state.publicMonth.getMonth() + delta, 1);
+      renderPublicCalendar();
+    }
+
+    function renderPublicCalendar() {
+      const y = state.publicMonth.getFullYear();
+      const m = state.publicMonth.getMonth();
+      document.getElementById("pub-cal-title").textContent = state.publicMonth.toLocaleDateString("es-AR", { month: "long", year: "numeric" });
+
+      const firstDay = new Date(y, m, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const today = todayISO();
+
+      const grid = document.getElementById("pub-cal-grid");
+      grid.innerHTML = "";
+
+      for (let i = 0; i < startOffset; i++) grid.innerHTML += `<div></div>`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = toISO(new Date(y, m, day));
+        const isPast = iso < today;
+        const booked = isDayBooked(state.publicCabin, iso);
+        const isStart = state.publicCheckIn === iso;
+        const isEnd = state.publicCheckOut === iso;
+        const inRange = state.publicCheckIn && state.publicCheckOut && iso > state.publicCheckIn && iso < state.publicCheckOut;
+
+        let cls = "cal-day rounded-xl text-sm font-bold flex flex-col items-center justify-center border transition ";
+        let disabled = false;
+
+        if (isStart || isEnd) {
+          cls += "bg-amblue text-white border-amblue shadow-md";
+        } else if (inRange) {
+          cls += "bg-amorange/25 text-night-950 border-amorange";
+        } else if (booked) {
+          cls += "bg-amred/10 text-amred/60 border-amred/25 line-through cursor-not-allowed";
+          disabled = true;
+        } else if (isPast) {
+          cls += "bg-slate-100 text-slate-300 border-slate-100 cursor-not-allowed";
+          disabled = true;
+        } else {
+          cls += "bg-white hover:bg-blue-50 hover:border-amblue text-slate-800 border-slate-200 cursor-pointer";
+        }
+
+        const canSelectAsCheckout = booked && state.publicCheckIn && !state.publicCheckOut && iso > state.publicCheckIn && !rangeHasBooking(state.publicCabin, state.publicCheckIn, iso);
+        if (canSelectAsCheckout) {
+          disabled = false;
+          cls = "cal-day rounded-xl text-sm font-bold flex flex-col items-center justify-center border transition bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-400 cursor-pointer";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = cls;
+        btn.disabled = disabled;
+        btn.innerHTML = `<span>${day}</span>`;
+        if (!disabled) btn.onclick = () => onPublicCalendarClick(iso);
+        grid.appendChild(btn);
+      }
+    }
+
+    function onPublicCalendarClick(iso) {
+      if (!state.publicCheckIn || (state.publicCheckIn && state.publicCheckOut)) {
+        state.publicCheckIn = iso;
+        state.publicCheckOut = "";
+      } else if (iso <= state.publicCheckIn) {
+        state.publicCheckIn = iso;
+        state.publicCheckOut = "";
+      } else {
+        state.publicCheckOut = iso;
+      }
+      document.getElementById("pub-checkin").value = state.publicCheckIn;
+      document.getElementById("pub-checkout").value = state.publicCheckOut;
+      syncPublicDateDisplays();
+      renderPublicCalendar();
+      updatePublicQuote();
+    }
+
+    function onPublicDateInput() {
+      state.publicCheckIn = document.getElementById("pub-checkin").value;
+      state.publicCheckOut = document.getElementById("pub-checkout").value;
+      syncPublicDateDisplays();
+      renderPublicCalendar();
+      updatePublicQuote();
+    }
+
+    function updatePublicQuote() {
+      const alertBox = document.getElementById("pub-alert");
+      const sumBox = document.getElementById("pub-summary");
+      const waBtn = document.getElementById("pub-wa-submit");
+
+      alertBox.classList.add("hidden");
+      sumBox.classList.add("hidden");
+      waBtn.disabled = true;
+
+      if (!state.publicCheckIn || !state.publicCheckOut) return;
+
+      const nights = diffNights(state.publicCheckIn, state.publicCheckOut);
+      if (nights <= 0) {
+        showPublicAlert("La fecha de salida debe ser posterior a la fecha de entrada.", "error");
+        return;
+      }
+
+      if (rangeHasBooking(state.publicCabin, state.publicCheckIn, state.publicCheckOut)) {
+        showPublicAlert("Algunas de las fechas elegidas ya están ocupadas en esta cabaña. Elegí otro rango libre.", "error");
+        return;
+      }
+
+      const ciDay = parseISO(state.publicCheckIn).getDay(); // 0=Dom, 1=Lun..4=Jue, 5=Vie, 6=Sab
+      const coDay = parseISO(state.publicCheckOut).getDay();
+      const validCheckIn = (ciDay === 5 || ciDay === 6);
+      const validCheckOut = (coDay === 0) || ((coDay === 5 || coDay === 6) && nights >= 6);
+
+      if (!validCheckIn) {
+        showPublicAlert(
+          "No se alquila solamente días de semana. El ingreso debe ser viernes (tarde/noche) o sábado (mediodía).",
+          "warn"
+        );
+        return;
+      }
+
+      if (!validCheckOut) {
+        showPublicAlert(
+          "La salida debe ser el domingo de ese fin de semana, o el otro viernes, sábado o domingo.",
+          "warn"
+        );
+        return;
+      }
+
+      const pricePerNight = state.settings.prices[state.publicCabin] || 0;
+      const total = nights * pricePerNight;
+
+      document.getElementById("pub-summary-nights").textContent = `${nights} ${nights === 1 ? "noche" : "noches"} × ${fmtMoney(pricePerNight)}`;
+      document.getElementById("pub-summary-calc").textContent = `${fmtDateAR(state.publicCheckIn)} al ${fmtDateAR(state.publicCheckOut)}`;
+      document.getElementById("pub-summary-total").textContent = fmtMoney(total);
+
+      sumBox.classList.remove("hidden");
+      waBtn.disabled = false;
+    }
+
+    function showPublicAlert(msg, type) {
+      const box = document.getElementById("pub-alert");
+      box.textContent = msg;
+      box.className = `p-3.5 rounded-2xl text-xs sm:text-sm font-semibold ${type === "error" ? "bg-amred/20 text-rose-200 border border-amred/50" : "bg-amorange/20 text-amber-200 border border-amorange/50"}`;
+      box.classList.remove("hidden");
+    }
+
+    function sendWhatsAppQuote() {
+      const nights = diffNights(state.publicCheckIn, state.publicCheckOut);
+      const pricePerNight = state.settings.prices[state.publicCabin] || 0;
+      const total = nights * pricePerNight;
+      const guests = document.getElementById("pub-guests").value;
+      let pets = "No";
+      if (document.getElementById("pub-pets").checked) {
+        const pCount = document.getElementById("pub-pets-count").value || "1";
+        const pType = document.getElementById("pub-pets-type").value.trim();
+        pets = `Sí — ${pCount}${pType ? ` (${pType})` : ""} (aceptando responsabilidad por daños)`;
+      }
+      const name = document.getElementById("pub-name").value.trim();
+      const wa = state.settings.whatsapp || "5491164593377";
+
+      const lines = [
+        `Hola! ${name ? `Soy ${name}. ` : ""}Quería consultar disponibilidad para reservar en *Complejo Cabaña Los Armentinos*:`,
+        ``,
+        `🏡 *Cabaña:* ${CABINS[state.publicCabin].name}`,
+        `📅 *Entrada:* ${fmtDateAR(state.publicCheckIn)}`,
+        `📅 *Salida:* ${fmtDateAR(state.publicCheckOut)} (${nights} ${nights === 1 ? "noche" : "noches"})`,
+        `👥 *Huéspedes:* ${guests}`,
+        `🐾 *Mascota:* ${pets}`,
+        `💰 *Total estimado:* ${fmtMoney(total)}`,
+        ``,
+        `¿Cómo coordinamos la seña?`
+      ];
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    }
+
+    // ===================== ACCESO Y PANEL ADMIN =====================
+    function openAdminLogin() {
+      if (state.adminPin) {
+        enterAdminWithPin(state.adminPin);
+        return;
+      }
+      document.getElementById("pin-error").classList.add("hidden");
+      document.getElementById("pin-input").value = "";
+      document.getElementById("pin-modal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("pin-input").focus(), 50);
+    }
+
+    function closePinModal() { document.getElementById("pin-modal").classList.add("hidden"); }
+
+    async function submitPin() {
+      const pin = document.getElementById("pin-input").value.trim();
+      if (!pin) return;
+      const ok = await enterAdminWithPin(pin);
+      if (!ok) {
+        const err = document.getElementById("pin-error");
+        err.textContent = "PIN incorrecto. Probá nuevamente.";
+        err.classList.remove("hidden");
+      }
+    }
+
+    async function enterAdminWithPin(pin) {
+      const res = await loadAdminData(pin);
+      if (!res.ok) return false;
+      state.adminPin = pin;
+      sessionStorage.setItem("armentinos_pin", pin);
+      closePinModal();
+      document.getElementById("public-view").classList.add("hidden");
+      document.getElementById("admin-view").classList.remove("hidden");
+      document.getElementById("sync-badge").textContent = state.isCloud ? "● Sincronizado en Netlify (en vivo)" : "● Modo local (subilo a Netlify para sincronizar)";
+      setAdminTab(state.adminTab);
+      lucide.createIcons();
+      return true;
+    }
+
+    async function refreshAdminData() {
+      if (!state.adminPin) return;
+      await loadAdminData(state.adminPin);
+      renderCurrentAdminTab();
+    }
+
+    function exitAdmin(logout) {
+      if (logout) {
+        state.adminPin = "";
+        sessionStorage.removeItem("armentinos_pin");
+      }
+      document.getElementById("admin-view").classList.add("hidden");
+      document.getElementById("public-view").classList.remove("hidden");
+      window.location.hash = "";
+      loadPublicData();
+    }
+
+    function setAdminTab(tab) {
+      state.adminTab = tab;
+      ["calendar", "list", "metrics", "media", "settings"].forEach((t) => {
+        document.getElementById(`asec-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`atab-${t}`);
+        btn.className = t === tab
+          ? "px-4 py-3 border-b-2 border-amorange text-white whitespace-nowrap"
+          : "px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap";
+      });
+      renderCurrentAdminTab();
+    }
+
+    function renderCurrentAdminTab() {
+      if (state.adminTab === "calendar") renderAdminCalendar();
+      if (state.adminTab === "list") renderAdminList();
+      if (state.adminTab === "metrics") renderAdminMetrics();
+      if (state.adminTab === "media") renderAdminMedia();
+      if (state.adminTab === "settings") renderAdminSettings();
+    }
+
+    // --- Admin Media Manager ---
+    function autoDetectMediaType() {
+      const val = document.getElementById("media-add-src").value.toLowerCase();
+      if (val.endsWith(".mp4") || val.endsWith(".webm") || val.endsWith(".mov")) {
+        document.getElementById("media-add-type").value = "video";
+      } else if (val.endsWith(".jpg") || val.endsWith(".jpeg") || val.endsWith(".png") || val.endsWith(".webp")) {
+        document.getElementById("media-add-type").value = "image";
+      }
+    }
+
+    function renderAdminMedia() {
+      ["tacuarita", "gaviota", "complejo"].forEach((cabin) => {
+        const list = getCabinMedia(cabin);
+        const cont = document.getElementById(`admin-media-${cabin}`);
+        cont.innerHTML = list.map((m, i) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${m.type === "video" ? "bg-rose-100 text-amred" : "bg-blue-100 text-amblue"}">
+                ${m.type === "video" ? "Video" : "Foto"}
+              </span>
+              <span class="text-xs font-semibold text-slate-700 truncate">${m.src}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${i > 0 ? `<button onclick="moveMediaItem('${cabin}', ${i}, -1)" title="Subir" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 text-xs">↑</button>` : ""}
+              ${i < list.length - 1 ? `<button onclick="moveMediaItem('${cabin}', ${i}, 1)" title="Bajar" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 text-xs">↓</button>` : ""}
+              <button onclick="removeMediaItem('${cabin}', ${i})" title="Quitar" class="p-1.5 rounded-lg hover:bg-rose-100 text-amred text-xs font-bold">✕</button>
+            </div>
+          </div>
+        `).join("");
+      });
+    }
+
+    async function addMediaItem() {
+      const cabin = document.getElementById("media-add-cabin").value;
+      const type = document.getElementById("media-add-type").value;
+      let src = document.getElementById("media-add-src").value.trim();
+      if (!src) return;
+      if (!src.startsWith("http") && !src.startsWith("img/") && !src.startsWith("/")) {
+        src = "img/" + src;
+      }
+      const media = {
+        tacuarita: [...getCabinMedia("tacuarita")],
+        gaviota: [...getCabinMedia("gaviota")],
+        complejo: [...getCabinMedia("complejo")]
+      };
+      media[cabin].push({ type, src });
+      const ok = await postAdminAction({ action: "save_media", media });
+      if (ok) {
+        document.getElementById("media-add-src").value = "";
+        renderAdminMedia();
+        flashMediaSaved();
+      }
+    }
+
+    async function moveMediaItem(cabin, idx, dir) {
+      const media = {
+        tacuarita: [...getCabinMedia("tacuarita")],
+        gaviota: [...getCabinMedia("gaviota")],
+        complejo: [...getCabinMedia("complejo")]
+      };
+      const arr = media[cabin];
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      const ok = await postAdminAction({ action: "save_media", media });
+      if (ok) { renderAdminMedia(); flashMediaSaved(); }
+    }
+
+    async function removeMediaItem(cabin, idx) {
+      const media = {
+        tacuarita: [...getCabinMedia("tacuarita")],
+        gaviota: [...getCabinMedia("gaviota")],
+        complejo: [...getCabinMedia("complejo")]
+      };
+      if (media[cabin].length <= 1) {
+        alert("Cada cabaña debe tener al menos 1 foto o video.");
+        return;
+      }
+      media[cabin].splice(idx, 1);
+      const ok = await postAdminAction({ action: "save_media", media });
+      if (ok) { renderAdminMedia(); flashMediaSaved(); }
+    }
+
+    function flashMediaSaved() {
+      const msg = document.getElementById("media-saved-msg");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    }
+
+    // --- Admin Calendar ---
+    function changeAdminMonth(delta) {
+      state.adminMonth = new Date(state.adminMonth.getFullYear(), state.adminMonth.getMonth() + delta, 1);
+      renderAdminCalendar();
+    }
+    function goAdminToday() {
+      state.adminMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      renderAdminCalendar();
+    }
+
+    function renderAdminCalendar() {
+      const y = state.adminMonth.getFullYear();
+      const m = state.adminMonth.getMonth();
+      const filter = document.getElementById("admin-cal-filter").value;
+      document.getElementById("admin-cal-title").textContent = state.adminMonth.toLocaleDateString("es-AR", { month: "long", year: "numeric" });
+
+      const firstDay = new Date(y, m, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const today = todayISO();
+
+      const grid = document.getElementById("admin-cal-grid");
+      grid.innerHTML = "";
+      for (let i = 0; i < startOffset; i++) grid.innerHTML += `<div class="bg-slate-50 rounded-xl"></div>`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = toISO(new Date(y, m, day));
+        const dayRes = state.reservations.filter((r) => {
+          if (filter !== "all" && r.cabin !== filter) return false;
+          return iso >= r.checkIn && iso < r.checkOut;
+        });
+
+        const cell = document.createElement("div");
+        cell.className = `admin-cal-day border rounded-xl p-1 sm:p-1.5 flex flex-col gap-1 transition cursor-pointer hover:bg-slate-50 ${iso === today ? "border-amblue bg-blue-50/40" : "border-slate-200 bg-white"}`;
+        cell.onclick = (e) => { if (e.target === cell || e.target.dataset.daynum) openReservationModal(null, iso); };
+
+        cell.innerHTML = `<div data-daynum="1" class="text-[11px] font-bold ${iso === today ? "text-amblue" : "text-slate-500"}">${day}</div>`;
+
+        dayRes.forEach((r) => {
+          const st = STATUS_META[r.status] || STATUS_META.confirmada;
+          const isCancelled = r.status === "cancelada";
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.onclick = (e) => { e.stopPropagation(); openReservationModal(r); };
+          pill.className = `w-full text-left text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded-md truncate ${isCancelled ? "bg-slate-400 text-white line-through" : CABINS[r.cabin].colorBg}`;
+          pill.title = `${CABINS[r.cabin].name} — ${r.client} (${st.label})`;
+          pill.textContent = `${st.icon} ${r.client}`;
+          cell.appendChild(pill);
+        });
+
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderAdminList() {
+      const q = document.getElementById("list-search").value.toLowerCase().trim();
+      const cabin = document.getElementById("list-cabin").value;
+      const status = document.getElementById("list-status").value;
+
+      const filtered = [...state.reservations]
+        .filter((r) => {
+          if (cabin !== "all" && r.cabin !== cabin) return false;
+          if (status !== "all" && r.status !== status) return false;
+          if (q) {
+            const hay = `${r.client} ${r.dni} ${r.seller} ${r.phone} ${r.notes}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => b.checkIn.localeCompare(a.checkIn));
+
+      const cont = document.getElementById("admin-list-container");
+      if (!filtered.length) {
+        cont.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">No hay reservas cargadas con esos filtros.</div>`;
+        return;
+      }
+
+      cont.innerHTML = filtered.map((r) => {
+        const balance = Math.max(0, (Number(r.total) || 0) - (Number(r.deposit) || 0));
+        const st = STATUS_META[r.status] || STATUS_META.confirmada;
+        const cleanPhone = (r.phone || "").replace(/\D/g, "");
+        const waLink = cleanPhone ? `https://wa.me/${cleanPhone.startsWith("54") ? cleanPhone : "549" + cleanPhone}` : "";
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${CABINS[r.cabin].badge}">${CABINS[r.cabin].name}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${st.cls}">${st.icon} ${st.label}</span>
+                <span class="text-xs text-slate-500">Concretó: <strong class="text-slate-800">${r.seller || "-"}</strong></span>
+              </div>
+              <div class="font-black text-slate-900 text-base">${r.client} ${r.dni ? `<span class="text-xs font-normal text-slate-500">· DNI ${r.dni}</span>` : ""}</div>
+              <div class="text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+                <span>📅 <strong>${fmtDateAR(r.checkIn)}</strong> (${r.checkInTime || "14:00"}) → <strong>${fmtDateAR(r.checkOut)}</strong> (${r.checkOutTime || "10:00"})</span>
+                <span>👥 ${r.guests} pers.</span>
+                <span>💳 ${r.paymentMethod || "-"}</span>
+                ${r.pets === "Sí" ? `<span>🐾 Con mascota</span>` : ""}
+              </div>
+              ${r.notes ? `<div class="text-xs text-slate-500 italic">Nota: ${r.notes}</div>` : ""}
+            </div>
+            <div class="flex flex-wrap md:flex-col items-end justify-between gap-2 border-t md:border-t-0 pt-3 md:pt-0 border-slate-100">
+              <div class="text-right">
+                <div class="text-xs text-slate-500">Total: <strong class="text-slate-900">${fmtMoney(r.total)}</strong> · Seña: <strong class="text-emerald-700">${fmtMoney(r.deposit)}</strong></div>
+                <div class="text-sm font-black ${balance > 0 ? "text-amred" : "text-emerald-700"}">
+                  ${balance > 0 ? `Falta pagar: ${fmtMoney(balance)}` : "Saldado 100%"}
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                ${waLink ? `<a href="${waLink}" target="_blank" class="text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl">WhatsApp</a>` : ""}
+                <button onclick='openReservationModal(${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl">Editar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function exportCSV() {
+      const headers = ["Cabaña", "Estado", "Responsable", "Cliente", "DNI", "Teléfono", "Entrada", "Hora Entrada", "Salida", "Hora Salida", "Huéspedes", "Total", "Seña", "Falta Pagar", "Medio Pago", "Mascotas", "Observaciones"];
+      const rows = state.reservations.map((r) => [
+        CABINS[r.cabin]?.name || r.cabin, r.status, r.seller, r.client, r.dni, r.phone,
+        r.checkIn, r.checkInTime, r.checkOut, r.checkOutTime, r.guests,
+        r.total, r.deposit, Math.max(0, (Number(r.total) || 0) - (Number(r.deposit) || 0)),
+        r.paymentMethod, r.pets, r.notes
+      ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+      const blob = new Blob(["\uFEFF" + headers.join(",") + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `reservas-los-armentinos-${todayISO()}.csv`;
+      a.click();
+    }
+
+    function renderAdminMetrics() {
+      const monthFilter = document.getElementById("metrics-month").value;
+      const active = state.reservations.filter((r) => r.status !== "cancelada" && (!monthFilter || (r.checkIn || "").startsWith(monthFilter)));
+
+      const totalBilled = active.reduce((s, r) => s + (Number(r.total) || 0), 0);
+      const totalCollected = active.reduce((s, r) => s + (r.status === "pagada" ? (Number(r.total) || 0) : (Number(r.deposit) || 0)), 0);
+      const totalPending = Math.max(0, totalBilled - totalCollected);
+
+      document.getElementById("metrics-kpis").innerHTML = `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200"><div class="text-xs font-bold text-slate-500">Reservas Activas</div><div class="text-2xl font-black text-slate-900 mt-1">${active.length}</div></div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200"><div class="text-xs font-bold text-slate-500">Total Facturado</div><div class="text-2xl font-black text-amblue mt-1">${fmtMoney(totalBilled)}</div></div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200"><div class="text-xs font-bold text-slate-500">Total Cobrado</div><div class="text-2xl font-black text-emerald-700 mt-1">${fmtMoney(totalCollected)}</div></div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200"><div class="text-xs font-bold text-slate-500">Falta Cobrar</div><div class="text-2xl font-black text-amred mt-1">${fmtMoney(totalPending)}</div></div>
+      `;
+
+      document.getElementById("metrics-cabins").innerHTML = ["tacuarita", "gaviota"].map((c) => {
+        const list = active.filter((r) => r.cabin === c);
+        const sum = list.reduce((s, r) => s + (Number(r.total) || 0), 0);
+        return `
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div><div class="font-bold text-slate-900">${CABINS[c].name}</div><div class="text-xs text-slate-500">${list.length} reservas</div></div>
+            <div class="font-black text-amblue">${fmtMoney(sum)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const sellersMap = {};
+      active.forEach((r) => {
+        const key = (r.seller || "Sin asignar").trim();
+        if (!sellersMap[key]) sellersMap[key] = { count: 0, total: 0 };
+        sellersMap[key].count++;
+        sellersMap[key].total += Number(r.total) || 0;
+      });
+      const sellers = Object.entries(sellersMap).sort((a, b) => b[1].count - a[1].count);
+      document.getElementById("metrics-sellers").innerHTML = sellers.length
+        ? sellers.map(([name, d]) => `
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div><div class="font-bold text-slate-900">${name}</div><div class="text-xs text-slate-500">${d.count} ${d.count === 1 ? "reserva concretada" : "reservas concretadas"}</div></div>
+              <div class="font-black text-slate-900">${fmtMoney(d.total)}</div>
+            </div>
+          `).join("")
+        : `<p class="text-sm text-slate-500">Sin datos en este período.</p>`;
+    }
+
+    function renderAdminSettings() {
+      document.getElementById("set-price-tacuarita").value = state.settings.prices.tacuarita;
+      document.getElementById("set-price-gaviota").value = state.settings.prices.gaviota;
+      document.getElementById("set-min-nights").value = state.settings.minWeekdayNights;
+      document.getElementById("set-checkin-time").value = state.settings.defaultCheckInTime;
+      document.getElementById("set-checkout-time").value = state.settings.defaultCheckOutTime;
+      document.getElementById("set-instagram").value = state.settings.instagram || "cabaniaslosarmentinos";
+      document.getElementById("set-new-pin").value = "";
+    }
+
+    async function saveSettings() {
+      const newPin = document.getElementById("set-new-pin").value.trim();
+      const payload = {
+        action: "save_settings",
+        settings: {
+          prices: {
+            tacuarita: Number(document.getElementById("set-price-tacuarita").value) || 0,
+            gaviota: Number(document.getElementById("set-price-gaviota").value) || 0
+          },
+          minWeekdayNights: Number(document.getElementById("set-min-nights").value) || 3,
+          defaultCheckInTime: document.getElementById("set-checkin-time").value || "14:00",
+          defaultCheckOutTime: document.getElementById("set-checkout-time").value || "10:00",
+          instagram: document.getElementById("set-instagram").value.replace(/^@/, "").trim() || "cabaniaslosarmentinos",
+          newPin
+        }
+      };
+      const ok = await postAdminAction(payload);
+      if (ok) {
+        if (newPin && newPin.length >= 4) {
+          state.adminPin = newPin;
+          sessionStorage.setItem("armentinos_pin", newPin);
+        }
+        const msg = document.getElementById("settings-saved-msg");
+        msg.classList.remove("hidden");
+        setTimeout(() => msg.classList.add("hidden"), 2500);
+      }
+    }
+
+    function openReservationModal(res = null, prefillDate = "") {
+      document.getElementById("res-modal-title").textContent = res ? "Editar Reserva" : "Nueva Reserva";
+      document.getElementById("f-id").value = res ? res.id : "";
+      document.getElementById("f-cabin").value = res ? res.cabin : "tacuarita";
+      document.getElementById("f-status").value = res ? res.status : "confirmada";
+      document.getElementById("f-seller").value = res ? res.seller : "";
+      document.getElementById("f-client").value = res ? res.client : "";
+      document.getElementById("f-dni").value = res ? res.dni : "";
+      document.getElementById("f-phone").value = res ? res.phone : "";
+      document.getElementById("f-checkin").value = res ? res.checkIn : (prefillDate || todayISO());
+      document.getElementById("f-checkin-time").value = res ? res.checkInTime : (state.settings.defaultCheckInTime || "14:00");
+      document.getElementById("f-checkout").value = res ? res.checkOut : "";
+      document.getElementById("f-checkout-time").value = res ? res.checkOutTime : (state.settings.defaultCheckOutTime || "10:00");
+      document.getElementById("f-total").value = res ? res.total : "";
+      document.getElementById("f-deposit").value = res ? res.deposit : 0;
+      document.getElementById("f-payment").value = res ? res.paymentMethod : "Transferencia";
+      document.getElementById("f-guests").value = res ? res.guests : 2;
+      document.getElementById("f-pets").value = res ? res.pets : "No";
+      document.getElementById("f-notes").value = res ? res.notes : "";
+      document.getElementById("f-delete-btn").classList.toggle("hidden", !res);
+
+      updateFormBalance();
+      checkFormWarnings();
+      document.getElementById("res-modal").classList.remove("hidden");
+    }
+
+    function closeReservationModal() { document.getElementById("res-modal").classList.add("hidden"); }
+
+    function autoSuggestPrice(force) {
+      const ci = document.getElementById("f-checkin").value;
+      const co = document.getElementById("f-checkout").value;
+      const totalEl = document.getElementById("f-total");
+      if (!ci || !co) return;
+      const nights = diffNights(ci, co);
+      if (nights <= 0) return;
+      if (force || !totalEl.value) {
+        const cabin = document.getElementById("f-cabin").value;
+        totalEl.value = nights * (state.settings.prices[cabin] || 0);
+        updateFormBalance();
+      }
+    }
+
+    function updateFormBalance() {
+      const total = Number(document.getElementById("f-total").value) || 0;
+      const deposit = Number(document.getElementById("f-deposit").value) || 0;
+      const bal = Math.max(0, total - deposit);
+      document.getElementById("f-balance-display").textContent = fmtMoney(bal);
+    }
+
+    function checkFormWarnings() {
+      const box = document.getElementById("f-warning-box");
+      const warnings = [];
+      const id = document.getElementById("f-id").value;
+      const cabin = document.getElementById("f-cabin").value;
+      const status = document.getElementById("f-status").value;
+      const guests = Number(document.getElementById("f-guests").value) || 0;
+      const ci = document.getElementById("f-checkin").value;
+      const co = document.getElementById("f-checkout").value;
+
+      if (guests > CABINS[cabin].maxGuests) {
+        warnings.push(`⚠️ Capacidad superada: ${CABINS[cabin].name} es para máximo ${CABINS[cabin].maxGuests} personas.`);
+      }
+      if (ci && co && co <= ci) {
+        warnings.push(`⚠️ La fecha de salida debe ser posterior a la fecha de entrada.`);
+      }
+      if (ci && co && co > ci && status !== "cancelada") {
+        const clash = state.reservations.find((r) => r.id !== id && r.cabin === cabin && r.status !== "cancelada" && ci < r.checkOut && co > r.checkIn);
+        if (clash) {
+          warnings.push(`🚨 Superposición detectada: choca con la reserva de ${clash.client} (${fmtDateAR(clash.checkIn)} al ${fmtDateAR(clash.checkOut)}).`);
+        }
+      }
+
+      if (warnings.length) {
+        box.innerHTML = warnings.map((w) => `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">${w}</div>`).join("");
+        box.classList.remove("hidden");
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    async function saveReservation(e) {
+      e.preventDefault();
+      const ci = document.getElementById("f-checkin").value;
+      const co = document.getElementById("f-checkout").value;
+      if (co <= ci) { alert("La fecha de salida debe ser posterior a la de entrada."); return; }
+
+      const status = document.getElementById("f-status").value;
+      const total = Number(document.getElementById("f-total").value) || 0;
+      let deposit = Number(document.getElementById("f-deposit").value) || 0;
+      if (status === "pagada" && deposit < total) deposit = total;
+
+      const reservation = {
+        id: document.getElementById("f-id").value || ("res_" + Date.now()),
+        cabin: document.getElementById("f-cabin").value,
+        status,
+        seller: document.getElementById("f-seller").value.trim(),
+        client: document.getElementById("f-client").value.trim(),
+        dni: document.getElementById("f-dni").value.trim(),
+        phone: document.getElementById("f-phone").value.trim(),
+        checkIn: ci,
+        checkInTime: document.getElementById("f-checkin-time").value || "14:00",
+        checkOut: co,
+        checkOutTime: document.getElementById("f-checkout-time").value || "10:00",
+        total,
+        deposit,
+        paymentMethod: document.getElementById("f-payment").value,
+        guests: Number(document.getElementById("f-guests").value) || 1,
+        pets: document.getElementById("f-pets").value,
+        notes: document.getElementById("f-notes").value.trim()
+      };
+
+      const ok = await postAdminAction({ action: "save_reservation", reservation });
+      if (ok) {
+        closeReservationModal();
+        renderCurrentAdminTab();
+      }
+    }
+
+    async function deleteCurrentReservation() {
+      const id = document.getElementById("f-id").value;
+      if (!id || !confirm("¿Seguro que querés eliminar esta reserva?")) return;
+      const ok = await postAdminAction({ action: "delete_reservation", id });
+      if (ok) {
+        closeReservationModal();
+        renderCurrentAdminTab();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      lucide.createIcons();
+      await loadPublicData();
+      if (window.location.hash === "#admin") openAdminLogin();
+    });
+  </script>
+</body>
+</html>
