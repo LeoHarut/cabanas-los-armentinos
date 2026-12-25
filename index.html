@@ -1147,7 +1147,15 @@
     { type: "image", src: "img/tacuarita-8.jpg", name: "Tacuarita 8 — Quincho" }
       ],
       gaviota: [{ type: "image", src: "img/gaviota.jpg", name: "Gaviota 1" }],
-      complejo: [{ type: "image", src: "img/pileta.jpg", name: "Pileta y parque" }]
+      complejo: [
+    { type: "image", src: "img/pileta.jpg", name: "Pileta y bandera de Armenia" },
+    { type: "image", src: "img/complejo-2.jpg", name: "Fogata y bandera de Armenia" },
+    { type: "image", src: "img/complejo-3.jpg", name: "Cancha de tejo y fútbol tenis" },
+    { type: "image", src: "img/complejo-4.jpg", name: "Cancha de fútbol tenis" },
+    { type: "image", src: "img/complejo-5.jpg", name: "Cancha de fútbol" },
+    { type: "image", src: "img/complejo-6.jpg", name: "Sector de fogata y cabaña" },
+    { type: "image", src: "img/complejo-7.jpg", name: "Mesa de parque y complejo" }
+      ]
     };
 
     const STATUS_META = {
@@ -1212,6 +1220,9 @@
         if (!parsed.settings.media) parsed.settings.media = structuredClone(DEFAULT_MEDIA);
         if (Array.isArray(parsed.settings.media.tacuarita) && parsed.settings.media.tacuarita.length === 1 && parsed.settings.media.tacuarita[0].src === "img/tacuarita.jpg") {
           parsed.settings.media.tacuarita = structuredClone(DEFAULT_MEDIA.tacuarita);
+        }
+        if (Array.isArray(parsed.settings.media.complejo) && parsed.settings.media.complejo.length === 1 && parsed.settings.media.complejo[0].src === "img/pileta.jpg") {
+          parsed.settings.media.complejo = structuredClone(DEFAULT_MEDIA.complejo);
         }
         if (!parsed.settings.instagram) parsed.settings.instagram = "cabaniaslosarmentinos";
         if (!parsed.settings.checkInFridayTime) {
@@ -1535,9 +1546,8 @@
 
     function isValidCheckOutFor(cabin, checkIn, iso) {
       if (!checkIn || iso <= checkIn) return false;
-      const nights = diffNights(checkIn, iso);
       const d = parseISO(iso).getDay();
-      const dayOk = (d === 0) || ((d === 5 || d === 6) && nights >= 5);
+      const dayOk = (d === 5 || d === 6 || d === 0);
       return dayOk && !rangeHasBooking(cabin, checkIn, iso);
     }
 
@@ -1571,7 +1581,7 @@
       if (stepEl) {
         if (selectingCheckout) {
           stepEl.className = "mb-3 px-3.5 py-2 rounded-xl bg-amber-50 border border-amorange/50 text-xs font-bold text-amber-900 flex items-center justify-between gap-2";
-          stepEl.innerHTML = `<span>Paso 2: Elegí tu día de salida (Domingo, o el próximo Vie, Sáb o Dom)</span>`;
+          stepEl.innerHTML = `<span>Paso 2: Entrada <strong>${fmtDateAR(state.publicCheckIn)}</strong> · Elegí salida (Vie, Sáb o Dom)</span><button type="button" onclick="clearPublicSelection()" class="shrink-0 underline text-amred font-black">Cambiar</button>`;
         } else if (hasFullRange) {
           const n = diffNights(state.publicCheckIn, state.publicCheckOut);
           stepEl.className = "mb-3 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 flex items-center justify-between gap-2";
@@ -1630,10 +1640,13 @@
               cls += "bg-amred/10 text-amred/60 border-amred/25 line-through cursor-not-allowed";
               disabled = true;
               titleAttr = "Ocupado";
+            } else if (!isPast && validCiDay) {
+              cls += "bg-white hover:bg-blue-50 hover:border-amblue text-slate-900 border-slate-300 cursor-pointer";
+              titleAttr = "Disponible para nueva entrada (reemplaza la entrada anterior)";
             } else {
               cls += "bg-slate-100/80 text-slate-300 border-slate-100 cursor-not-allowed";
               disabled = true;
-              titleAttr = "No habilitado para salida";
+              titleAttr = "No habilitado";
             }
           } else {
             if (booked) {
@@ -1691,8 +1704,14 @@
         state.publicCheckIn = iso;
         state.publicCheckOut = "";
       } else {
-        if (!isValidCheckOutFor(state.publicCabin, state.publicCheckIn, iso)) return;
-        state.publicCheckOut = iso;
+        if (isValidCheckOutFor(state.publicCabin, state.publicCheckIn, iso)) {
+          state.publicCheckOut = iso;
+        } else if (isValidCheckInDay(iso) && !isDayBooked(state.publicCabin, iso) && iso >= todayISO()) {
+          state.publicCheckIn = iso;
+          state.publicCheckOut = "";
+        } else {
+          return;
+        }
       }
       document.getElementById("pub-checkin").value = state.publicCheckIn;
       document.getElementById("pub-checkout").value = state.publicCheckOut;
@@ -1737,7 +1756,7 @@
       const wkndT = state.settings.checkInWeekendTime || "12:00";
       const coT = getCheckOutTime();
       const validCheckIn = (ciDay === 5 || ciDay === 6 || ciDay === 0);
-      const validCheckOut = (coDay === 0) || ((coDay === 5 || coDay === 6) && nights >= 5);
+      const validCheckOut = (coDay === 5 || coDay === 6 || coDay === 0);
 
       if (!validCheckIn) {
         showPublicAlert(
@@ -1795,7 +1814,6 @@
 
       const lines = [
         `Hola! ${name ? `Soy ${name}. ` : ""}Quería consultar disponibilidad para reservar en *Complejo Cabaña Los Armentinos*:`,
-        ``,
         `🏡 *Cabaña:* ${CABINS[state.publicCabin].name}`,
         `📅 *Entrada (Check-In):* ${fmtDateAR(state.publicCheckIn)} a las ${getCheckInTimeForDate(state.publicCheckIn)} hs`,
         `📅 *Salida (Check-Out):* ${fmtDateAR(state.publicCheckOut)} a las ${getCheckOutTime()} hs (${nights} ${nights === 1 ? "día" : "días"})`,
@@ -1803,10 +1821,9 @@
         `🐾 *Mascota:* ${pets}`,
         `💰 *Total estimado:* ${fmtMoney(total)}`,
         `💵 *Seña (40%):* ${fmtMoney(Math.round(total * 0.4))} (resto al ingresar en efectivo o transferencia)`,
-        ``,
         `¿Cómo coordinamos la seña?`
       ];
-      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+      window.open(`https://api.whatsapp.com/send?phone=${wa}&text=${encodeURIComponent(lines.join("\n\n"))}`, "_blank");
     }
 
     // ===================== ACCESO Y PANEL ADMIN =====================

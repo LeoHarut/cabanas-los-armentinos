@@ -15,7 +15,13 @@ const DEFAULT_MEDIA = {
     { type: "image", src: "img/gaviota.jpg", name: "Gaviota 1" }
   ],
   complejo: [
-    { type: "image", src: "img/pileta.jpg", name: "Pileta y parque" }
+    { type: "image", src: "img/pileta.jpg", name: "Pileta y bandera de Armenia" },
+    { type: "image", src: "img/complejo-2.jpg", name: "Fogata y bandera de Armenia" },
+    { type: "image", src: "img/complejo-3.jpg", name: "Cancha de tejo y fútbol tenis" },
+    { type: "image", src: "img/complejo-4.jpg", name: "Cancha de fútbol tenis" },
+    { type: "image", src: "img/complejo-5.jpg", name: "Cancha de fútbol" },
+    { type: "image", src: "img/complejo-6.jpg", name: "Sector de fogata y cabaña" },
+    { type: "image", src: "img/complejo-7.jpg", name: "Mesa de parque y complejo" }
   ]
 };
 
@@ -72,8 +78,16 @@ export default async (req) => {
     }
     if (!db.settings.media) db.settings.media = structuredClone(DEFAULT_MEDIA);
     if (!db.settings.media.complejo) db.settings.media.complejo = structuredClone(DEFAULT_MEDIA.complejo);
+    let mediaUpgraded = false;
     if (Array.isArray(db.settings.media.tacuarita) && db.settings.media.tacuarita.length === 1 && db.settings.media.tacuarita[0].src === "img/tacuarita.jpg") {
       db.settings.media.tacuarita = structuredClone(DEFAULT_MEDIA.tacuarita);
+      mediaUpgraded = true;
+    }
+    if (Array.isArray(db.settings.media.complejo) && db.settings.media.complejo.length === 1 && db.settings.media.complejo[0].src === "img/pileta.jpg") {
+      db.settings.media.complejo = structuredClone(DEFAULT_MEDIA.complejo);
+      mediaUpgraded = true;
+    }
+    if (mediaUpgraded) {
       await store.setJSON("state", db);
     }
     if (!db.settings.instagram) db.settings.instagram = "cabaniaslosarmentinos";
