@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Complejo Cabañas Los Armentinos | Vuelta de Obligado</title>
-  <meta name="description" content="Alquiler de cabañas en Vuelta de Obligado, San Pedro. Cabaña Tacuarita (hasta 4 personas) y Cabaña Gaviota (hasta 7 personas). Pileta, WiFi Starlink, parrilla privada." />
+  <title>Complejo Cabaña Los Armentinos | Vuelta de Obligado, San Pedro</title>
+  <meta name="description" content="Alquiler de cabañas en Vuelta de Obligado, San Pedro, a 180km de CABA. Cabaña Tacuarita (hasta 4 personas) y Cabaña Gaviota (hasta 7 personas). Pileta, WiFi Starlink, parrilla privada." />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -39,44 +39,50 @@
     .banner-blue-gradient {
       background: linear-gradient(135deg, #0033A0 0%, #0044CC 55%, #002370 100%);
     }
+    .ig-ring {
+      background: linear-gradient(45deg, #F2A800 0%, #D90012 45%, #C13584 75%, #0033A0 100%);
+    }
   </style>
 </head>
 <body class="bg-night-950 text-slate-100 antialiased selection:bg-amorange selection:text-night-950">
 
   <!-- ===================== VISTA PÚBLICA (CLIENTES) ===================== -->
   <div id="public-view">
-    <!-- Barra superior tricolor Armenia (3px sutil) -->
     <div class="h-1 w-full tricolor-bar"></div>
 
-    <!-- Navbar estilo Onn Point -->
+    <!-- Navbar -->
     <header class="sticky top-0 z-40 bg-night-950/90 backdrop-blur-md border-b border-white/10">
       <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5 space-y-3">
-        <!-- Fila 1: Logo + Buscador rápido / CTA + WhatsApp -->
         <div class="flex items-center justify-between gap-3">
-          <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
-            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-amred via-amblue to-amorange p-[2px] shadow-md">
+          <!-- Logo + Nombre tricolor solicitado -->
+          <a href="#inicio" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-tr from-amred via-amblue to-amorange p-[2px] shadow-md shrink-0">
               <div class="w-full h-full rounded-full bg-night-950 flex items-center justify-center">
-                <i data-lucide="trees" class="w-4 h-4 text-amorange"></i>
+                <i data-lucide="trees" class="w-4 h-4 sm:w-5 sm:h-5 text-amorange"></i>
               </div>
             </div>
-            <div class="leading-none">
-              <div class="font-black tracking-tight text-sm sm:text-base text-white">
-                LOS <span class="text-amorange">ARMENTINOS</span>
+            <div class="leading-tight min-w-0">
+              <div class="font-black tracking-tight text-xs sm:text-base truncate">
+                <span class="text-amred">Complejo</span>
+                <span class="text-amblue-soft"> Cabaña Los</span>
+                <span class="text-amorange"> Armentinos</span>
               </div>
-              <div class="text-[10px] text-slate-400 font-medium mt-0.5">Vuelta de Obligado</div>
+              <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate mt-0.5">
+                Vuelta de Obligado, San Pedro, a 180km de CABA
+              </div>
             </div>
           </a>
 
-          <!-- Barra informativa estilo searchbar -->
-          <a href="#calendario" class="hidden md:flex items-center gap-2.5 flex-1 max-w-md bg-night-900 hover:bg-night-850 border border-white/10 hover:border-amblue-soft/50 rounded-full px-4 py-2 text-xs text-slate-400 transition">
-            <i data-lucide="calendar-search" class="w-4 h-4 text-amorange"></i>
-            <span>Elegí tus fechas en el calendario y cotizá al instante...</span>
+          <!-- Barra rápida -->
+          <a href="#calendario" class="hidden lg:flex items-center gap-2.5 flex-1 max-w-xs bg-night-900 hover:bg-night-850 border border-white/10 hover:border-amblue-soft/50 rounded-full px-4 py-2 text-xs text-slate-400 transition">
+            <i data-lucide="calendar-search" class="w-4 h-4 text-amorange shrink-0"></i>
+            <span class="truncate">Elegí tus fechas y cotizá...</span>
           </a>
 
-          <div class="flex items-center gap-2">
-            <a href="#calendario" class="inline-flex items-center gap-1.5 bg-amred hover:bg-amred-dark text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition shadow-lg shadow-amred/20">
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="#calendario" class="inline-flex items-center gap-1.5 bg-amred hover:bg-amred-dark text-white text-xs sm:text-sm font-bold px-3 sm:px-3.5 py-2 rounded-full transition shadow-lg shadow-amred/20">
               <i data-lucide="calendar" class="w-4 h-4"></i>
-              <span>Calendario</span>
+              <span class="hidden xs:inline">Calendario</span>
             </a>
             <a id="nav-wa-btn" href="https://wa.me/5491164593377" target="_blank" title="WhatsApp" class="w-9 h-9 sm:w-auto sm:px-3.5 rounded-full bg-night-850 hover:bg-emerald-600 border border-white/15 hover:border-emerald-500 text-white flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold transition">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
@@ -85,23 +91,23 @@
           </div>
         </div>
 
-        <!-- Fila 2: Pills de navegación estilo Onn Point -->
+        <!-- Pills de navegación -->
         <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 text-xs font-semibold">
           <a href="#inicio" class="px-4 py-1.5 rounded-full bg-amblue text-white whitespace-nowrap shadow shadow-amblue/30">Todo</a>
           <a href="#calendario" class="px-4 py-1.5 rounded-full bg-night-900 border border-amorange/60 text-amorange hover:bg-amorange hover:text-night-950 whitespace-nowrap transition">Elegir fechas</a>
           <a href="#cabanas" onclick="setPublicCabin('tacuarita')" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Cabaña Tacuarita</a>
           <a href="#cabanas" onclick="setPublicCabin('gaviota')" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Cabaña Gaviota</a>
           <a href="#complejo" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Pileta y Parque</a>
+          <a href="#instagram" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Instagram</a>
           <a href="#ubicacion" class="px-4 py-1.5 rounded-full bg-night-900 border border-white/10 text-slate-300 hover:border-white/30 hover:text-white whitespace-nowrap transition">Ubicación</a>
         </nav>
       </div>
     </header>
 
-    <!-- HERO CARD estilo Onn Point -->
+    <!-- HERO CARD -->
     <section id="inicio" class="max-w-6xl mx-auto px-4 pt-6 pb-8">
       <div class="hero-gradient rounded-3xl border border-white/10 p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden relative">
         <div class="grid lg:grid-cols-12 gap-8 items-center">
-          <!-- Texto Izquierda -->
           <div class="lg:col-span-7 space-y-5">
             <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3.5 py-1.5 text-xs font-bold">
               <span class="flex gap-1">
@@ -109,7 +115,7 @@
                 <span class="w-2 h-2 rounded-full bg-amblue-soft"></span>
                 <span class="w-2 h-2 rounded-full bg-amorange"></span>
               </span>
-              <span class="text-slate-200">COMPLEJO CABAÑAS LOS ARMENTINOS</span>
+              <span class="text-slate-200">VUELTA DE OBLIGADO · SAN PEDRO · A 180 KM DE CABA</span>
             </div>
 
             <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.05] text-white">
@@ -127,17 +133,16 @@
                 <i data-lucide="calendar-days" class="w-4 h-4"></i> Elegir mis fechas
               </a>
               <a href="#cabanas" class="inline-flex items-center gap-2 bg-night-900/80 hover:bg-night-800 border border-white/15 text-white font-bold text-sm px-6 py-3.5 rounded-2xl transition">
-                Ver cabañas
+                Ver fotos y videos
               </a>
             </div>
           </div>
 
-          <!-- Collage visual Derecha (estilo Onn Point en tarjeta blanca limpia) -->
           <div class="lg:col-span-5">
             <div class="bg-white rounded-3xl p-3 shadow-2xl">
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="col-span-2 relative h-44 sm:h-48 rounded-2xl overflow-hidden bg-slate-100">
-                  <img src="img/portada.jpg" onerror="this.src='https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80'" alt="Complejo Cabañas Los Armentinos" class="w-full h-full object-cover" />
+                  <img src="img/portada.jpg" onerror="this.src='https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80'" alt="Complejo Cabaña Los Armentinos" class="w-full h-full object-cover" />
                   <span class="absolute top-2.5 left-2.5 bg-amred text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow">Río Paraná 807</span>
                 </div>
                 <div class="relative h-28 rounded-2xl overflow-hidden bg-slate-100">
@@ -155,12 +160,12 @@
       </div>
     </section>
 
-    <!-- TARJETAS DE CABAÑAS estilo catálogo Onn Point -->
+    <!-- TARJETAS DE CABAÑAS CON GALERÍA DE FOTOS Y VIDEOS -->
     <section id="cabanas" class="max-w-6xl mx-auto px-4 py-8">
       <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
         <div>
           <span class="text-xs font-black uppercase tracking-widest text-amorange">Nuestras Cabañas</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Elegí tu cabaña ideal</h2>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Recorré cada cabaña en fotos y videos</h2>
         </div>
         <div class="text-xs text-slate-400 bg-night-900 border border-white/10 px-3.5 py-2 rounded-xl">
           ⚡ Ambas incluyen WiFi Starlink, Aire Acondicionado y Parrilla Privada
@@ -170,15 +175,16 @@
       <div class="grid md:grid-cols-2 gap-6">
         <!-- Cabaña Tacuarita -->
         <article class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-xl flex flex-col hover:border-amblue-soft/50 transition">
-          <div class="relative h-60 bg-white p-2.5">
-            <img src="img/tacuarita.jpg" onerror="this.src='https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80'" alt="Cabaña Tacuarita" class="w-full h-full object-cover rounded-2xl" />
-            <span class="absolute top-5 left-5 bg-amred text-white text-[11px] font-black uppercase tracking-wide px-3 py-1 rounded-full shadow">
-              Hasta 4 personas · 28 m²
-            </span>
+          <!-- Carrusel Multimedia Tacuarita -->
+          <div class="bg-white p-2.5">
+            <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-tacuarita"></div>
+            <div id="gallery-thumbs-tacuarita" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
           </div>
+
           <div class="p-6 flex-1 flex flex-col">
             <div class="flex items-start justify-between gap-3">
               <div>
+                <span class="inline-block bg-amred text-white text-[10px] font-black uppercase tracking-wide px-2.5 py-0.5 rounded-full mb-1.5">Hasta 4 personas · 28 m²</span>
                 <h3 class="text-2xl font-black text-white">Cabaña Tacuarita</h3>
                 <p class="text-xs text-slate-400 mt-0.5">1 habitación + living con sillón cama · 1 baño</p>
               </div>
@@ -211,15 +217,16 @@
 
         <!-- Cabaña Gaviota -->
         <article class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-xl flex flex-col hover:border-amorange/50 transition">
-          <div class="relative h-60 bg-white p-2.5">
-            <img src="img/gaviota.jpg" onerror="this.src='https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80'" alt="Cabaña Gaviota" class="w-full h-full object-cover rounded-2xl" />
-            <span class="absolute top-5 left-5 bg-amorange text-night-950 text-[11px] font-black uppercase tracking-wide px-3 py-1 rounded-full shadow">
-              Hasta 7 personas · 72 m²
-            </span>
+          <!-- Carrusel Multimedia Gaviota -->
+          <div class="bg-white p-2.5">
+            <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-gaviota"></div>
+            <div id="gallery-thumbs-gaviota" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
           </div>
+
           <div class="p-6 flex-1 flex flex-col">
             <div class="flex items-start justify-between gap-3">
               <div>
+                <span class="inline-block bg-amorange text-night-950 text-[10px] font-black uppercase tracking-wide px-2.5 py-0.5 rounded-full mb-1.5">Hasta 7 personas · 72 m²</span>
                 <h3 class="text-2xl font-black text-white">Cabaña Gaviota</h3>
                 <p class="text-xs text-slate-400 mt-0.5">3 habitaciones + sillón grande · 2 baños</p>
               </div>
@@ -252,7 +259,7 @@
       </div>
     </section>
 
-    <!-- BANNER AZUL ARMENIO (estilo banner destacado de Onn Point) -->
+    <!-- BANNER AZUL: ESPACIOS DEL COMPLEJO -->
     <section id="complejo" class="max-w-6xl mx-auto px-4 py-8">
       <div class="banner-blue-gradient rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/15 overflow-hidden relative">
         <div class="grid lg:grid-cols-12 gap-8 items-center">
@@ -289,7 +296,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN CLARA: CALENDARIO INTERACTIVO Y COTIZADOR (estilo bloque blanco inferior de Onn Point) -->
+    <!-- SECCIÓN CLARA: CALENDARIO INTERACTIVO Y COTIZADOR -->
     <section id="calendario" class="bg-white text-slate-900 py-14 mt-6">
       <div class="max-w-6xl mx-auto px-4">
         <div class="text-center max-w-2xl mx-auto mb-8">
@@ -300,7 +307,6 @@
           </p>
         </div>
 
-        <!-- Selector de Cabaña -->
         <div class="flex flex-wrap justify-center gap-3 mb-8">
           <button id="pub-tab-tacuarita" onclick="setPublicCabin('tacuarita')" class="px-6 py-3 rounded-2xl font-black text-sm border-2 transition">
             Cabaña Tacuarita (hasta 4)
@@ -311,7 +317,6 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
-          <!-- Calendario Público -->
           <div class="lg:col-span-7 bg-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <button onclick="changePublicMonth(-1)" class="p-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
@@ -331,7 +336,6 @@
             <p id="pub-min-stay-note" class="mt-3 text-xs text-slate-700 bg-amorange/15 p-3.5 rounded-2xl border border-amorange/40"></p>
           </div>
 
-          <!-- Cotizador WhatsApp -->
           <div class="lg:col-span-5 bg-night-950 text-white rounded-3xl p-6 shadow-xl border border-white/10">
             <div class="flex items-center justify-between pb-4 border-b border-white/10">
               <div>
@@ -371,10 +375,8 @@
                 <input id="pub-name" type="text" placeholder="Ej. Martín Gómez" class="w-full bg-night-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-amorange outline-none" />
               </div>
 
-              <!-- Alertas de validación -->
               <div id="pub-alert" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-semibold"></div>
 
-              <!-- Resumen de precio -->
               <div id="pub-summary" class="hidden bg-night-900 border border-amorange/40 rounded-2xl p-4 space-y-1.5">
                 <div class="flex justify-between text-xs sm:text-sm text-slate-300">
                   <span id="pub-summary-nights"></span>
@@ -398,33 +400,141 @@
       </div>
     </section>
 
-    <!-- Footer y Ubicación -->
-    <footer id="ubicacion" class="bg-night-950 border-t border-white/10 text-slate-300 py-12">
-      <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amred"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-amblue-soft"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-amorange"></span>
-            <h3 class="text-white font-black text-lg ml-1">Complejo Cabañas Los Armentinos</h3>
+    <!-- SECCIÓN INSTAGRAM (estilo Onn Point) -->
+    <section id="instagram" class="max-w-6xl mx-auto px-4 pt-12 pb-6">
+      <div class="bg-night-900 rounded-3xl border border-white/10 p-6 sm:p-10 shadow-2xl">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Izquierda -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amblue-bright flex items-center justify-center text-white shadow-lg shadow-amblue/30">
+                <i data-lucide="instagram" class="w-6 h-6"></i>
+              </div>
+              <a id="ig-handle-link" href="https://www.instagram.com/cabaniaslosarmentinos/" target="_blank" class="text-amblue-soft hover:text-amorange font-bold text-base transition">
+                @<span id="ig-handle-text">cabaniaslosarmentinos</span>
+              </a>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+              Seguinos en Instagram
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-md">
+              Mirá fotos reales, videos de la pileta, fechas disponibles de último momento y todo lo que pasa en Complejo Cabaña Los Armentinos.
+            </p>
           </div>
-          <p class="text-sm mt-2 flex items-center gap-1.5 text-slate-400">
-            <i data-lucide="map-pin" class="w-4 h-4 text-amorange"></i> Río Paraná 807, Vuelta de Obligado, Buenos Aires
-          </p>
-          <p class="text-sm mt-1 flex items-center gap-1.5 text-slate-400">
-            <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i> WhatsApp: +54 9 11 6459-3377
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="https://maps.google.com/?q=Rio+Parana+807,+Vuelta+de+Obligado,+Buenos+Aires" target="_blank" class="inline-flex items-center gap-1.5 bg-amblue hover:bg-amblue-bright text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">
-            <i data-lucide="navigation" class="w-4 h-4"></i> Abrir en Google Maps
-          </a>
-          <button onclick="openAdminLogin()" class="inline-flex items-center gap-1.5 border border-white/15 hover:border-amorange text-slate-400 hover:text-amorange text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-            <i data-lucide="lock" class="w-3.5 h-3.5"></i> Acceso Dueños
-          </button>
+
+          <!-- Derecha: Tarjeta perfil IG + Botón -->
+          <div class="lg:col-span-6 flex flex-col items-center gap-4">
+            <div class="w-full max-w-md bg-night-950/90 border border-white/10 rounded-2xl p-5 shadow-xl">
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-full ig-ring p-[3px] shrink-0">
+                  <div class="w-full h-full rounded-full bg-night-950 overflow-hidden flex items-center justify-center">
+                    <img src="img/logo-ig.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Instagram Los Armentinos" class="w-full h-full object-cover" />
+                    <div class="hidden w-full h-full items-center justify-center text-amorange">
+                      <i data-lucide="trees" class="w-8 h-8"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-white text-sm sm:text-base truncate">Complejo Cabaña Los Armentinos</div>
+                  <div class="grid grid-cols-3 gap-2 mt-2 text-center sm:text-left">
+                    <div>
+                      <div class="font-black text-white text-sm">2</div>
+                      <div class="text-[11px] text-slate-400">cabañas</div>
+                    </div>
+                    <div>
+                      <div class="font-black text-white text-sm">11</div>
+                      <div class="text-[11px] text-slate-400">plazas</div>
+                    </div>
+                    <div>
+                      <div class="font-black text-white text-sm">180 km</div>
+                      <div class="text-[11px] text-slate-400">de CABA</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-white/10 text-xs sm:text-sm text-slate-300 space-y-1">
+                <div class="text-amblue-soft font-semibold">@<span id="ig-bio-handle">cabaniaslosarmentinos</span></div>
+                <div>🏡 Tacuarita (4 pers.) & Gaviota (7 pers.)</div>
+                <div>📍 Vuelta de Obligado, San Pedro 🇦🇷</div>
+                <div>🏊 Pileta 16×6m · WiFi Starlink · Parrilla privada</div>
+              </div>
+            </div>
+
+            <a id="ig-cta-btn" href="https://www.instagram.com/cabaniaslosarmentinos/" target="_blank" class="w-full max-w-xs text-center bg-amblue-bright hover:bg-amblue text-white font-black text-sm px-6 py-3.5 rounded-2xl transition shadow-lg shadow-amblue-bright/30">
+              Seguinos en Instagram
+            </a>
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- SECCIÓN UBICACIÓN CON MAPA INTERACTIVO (estilo Onn Point) -->
+    <section id="ubicacion" class="max-w-6xl mx-auto px-4 py-8">
+      <div class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
+        <div class="grid lg:grid-cols-12">
+          <!-- Mapa interactivo Izquierda -->
+          <div class="lg:col-span-6 relative min-h-[300px] sm:min-h-[360px] bg-slate-800">
+            <iframe
+              title="Mapa Complejo Cabaña Los Armentinos"
+              src="https://maps.google.com/maps?q=Rio+Parana+807,+Vuelta+de+Obligado,+Buenos+Aires&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full min-h-[300px] sm:min-h-[360px] border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <div class="absolute top-4 left-4 bg-night-950/85 backdrop-blur text-white text-[11px] font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-white/15 pointer-events-none">
+              Vuelta de Obligado
+            </div>
+            <a href="https://maps.google.com/?q=Rio+Parana+807,+Vuelta+de+Obligado,+Buenos+Aires" target="_blank" class="absolute bottom-4 right-4 bg-amblue-bright hover:bg-amblue text-white text-xs font-black px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 transition">
+              Abrir en Google Maps <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Info + Botones Derecha -->
+          <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-center space-y-4">
+            <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+              Estamos en Vuelta de Obligado
+            </h2>
+            <p class="text-white font-bold text-base sm:text-lg leading-snug">
+              Disfrutá de la tranquilidad en San Pedro, a solo 180 km de CABA y 20 km del centro de San Pedro. Coordinamos tu llegada por WhatsApp.
+            </p>
+            <p class="text-slate-400 text-sm">
+              Dirección exacta: Río Paraná 807, Vuelta de Obligado, Provincia de Buenos Aires. Estacionamiento privado (sin techo) dentro del complejo.
+            </p>
+            <div class="space-y-3 pt-2 max-w-sm">
+              <a href="https://maps.google.com/?q=Rio+Parana+807,+Vuelta+de+Obligado,+Buenos+Aires" target="_blank" class="w-full flex items-center justify-center gap-2 bg-amblue-bright hover:bg-amblue text-white font-black text-sm px-5 py-3.5 rounded-2xl transition shadow-lg shadow-amblue-bright/25">
+                <i data-lucide="map-pin" class="w-4 h-4"></i> Ver ubicación en Google Maps
+              </a>
+              <a id="loc-wa-btn" href="https://wa.me/5491164593377" target="_blank" class="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm px-5 py-3.5 rounded-2xl transition shadow-lg shadow-emerald-500/20">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Coordinar por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer compacto -->
+    <footer class="bg-night-950 border-t border-white/10 text-slate-400 py-8 mt-4">
+      <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <div class="font-black text-sm">
+            <span class="text-amred">Complejo</span>
+            <span class="text-amblue-soft"> Cabaña Los</span>
+            <span class="text-amorange"> Armentinos</span>
+          </div>
+          <div class="text-xs text-slate-500 mt-0.5">Río Paraná 807 · Vuelta de Obligado, San Pedro, a 180km de CABA · WhatsApp +54 9 11 6459-3377</div>
+        </div>
+        <button onclick="openAdminLogin()" class="inline-flex items-center gap-1.5 border border-white/15 hover:border-amorange text-slate-400 hover:text-amorange text-xs font-bold px-3.5 py-2 rounded-xl transition">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Acceso Dueños
+        </button>
+      </div>
     </footer>
+  </div>
+
+  <!-- ===================== LIGHTBOX PANTALLA COMPLETA (FOTOS) ===================== -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+    <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain" onclick="event.stopPropagation()" />
   </div>
 
   <!-- ===================== MODAL LOGIN ADMIN (PIN) ===================== -->
@@ -469,6 +579,7 @@
         <button id="atab-calendar" onclick="setAdminTab('calendar')" class="px-4 py-3 border-b-2 border-amorange text-white whitespace-nowrap">Calendario</button>
         <button id="atab-list" onclick="setAdminTab('list')" class="px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">Reservas</button>
         <button id="atab-metrics" onclick="setAdminTab('metrics')" class="px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">Resumen y Métricas</button>
+        <button id="atab-media" onclick="setAdminTab('media')" class="px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">Fotos y Videos</button>
         <button id="atab-settings" onclick="setAdminTab('settings')" class="px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">Precios y Reglas</button>
       </div>
     </header>
@@ -560,7 +671,55 @@
         </div>
       </section>
 
-      <!-- TAB 4: CONFIGURACIÓN -->
+      <!-- TAB 4: GESTOR DE FOTOS Y VIDEOS POR CABAÑA -->
+      <section id="asec-media" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="font-black text-lg text-slate-900">Galería de Fotos y Videos por Cabaña</h2>
+          <p class="text-xs text-slate-600 mt-1">
+            Subí tus fotos (<code>.jpg</code>, <code>.png</code>, <code>.webp</code>) o videos (<code>.mp4</code>) a la carpeta <strong><code>img/</code></strong> de tu repositorio en GitHub y luego agregá el nombre acá (ej. <code>img/tacuarita-2.jpg</code> o <code>img/tacuarita-tour.mp4</code>). También podés pegar links directos de imágenes o videos.
+          </p>
+
+          <div class="mt-4 grid sm:grid-cols-12 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Cabaña</label>
+              <select id="media-add-cabin" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold">
+                <option value="tacuarita">Cabaña Tacuarita</option>
+                <option value="gaviota">Cabaña Gaviota</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tipo</label>
+              <select id="media-add-type" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold">
+                <option value="image">Foto</option>
+                <option value="video">Video (.mp4)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Archivo en img/ o URL</label>
+              <input id="media-add-src" type="text" oninput="autoDetectMediaType()" placeholder="Ej. img/tacuarita-2.jpg o img/tour.mp4" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="button" onclick="addMediaItem()" class="w-full bg-amblue hover:bg-amblue-bright text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
+                + Agregar
+              </button>
+            </div>
+          </div>
+          <div id="media-saved-msg" class="hidden mt-3 text-xs font-bold text-emerald-700">✓ Galería actualizada en vivo</div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="font-black text-slate-900 mb-3">Cabaña Tacuarita</h3>
+            <div id="admin-media-tacuarita" class="space-y-2"></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="font-black text-slate-900 mb-3">Cabaña Gaviota</h3>
+            <div id="admin-media-gaviota" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CONFIGURACIÓN -->
       <section id="asec-settings" class="hidden">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 max-w-2xl space-y-5 shadow-sm">
           <div>
@@ -593,6 +752,11 @@
               <label class="block text-xs font-bold text-slate-700 mb-1">Hora Check-Out</label>
               <input id="set-checkout-time" type="time" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Usuario de Instagram (sin @)</label>
+            <input id="set-instagram" type="text" placeholder="Ej. cabaniaslosarmentinos" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
 
           <div class="pt-4 border-t border-slate-100">
@@ -740,8 +904,25 @@
   <!-- ===================== LÓGICA JAVASCRIPT ===================== -->
   <script>
     const CABINS = {
-      tacuarita: { name: "Cabaña Tacuarita", maxGuests: 4, colorBg: "bg-amblue text-white", badge: "bg-blue-100 text-blue-900" },
-      gaviota: { name: "Cabaña Gaviota", maxGuests: 7, colorBg: "bg-amorange text-night-950", badge: "bg-amber-100 text-amber-900" }
+      tacuarita: {
+        name: "Cabaña Tacuarita",
+        maxGuests: 4,
+        colorBg: "bg-amblue text-white",
+        badge: "bg-blue-100 text-blue-900",
+        fallbackImg: "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80"
+      },
+      gaviota: {
+        name: "Cabaña Gaviota",
+        maxGuests: 7,
+        colorBg: "bg-amorange text-night-950",
+        badge: "bg-amber-100 text-amber-900",
+        fallbackImg: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80"
+      }
+    };
+
+    const DEFAULT_MEDIA = {
+      tacuarita: [{ type: "image", src: "img/tacuarita.jpg" }],
+      gaviota: [{ type: "image", src: "img/gaviota.jpg" }]
     };
 
     const STATUS_META = {
@@ -758,7 +939,9 @@
         minWeekdayNights: 3,
         defaultCheckInTime: "14:00",
         defaultCheckOutTime: "10:00",
-        whatsapp: "5491164593377"
+        whatsapp: "5491164593377",
+        instagram: "cabaniaslosarmentinos",
+        media: structuredClone(DEFAULT_MEDIA)
       },
       reservations: []
     };
@@ -774,7 +957,8 @@
       publicCheckIn: "",
       publicCheckOut: "",
       adminMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
-      adminTab: "calendar"
+      adminTab: "calendar",
+      galleryIdx: { tacuarita: 0, gaviota: 0 }
     };
 
     const fmtMoney = (n) => "$" + (Number(n) || 0).toLocaleString("es-AR");
@@ -787,7 +971,10 @@
     function getLocalDB() {
       try {
         const raw = localStorage.getItem("armentinos_local_db");
-        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_LOCAL_DB);
+        const parsed = raw ? JSON.parse(raw) : structuredClone(DEFAULT_LOCAL_DB);
+        if (!parsed.settings.media) parsed.settings.media = structuredClone(DEFAULT_MEDIA);
+        if (!parsed.settings.instagram) parsed.settings.instagram = "cabaniaslosarmentinos";
+        return parsed;
       } catch { return structuredClone(DEFAULT_LOCAL_DB); }
     }
     function setLocalDB(db) { localStorage.setItem("armentinos_local_db", JSON.stringify(db)); }
@@ -799,6 +986,7 @@
         const data = await res.json();
         state.isCloud = true;
         state.settings = { ...state.settings, ...data.settings };
+        if (!state.settings.media) state.settings.media = structuredClone(DEFAULT_MEDIA);
         state.bookedRanges = data.bookedRanges || [];
       } catch {
         state.isCloud = false;
@@ -819,6 +1007,7 @@
         const db = await res.json();
         state.isCloud = true;
         state.settings = db.settings;
+        if (!state.settings.media) state.settings.media = structuredClone(DEFAULT_MEDIA);
         state.reservations = db.reservations || [];
         return { ok: true };
       } catch {
@@ -845,6 +1034,7 @@
         }
         const data = await res.json();
         state.settings = data.db.settings;
+        if (!state.settings.media) state.settings.media = structuredClone(DEFAULT_MEDIA);
         state.reservations = data.db.reservations || [];
         return true;
       } else {
@@ -863,8 +1053,11 @@
             minWeekdayNights: s.minWeekdayNights,
             defaultCheckInTime: s.defaultCheckInTime,
             defaultCheckOutTime: s.defaultCheckOutTime,
+            instagram: s.instagram || db.settings.instagram,
             pin: s.newPin && s.newPin.length >= 4 ? s.newPin : db.settings.pin
           };
+        } else if (payload.action === "save_media") {
+          db.settings.media = payload.media;
         }
         setLocalDB(db);
         state.settings = db.settings;
@@ -872,6 +1065,82 @@
         return true;
       }
     }
+
+    // ===================== GALERÍA MULTIMEDIA (FOTOS + VIDEOS) =====================
+    function getCabinMedia(cabin) {
+      const list = state.settings.media?.[cabin];
+      return (Array.isArray(list) && list.length) ? list : DEFAULT_MEDIA[cabin];
+    }
+
+    function renderCabinGallery(cabin) {
+      const items = getCabinMedia(cabin);
+      if (state.galleryIdx[cabin] >= items.length) state.galleryIdx[cabin] = 0;
+      const idx = state.galleryIdx[cabin];
+      const item = items[idx];
+      const stage = document.getElementById(`gallery-stage-${cabin}`);
+      const thumbs = document.getElementById(`gallery-thumbs-${cabin}`);
+      const fallback = CABINS[cabin].fallbackImg;
+
+      let mediaHtml = "";
+      if (item.type === "video") {
+        mediaHtml = `
+          <video src="${item.src}" controls playsinline preload="metadata" class="w-full h-full object-cover bg-black"></video>
+          <span class="absolute top-3 left-3 bg-amred text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow pointer-events-none">▶ VIDEO</span>
+        `;
+      } else {
+        mediaHtml = `
+          <img src="${item.src}" onerror="this.src='${fallback}'" alt="${CABINS[cabin].name}" onclick="openLightbox(this.src)" class="w-full h-full object-cover cursor-zoom-in" />
+          <button type="button" onclick="openLightbox(this.previousElementSibling.src)" title="Ampliar foto" class="absolute top-3 left-3 bg-night-950/75 hover:bg-night-950 text-white p-1.5 rounded-xl transition">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+          </button>
+        `;
+      }
+
+      const navHtml = items.length > 1 ? `
+        <button type="button" onclick="stepGallery('${cabin}', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-night-950/75 hover:bg-night-950 text-white flex items-center justify-center shadow transition">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <button type="button" onclick="stepGallery('${cabin}', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-night-950/75 hover:bg-night-950 text-white flex items-center justify-center shadow transition">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+        <div class="absolute bottom-2.5 right-2.5 bg-night-950/80 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+          ${idx + 1} / ${items.length}
+        </div>
+      ` : "";
+
+      stage.innerHTML = mediaHtml + navHtml;
+
+      if (items.length > 1) {
+        thumbs.innerHTML = items.map((m, i) => `
+          <button type="button" onclick="setGalleryIndex('${cabin}', ${i})" class="relative w-16 h-12 rounded-xl overflow-hidden shrink-0 border-2 transition ${i === idx ? "border-amblue shadow" : "border-transparent opacity-65 hover:opacity-100"}">
+            ${m.type === "video"
+              ? `<div class="w-full h-full bg-night-900 text-amorange flex items-center justify-center"><i data-lucide="play-circle" class="w-5 h-5"></i></div>`
+              : `<img src="${m.src}" onerror="this.src='${fallback}'" class="w-full h-full object-cover" />`
+            }
+          </button>
+        `).join("");
+      } else {
+        thumbs.innerHTML = "";
+      }
+      lucide.createIcons();
+    }
+
+    function stepGallery(cabin, delta) {
+      const items = getCabinMedia(cabin);
+      state.galleryIdx[cabin] = (state.galleryIdx[cabin] + delta + items.length) % items.length;
+      renderCabinGallery(cabin);
+    }
+
+    function setGalleryIndex(cabin, i) {
+      state.galleryIdx[cabin] = i;
+      renderCabinGallery(cabin);
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-modal").classList.remove("hidden");
+    }
+    function closeLightbox() { document.getElementById("lightbox-modal").classList.add("hidden"); }
 
     // ===================== VISTA PÚBLICA =====================
     function selectCabinAndScroll(cabin) {
@@ -902,6 +1171,17 @@
       document.getElementById("price-card-gaviota").textContent = fmtMoney(state.settings.prices.gaviota);
       const wa = state.settings.whatsapp || "5491164593377";
       document.getElementById("nav-wa-btn").href = `https://wa.me/${wa}`;
+      document.getElementById("loc-wa-btn").href = `https://wa.me/${wa}`;
+
+      const ig = (state.settings.instagram || "cabaniaslosarmentinos").replace(/^@/, "");
+      const igUrl = `https://www.instagram.com/${ig}/`;
+      document.getElementById("ig-handle-text").textContent = ig;
+      document.getElementById("ig-bio-handle").textContent = ig;
+      document.getElementById("ig-handle-link").href = igUrl;
+      document.getElementById("ig-cta-btn").href = igUrl;
+
+      renderCabinGallery("tacuarita");
+      renderCabinGallery("gaviota");
 
       const isTac = state.publicCabin === "tacuarita";
       const tBtn = document.getElementById("pub-tab-tacuarita");
@@ -1087,7 +1367,7 @@
       const wa = state.settings.whatsapp || "5491164593377";
 
       const lines = [
-        `Hola! ${name ? `Soy ${name}. ` : ""}Quería consultar disponibilidad para reservar en *Complejo Cabañas Los Armentinos*:`,
+        `Hola! ${name ? `Soy ${name}. ` : ""}Quería consultar disponibilidad para reservar en *Complejo Cabaña Los Armentinos*:`,
         ``,
         `🏡 *Cabaña:* ${CABINS[state.publicCabin].name}`,
         `📅 *Entrada:* ${fmtDateAR(state.publicCheckIn)}`,
@@ -1159,7 +1439,7 @@
 
     function setAdminTab(tab) {
       state.adminTab = tab;
-      ["calendar", "list", "metrics", "settings"].forEach((t) => {
+      ["calendar", "list", "metrics", "media", "settings"].forEach((t) => {
         document.getElementById(`asec-${t}`).classList.toggle("hidden", t !== tab);
         const btn = document.getElementById(`atab-${t}`);
         btn.className = t === tab
@@ -1173,9 +1453,97 @@
       if (state.adminTab === "calendar") renderAdminCalendar();
       if (state.adminTab === "list") renderAdminList();
       if (state.adminTab === "metrics") renderAdminMetrics();
+      if (state.adminTab === "media") renderAdminMedia();
       if (state.adminTab === "settings") renderAdminSettings();
     }
 
+    // --- Admin Media Manager ---
+    function autoDetectMediaType() {
+      const val = document.getElementById("media-add-src").value.toLowerCase();
+      if (val.endsWith(".mp4") || val.endsWith(".webm") || val.endsWith(".mov")) {
+        document.getElementById("media-add-type").value = "video";
+      } else if (val.endsWith(".jpg") || val.endsWith(".jpeg") || val.endsWith(".png") || val.endsWith(".webp")) {
+        document.getElementById("media-add-type").value = "image";
+      }
+    }
+
+    function renderAdminMedia() {
+      ["tacuarita", "gaviota"].forEach((cabin) => {
+        const list = getCabinMedia(cabin);
+        const cont = document.getElementById(`admin-media-${cabin}`);
+        cont.innerHTML = list.map((m, i) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${m.type === "video" ? "bg-rose-100 text-amred" : "bg-blue-100 text-amblue"}">
+                ${m.type === "video" ? "Video" : "Foto"}
+              </span>
+              <span class="text-xs font-semibold text-slate-700 truncate">${m.src}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${i > 0 ? `<button onclick="moveMediaItem('${cabin}', ${i}, -1)" title="Subir" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 text-xs">↑</button>` : ""}
+              ${i < list.length - 1 ? `<button onclick="moveMediaItem('${cabin}', ${i}, 1)" title="Bajar" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 text-xs">↓</button>` : ""}
+              <button onclick="removeMediaItem('${cabin}', ${i})" title="Quitar" class="p-1.5 rounded-lg hover:bg-rose-100 text-amred text-xs font-bold">✕</button>
+            </div>
+          </div>
+        `).join("");
+      });
+    }
+
+    async function addMediaItem() {
+      const cabin = document.getElementById("media-add-cabin").value;
+      const type = document.getElementById("media-add-type").value;
+      let src = document.getElementById("media-add-src").value.trim();
+      if (!src) return;
+      if (!src.startsWith("http") && !src.startsWith("img/") && !src.startsWith("/")) {
+        src = "img/" + src;
+      }
+      const media = {
+        tacuarita: [...getCabinMedia("tacuarita")],
+        gaviota: [...getCabinMedia("gaviota")]
+      };
+      media[cabin].push({ type, src });
+      const ok = await postAdminAction({ action: "save_media", media });
+      if (ok) {
+        document.getElementById("media-add-src").value = "";
+        renderAdminMedia();
+        flashMediaSaved();
+      }
+    }
+
+    async function moveMediaItem(cabin, idx, dir) {
+      const media = {
+        tacuarita: [...getCabinMedia("tacuarita")],
+        gaviota: [...getCabinMedia("gaviota")]
+      };
+      const arr = media[cabin];
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      const ok = await postAdminAction({ action: "save_media", media });
+      if (ok) { renderAdminMedia(); flashMediaSaved(); }
+    }
+
+    async function removeMediaItem(cabin, idx) {
+      const media = {
+        tacuarita: [...getCabinMedia("tacuarita")],
+        gaviota: [...getCabinMedia("gaviota")]
+      };
+      if (media[cabin].length <= 1) {
+        alert("Cada cabaña debe tener al menos 1 foto o video.");
+        return;
+      }
+      media[cabin].splice(idx, 1);
+      const ok = await postAdminAction({ action: "save_media", media });
+      if (ok) { renderAdminMedia(); flashMediaSaved(); }
+    }
+
+    function flashMediaSaved() {
+      const msg = document.getElementById("media-saved-msg");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    }
+
+    // --- Admin Calendar ---
     function changeAdminMonth(delta) {
       state.adminMonth = new Date(state.adminMonth.getFullYear(), state.adminMonth.getMonth() + delta, 1);
       renderAdminCalendar();
@@ -1356,6 +1724,7 @@
       document.getElementById("set-min-nights").value = state.settings.minWeekdayNights;
       document.getElementById("set-checkin-time").value = state.settings.defaultCheckInTime;
       document.getElementById("set-checkout-time").value = state.settings.defaultCheckOutTime;
+      document.getElementById("set-instagram").value = state.settings.instagram || "cabaniaslosarmentinos";
       document.getElementById("set-new-pin").value = "";
     }
 
@@ -1371,6 +1740,7 @@
           minWeekdayNights: Number(document.getElementById("set-min-nights").value) || 3,
           defaultCheckInTime: document.getElementById("set-checkin-time").value || "14:00",
           defaultCheckOutTime: document.getElementById("set-checkout-time").value || "10:00",
+          instagram: document.getElementById("set-instagram").value.replace(/^@/, "").trim() || "cabaniaslosarmentinos",
           newPin
         }
       };
