@@ -19,9 +19,9 @@ const DEFAULT_DATA = {
       tacuarita: 65000,
       gaviota: 95000
     },
-    minWeekdayNights: 3,
-    defaultCheckInTime: "14:00",
-    defaultCheckOutTime: "10:00",
+    checkInFridayTime: "22:00",
+    checkInWeekendTime: "12:00",
+    defaultCheckOutTime: "18:00",
     whatsapp: "5491164593377",
     instagram: "cabaniaslosarmentinos",
     media: structuredClone(DEFAULT_MEDIA)
@@ -44,6 +44,13 @@ export default async (req) => {
     }
     if (!db.settings.media) db.settings.media = structuredClone(DEFAULT_MEDIA);
     if (!db.settings.instagram) db.settings.instagram = "cabaniaslosarmentinos";
+    if (!db.settings.checkInFridayTime) {
+      db.settings.checkInFridayTime = "22:00";
+      if (db.settings.defaultCheckOutTime === "10:00" || !db.settings.defaultCheckOutTime) {
+        db.settings.defaultCheckOutTime = "18:00";
+      }
+    }
+    if (!db.settings.checkInWeekendTime) db.settings.checkInWeekendTime = "12:00";
 
     const url = new URL(req.url);
     const scope = url.searchParams.get("scope") || "public";
@@ -73,9 +80,9 @@ export default async (req) => {
 
       const publicSettings = {
         prices: db.settings.prices,
-        minWeekdayNights: db.settings.minWeekdayNights,
-        defaultCheckInTime: db.settings.defaultCheckInTime,
-        defaultCheckOutTime: db.settings.defaultCheckOutTime,
+        checkInFridayTime: db.settings.checkInFridayTime || "22:00",
+        checkInWeekendTime: db.settings.checkInWeekendTime || "12:00",
+        defaultCheckOutTime: db.settings.defaultCheckOutTime || "18:00",
         whatsapp: db.settings.whatsapp,
         instagram: db.settings.instagram,
         media: db.settings.media
@@ -132,9 +139,9 @@ export default async (req) => {
             tacuarita: Number(s.prices?.tacuarita) || db.settings.prices.tacuarita,
             gaviota: Number(s.prices?.gaviota) || db.settings.prices.gaviota
           },
-          minWeekdayNights: Math.max(1, Number(s.minWeekdayNights) || 3),
-          defaultCheckInTime: s.defaultCheckInTime || db.settings.defaultCheckInTime,
-          defaultCheckOutTime: s.defaultCheckOutTime || db.settings.defaultCheckOutTime,
+          checkInFridayTime: s.checkInFridayTime || db.settings.checkInFridayTime || "22:00",
+          checkInWeekendTime: s.checkInWeekendTime || db.settings.checkInWeekendTime || "12:00",
+          defaultCheckOutTime: s.defaultCheckOutTime || db.settings.defaultCheckOutTime || "18:00",
           instagram: s.instagram ? String(s.instagram).replace(/^@/, "").trim() : db.settings.instagram,
           pin: s.newPin && String(s.newPin).trim().length >= 4
             ? String(s.newPin).trim()
