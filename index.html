@@ -69,6 +69,8 @@
     .cal-day:not(:disabled):hover {
       scale: 1.03;
     }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary { list-style: none; }
   </style>
 </head>
 <body class="bg-night-950 text-slate-100 antialiased selection:bg-amorange selection:text-night-950">
@@ -551,6 +553,100 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="max-w-6xl mx-auto px-4 pt-6 pb-12">
+      <!-- Gradiente compartido bandera de Armenia para los íconos + -->
+      <svg class="w-0 h-0 absolute" aria-hidden="true">
+        <defs>
+          <linearGradient id="armenia-plus-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#D90012" />
+            <stop offset="33.33%" stop-color="#D90012" />
+            <stop offset="33.33%" stop-color="#3B82F6" />
+            <stop offset="66.66%" stop-color="#3B82F6" />
+            <stop offset="66.66%" stop-color="#F2A800" />
+            <stop offset="100%" stop-color="#F2A800" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-6">Preguntas frecuentes</h2>
+
+      <div class="space-y-3">
+        <details class="faq-item group bg-night-900/95 border border-white/10 hover:border-white/25 rounded-2xl transition-all duration-200 hover:scale-[1.01]">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none">
+            <span class="font-bold text-sm sm:text-base text-white">¿Cómo reservo y cómo se paga?</span>
+            <svg class="w-5 h-5 shrink-0 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#armenia-plus-grad)" d="M12 4a1.5 1.5 0 0 1 1.5 1.5v5h5a1.5 1.5 0 0 1 0 3h-5v5a1.5 1.5 0 0 1-3 0v-5h-5a1.5 1.5 0 0 1 0-3h5v-5A1.5 1.5 0 0 1 12 4Z"/></svg>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
+            <p class="pt-3.5">Elegís tus fechas en el calendario de la web y nos enviás tu consulta por WhatsApp. La reserva se confirma abonando una <strong class="text-white">seña del 40%</strong>, y el resto se paga al ingresar a las cabañas, ya sea en <strong class="text-white">efectivo o transferencia</strong>.</p>
+          </div>
+        </details>
+        <details class="faq-item group bg-night-900/95 border border-white/10 hover:border-white/25 rounded-2xl transition-all duration-200 hover:scale-[1.01]">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none">
+            <span class="font-bold text-sm sm:text-base text-white">¿Qué días se puede alquilar y cuáles son los horarios de Check-In y Check-Out?</span>
+            <svg class="w-5 h-5 shrink-0 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#armenia-plus-grad)" d="M12 4a1.5 1.5 0 0 1 1.5 1.5v5h5a1.5 1.5 0 0 1 0 3h-5v5a1.5 1.5 0 0 1-3 0v-5h-5a1.5 1.5 0 0 1 0-3h5v-5A1.5 1.5 0 0 1 12 4Z"/></svg>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
+            <p class="pt-3.5">El ingreso es los <strong class="text-white">viernes a las 22:00 hs</strong> o <strong class="text-white">sábado/domingo a las 12:00 hs</strong>. La salida es siempre a las <strong class="text-white">18:00 hs</strong> del día reservado (el domingo de ese fin de semana, o el siguiente viernes, sábado o domingo). No se alquila únicamente días de semana.</p>
+          </div>
+        </details>
+        <details class="faq-item group bg-night-900/95 border border-white/10 hover:border-white/25 rounded-2xl transition-all duration-200 hover:scale-[1.01]">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none">
+            <span class="font-bold text-sm sm:text-base text-white">¿Qué incluyen las cabañas? ¿Incluyen ropa blanca y toallas?</span>
+            <svg class="w-5 h-5 shrink-0 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#armenia-plus-grad)" d="M12 4a1.5 1.5 0 0 1 1.5 1.5v5h5a1.5 1.5 0 0 1 0 3h-5v5a1.5 1.5 0 0 1-3 0v-5h-5a1.5 1.5 0 0 1 0-3h5v-5A1.5 1.5 0 0 1 12 4Z"/></svg>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
+            <p class="pt-3.5">Ambas cabañas cuentan con WiFi Starlink, TV, aire acondicionado, ventiladores de techo, cocina completa (heladera, microondas, pava eléctrica, anafe y cubiertos), parrilla privada y estacionamiento sin techo. <strong class="text-white">Incluyen ropa blanca de cama (sábanas y acolchados), pero no incluyen toallas.</strong></p>
+          </div>
+        </details>
+        <details class="faq-item group bg-night-900/95 border border-white/10 hover:border-white/25 rounded-2xl transition-all duration-200 hover:scale-[1.01]">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none">
+            <span class="font-bold text-sm sm:text-base text-white">¿Aceptan mascotas?</span>
+            <svg class="w-5 h-5 shrink-0 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#armenia-plus-grad)" d="M12 4a1.5 1.5 0 0 1 1.5 1.5v5h5a1.5 1.5 0 0 1 0 3h-5v5a1.5 1.5 0 0 1-3 0v-5h-5a1.5 1.5 0 0 1 0-3h5v-5A1.5 1.5 0 0 1 12 4Z"/></svg>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
+            <p class="pt-3.5">Sí, aceptamos mascotas <strong class="text-white">con consulta previa</strong> al momento de reservar. En caso de que la mascota rompa o dañe algo en la cabaña o el complejo, la persona a cargo deberá abonar los daños ocasionados.</p>
+          </div>
+        </details>
+        <details class="faq-item group bg-night-900/95 border border-white/10 hover:border-white/25 rounded-2xl transition-all duration-200 hover:scale-[1.01]">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none">
+            <span class="font-bold text-sm sm:text-base text-white">¿Cómo funcionan las cancelaciones o cambios de fecha?</span>
+            <svg class="w-5 h-5 shrink-0 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#armenia-plus-grad)" d="M12 4a1.5 1.5 0 0 1 1.5 1.5v5h5a1.5 1.5 0 0 1 0 3h-5v5a1.5 1.5 0 0 1-3 0v-5h-5a1.5 1.5 0 0 1 0-3h5v-5A1.5 1.5 0 0 1 12 4Z"/></svg>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
+            <p class="pt-3.5">Ante cualquier imprevisto, cancelación o necesidad de cambiar la fecha (por ejemplo, por mal clima), <strong class="text-white">consultalo directamente con el dueño por WhatsApp</strong> para evaluar las opciones según la anticipación y disponibilidad.</p>
+          </div>
+        </details>
+        <details class="faq-item group bg-night-900/95 border border-white/10 hover:border-white/25 rounded-2xl transition-all duration-200 hover:scale-[1.01]">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none">
+            <span class="font-bold text-sm sm:text-base text-white">¿Cómo es la pileta y qué espacios compartidos tiene el complejo?</span>
+            <svg class="w-5 h-5 shrink-0 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#armenia-plus-grad)" d="M12 4a1.5 1.5 0 0 1 1.5 1.5v5h5a1.5 1.5 0 0 1 0 3h-5v5a1.5 1.5 0 0 1-3 0v-5h-5a1.5 1.5 0 0 1 0-3h5v-5A1.5 1.5 0 0 1 12 4Z"/></svg>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
+            <p class="pt-3.5">El complejo cuenta con una pileta de <strong class="text-white">16×6 m</strong> (playa húmeda de 6×6 m, profundidad de 1,60 m, no climatizada) con cerco perimetral y reposeras, además de amplio parque, sector de fogata, fútbol, tejo y fútbol tenis.</p>
+          </div>
+        </details>
+        <details class="faq-item group bg-night-900/95 border border-white/10 hover:border-white/25 rounded-2xl transition-all duration-200 hover:scale-[1.01]">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none">
+            <span class="font-bold text-sm sm:text-base text-white">¿Cuál es la capacidad máxima de cada cabaña?</span>
+            <svg class="w-5 h-5 shrink-0 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#armenia-plus-grad)" d="M12 4a1.5 1.5 0 0 1 1.5 1.5v5h5a1.5 1.5 0 0 1 0 3h-5v5a1.5 1.5 0 0 1-3 0v-5h-5a1.5 1.5 0 0 1 0-3h5v-5A1.5 1.5 0 0 1 12 4Z"/></svg>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
+            <p class="pt-3.5"><strong class="text-white">Cabaña Tacuarita</strong> (28 m²) es para hasta <strong class="text-white">4 personas</strong> (1 habitación matrimonial + living con sillón cama y 1 baño). <strong class="text-white">Cabaña Gaviota</strong> (72 m²) es para hasta <strong class="text-white">7 personas</strong> (3 habitaciones + sillón grande y 2 baños).</p>
+          </div>
+        </details>
+        <details class="faq-item group bg-night-900/95 border border-white/10 hover:border-white/25 rounded-2xl transition-all duration-200 hover:scale-[1.01]">
+          <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none">
+            <span class="font-bold text-sm sm:text-base text-white">¿Dónde queda el complejo y cómo llego?</span>
+            <svg class="w-5 h-5 shrink-0 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#armenia-plus-grad)" d="M12 4a1.5 1.5 0 0 1 1.5 1.5v5h5a1.5 1.5 0 0 1 0 3h-5v5a1.5 1.5 0 0 1-3 0v-5h-5a1.5 1.5 0 0 1 0-3h5v-5A1.5 1.5 0 0 1 12 4Z"/></svg>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
+            <p class="pt-3.5">Estamos en <strong class="text-white">Río Paraná 807, Vuelta de Obligado (San Pedro)</strong>, a 180 km de CABA y a 20 km del centro de San Pedro. Podés abrir la ubicación directa en Google Maps desde esta web y al reservar coordinamos tu llegada por WhatsApp.</p>
+          </div>
+        </details>
       </div>
     </section>
 
