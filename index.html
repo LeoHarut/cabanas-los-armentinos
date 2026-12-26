@@ -181,7 +181,7 @@
             <div class="bg-white rounded-3xl p-3 shadow-2xl">
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="col-span-2 relative h-44 sm:h-48 rounded-2xl overflow-hidden bg-slate-100">
-                  <img src="img/portada.jpg" onerror="this.src='https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80'" alt="Complejo Cabaña Los Armentinos" class="w-full h-full object-cover" />
+                  <img src="img/portada.jpg" onerror="this.src='https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80'" alt="Complejo Cabaña Los Armentinos" class="w-full h-full object-cover object-[center_65%]" />
                   <span class="absolute top-2.5 left-2.5 bg-amred text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow">Río Paraná 807</span>
                 </div>
                 <div class="relative h-28 rounded-2xl overflow-hidden bg-slate-100">
@@ -216,7 +216,7 @@
         <article class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-xl flex flex-col hover:border-amblue-soft/50 hover:scale-[1.025] hover:shadow-2xl transition-all duration-300">
           <!-- Carrusel Multimedia Tacuarita -->
           <div class="bg-white p-2.5">
-            <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-tacuarita"></div>
+            <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-tacuarita"></div>
             <div id="gallery-thumbs-tacuarita" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
           </div>
 
@@ -258,7 +258,7 @@
         <article class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-xl flex flex-col hover:border-amorange/50 hover:scale-[1.025] hover:shadow-2xl transition-all duration-300">
           <!-- Carrusel Multimedia Gaviota -->
           <div class="bg-white p-2.5">
-            <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-gaviota"></div>
+            <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-gaviota"></div>
             <div id="gallery-thumbs-gaviota" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
           </div>
 
@@ -325,7 +325,7 @@
           </div>
           <div class="lg:col-span-5 flex flex-col items-center">
             <div class="relative w-full max-w-md bg-white/10 backdrop-blur-sm p-2.5 rounded-3xl border border-white/25 shadow-2xl">
-              <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-complejo"></div>
+              <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-complejo"></div>
               <div id="gallery-thumbs-complejo" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
               <div class="absolute -bottom-3 left-4 bg-amred text-white text-xs font-black px-4 py-1.5 rounded-2xl shadow-lg pointer-events-none">
                 WiFi Starlink incluido
@@ -668,10 +668,32 @@
     </footer>
   </div>
 
-  <!-- ===================== LIGHTBOX PANTALLA COMPLETA (FOTOS) ===================== -->
-  <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <button onclick="closeLightbox()" class="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
-    <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain" onclick="event.stopPropagation()" />
+  <!-- ===================== LIGHTBOX PANTALLA COMPLETA (FOTOS Y VIDEOS) ===================== -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-5 select-none">
+    <!-- Barra superior -->
+    <div class="w-full max-w-5xl flex items-center justify-between gap-3 text-white z-20" onclick="event.stopPropagation()">
+      <div class="min-w-0">
+        <div id="lightbox-title" class="text-sm sm:text-base font-black truncate"></div>
+        <div id="lightbox-counter" class="text-xs text-slate-400 font-semibold"></div>
+      </div>
+      <button type="button" onclick="closeLightbox()" title="Cerrar (Esc)" class="p-2.5 rounded-full bg-white/10 hover:bg-white/25 text-white shrink-0 transition">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Área principal con flechas y soporte swipe -->
+    <div id="lightbox-stage-wrap" class="relative flex-1 w-full max-w-5xl flex items-center justify-center my-2 min-h-0" onclick="event.stopPropagation()">
+      <button id="lightbox-prev" type="button" onclick="stepLightbox(-1)" title="Anterior" class="absolute left-1 sm:left-3 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur text-white flex items-center justify-center shadow-lg transition">
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+      <div id="lightbox-media" class="w-full h-full flex items-center justify-center px-2 sm:px-14"></div>
+      <button id="lightbox-next" type="button" onclick="stepLightbox(1)" title="Siguiente" class="absolute right-1 sm:right-3 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur text-white flex items-center justify-center shadow-lg transition">
+        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Miniaturas inferiores -->
+    <div id="lightbox-thumbs" class="w-full max-w-4xl flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-1 z-20" onclick="event.stopPropagation()"></div>
   </div>
 
   <!-- ===================== MODAL LOGIN ADMIN (PIN) ===================== -->
@@ -1333,6 +1355,8 @@
     }
 
     // ===================== GALERÍA MULTIMEDIA (FOTOS + VIDEOS) =====================
+    let lightboxState = { open: false, cabin: "tacuarita", idx: 0 };
+
     function getCabinMedia(cabin) {
       const list = state.settings.media?.[cabin];
       return (Array.isArray(list) && list.length) ? list : DEFAULT_MEDIA[cabin];
@@ -1350,26 +1374,27 @@
       let mediaHtml = "";
       if (item.type === "video") {
         mediaHtml = `
-          <video src="${item.src}" controls playsinline preload="metadata" class="w-full h-full object-cover bg-black"></video>
-          <span class="absolute top-3 left-3 bg-amred text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow pointer-events-none">▶ VIDEO</span>
+          <video src="${item.src}" controls playsinline preload="metadata" class="relative z-10 w-full h-full object-contain bg-black"></video>
+          <span class="absolute top-3 left-3 z-20 bg-amred text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow pointer-events-none">▶ VIDEO</span>
         `;
       } else {
         mediaHtml = `
-          <img src="${item.src}" onerror="this.src='${fallback}'" alt="${CABINS[cabin].name}" onclick="openLightbox(this.src)" class="w-full h-full object-cover cursor-zoom-in" />
-          <button type="button" onclick="openLightbox(this.previousElementSibling.src)" title="Ampliar foto" class="absolute top-3 left-3 bg-night-950/75 hover:bg-night-950 text-white p-1.5 rounded-xl transition">
+          <img src="${item.src}" onerror="this.src='${fallback}'" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none" />
+          <img src="${item.src}" onerror="this.src='${fallback}'" alt="${CABINS[cabin].name}" onclick="openLightbox('${cabin}', ${idx})" class="relative z-10 w-full h-full object-contain cursor-zoom-in" />
+          <button type="button" onclick="openLightbox('${cabin}', ${idx})" title="Ampliar galería" class="absolute top-3 left-3 z-20 bg-night-950/75 hover:bg-night-950 text-white p-1.5 rounded-xl transition">
             <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
           </button>
         `;
       }
 
       const navHtml = items.length > 1 ? `
-        <button type="button" onclick="stepGallery('${cabin}', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-night-950/75 hover:bg-night-950 text-white flex items-center justify-center shadow transition">
+        <button type="button" onclick="stepGallery('${cabin}', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-night-950/75 hover:bg-night-950 text-white flex items-center justify-center shadow transition">
           <i data-lucide="chevron-left" class="w-4 h-4"></i>
         </button>
-        <button type="button" onclick="stepGallery('${cabin}', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-night-950/75 hover:bg-night-950 text-white flex items-center justify-center shadow transition">
+        <button type="button" onclick="stepGallery('${cabin}', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-night-950/75 hover:bg-night-950 text-white flex items-center justify-center shadow transition">
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
-        <div class="absolute bottom-2.5 right-2.5 bg-night-950/80 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+        <div class="absolute bottom-2.5 right-2.5 z-20 bg-night-950/80 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
           ${idx + 1} / ${items.length}
         </div>
       ` : "";
@@ -1402,11 +1427,102 @@
       renderCabinGallery(cabin);
     }
 
-    function openLightbox(src) {
-      document.getElementById("lightbox-img").src = src;
+    function openLightbox(cabin, idx = 0) {
+      const items = getCabinMedia(cabin);
+      if (!items.length) return;
+      lightboxState = { open: true, cabin, idx: Math.max(0, Math.min(idx, items.length - 1)) };
       document.getElementById("lightbox-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      renderLightbox();
     }
-    function closeLightbox() { document.getElementById("lightbox-modal").classList.add("hidden"); }
+
+    function renderLightbox() {
+      const { cabin, idx } = lightboxState;
+      const items = getCabinMedia(cabin);
+      const item = items[idx];
+      const fallback = CABINS[cabin].fallbackImg;
+
+      document.getElementById("lightbox-title").textContent = item.name || CABINS[cabin].name;
+      document.getElementById("lightbox-counter").textContent = `${CABINS[cabin].name} · ${idx + 1} / ${items.length}`;
+
+      const mediaEl = document.getElementById("lightbox-media");
+      if (item.type === "video") {
+        mediaEl.innerHTML = `<video src="${item.src}" controls autoplay playsinline class="max-w-full max-h-[75vh] rounded-2xl shadow-2xl bg-black"></video>`;
+      } else {
+        mediaEl.innerHTML = `<img src="${item.src}" onerror="this.src='${fallback}'" alt="${item.name || CABINS[cabin].name}" class="max-w-full max-h-[75vh] rounded-2xl shadow-2xl object-contain" />`;
+      }
+
+      const showNav = items.length > 1;
+      document.getElementById("lightbox-prev").classList.toggle("hidden", !showNav);
+      document.getElementById("lightbox-next").classList.toggle("hidden", !showNav);
+
+      const thumbsEl = document.getElementById("lightbox-thumbs");
+      if (showNav) {
+        thumbsEl.innerHTML = items.map((m, i) => `
+          <button type="button" onclick="setLightboxIndex(${i})" class="relative w-14 h-11 sm:w-16 sm:h-12 rounded-xl overflow-hidden shrink-0 border-2 transition ${i === idx ? "border-amorange opacity-100 scale-105" : "border-white/15 opacity-55 hover:opacity-100"}">
+            ${m.type === "video"
+              ? `<div class="w-full h-full bg-night-900 text-amorange flex items-center justify-center text-xs font-black">▶</div>`
+              : `<img src="${m.src}" onerror="this.src='${fallback}'" class="w-full h-full object-cover" />`
+            }
+          </button>
+        `).join("");
+      } else {
+        thumbsEl.innerHTML = "";
+      }
+
+      state.galleryIdx[cabin] = idx;
+      renderCabinGallery(cabin);
+      lucide.createIcons();
+    }
+
+    function stepLightbox(delta) {
+      if (!lightboxState.open) return;
+      const items = getCabinMedia(lightboxState.cabin);
+      if (items.length <= 1) return;
+      lightboxState.idx = (lightboxState.idx + delta + items.length) % items.length;
+      renderLightbox();
+    }
+
+    function setLightboxIndex(i) {
+      if (!lightboxState.open) return;
+      lightboxState.idx = i;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      lightboxState.open = false;
+      const modal = document.getElementById("lightbox-modal");
+      modal.classList.add("hidden");
+      document.getElementById("lightbox-media").innerHTML = "";
+      document.body.style.overflow = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxState.open) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    (function initLightboxSwipe() {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const wrap = document.getElementById("lightbox-stage-wrap");
+      if (!wrap) return;
+      wrap.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      wrap.addEventListener("touchend", (e) => {
+        if (!lightboxState.open || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
 
     // ===================== VISTA PÚBLICA =====================
     function selectCabinAndScroll(cabin) {
