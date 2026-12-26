@@ -1,3 +1,4 @@
+// Soporte portada editable (hero)
 import { getStore } from "@netlify/blobs";
 
 const DEFAULT_MEDIA = {
@@ -22,7 +23,12 @@ const DEFAULT_MEDIA = {
     { type: "image", src: "img/complejo-5.jpg", name: "Cancha de fútbol" },
     { type: "image", src: "img/complejo-6.jpg", name: "Sector de fogata y cabaña" },
     { type: "image", src: "img/complejo-7.jpg", name: "Mesa de parque y complejo" }
-  ]
+  ],
+  hero: {
+    main: { src: "img/portada.jpg", zoom: 1, posX: 50, posY: 65, name: "Portada principal" },
+    tacuarita: { src: "img/tacuarita.jpg", zoom: 1, posX: 50, posY: 50, name: "Portada Tacuarita" },
+    gaviota: { src: "img/gaviota.jpg", zoom: 1, posX: 50, posY: 50, name: "Portada Gaviota" }
+  }
 };
 
 const DEFAULT_DATA = {
@@ -78,6 +84,7 @@ export default async (req) => {
     }
     if (!db.settings.media) db.settings.media = structuredClone(DEFAULT_MEDIA);
     if (!db.settings.media.complejo) db.settings.media.complejo = structuredClone(DEFAULT_MEDIA.complejo);
+    if (!db.settings.media.hero) db.settings.media.hero = structuredClone(DEFAULT_MEDIA.hero);
     let mediaUpgraded = false;
     if (Array.isArray(db.settings.media.tacuarita) && db.settings.media.tacuarita.length === 1 && db.settings.media.tacuarita[0].src === "img/tacuarita.jpg") {
       db.settings.media.tacuarita = structuredClone(DEFAULT_MEDIA.tacuarita);
@@ -202,7 +209,7 @@ export default async (req) => {
 
       if (body.action === "upload_media") {
         const cabin = body.cabin;
-        if (!["tacuarita", "gaviota", "complejo"].includes(cabin) || !body.dataBase64) {
+        if (!["tacuarita", "gaviota", "complejo", "hero"].includes(cabin) || !body.dataBase64) {
           return new Response(JSON.stringify({ error: "Datos de archivo inválidos" }), {
             status: 400,
             headers: JSON_HEADERS
@@ -219,14 +226,26 @@ export default async (req) => {
           }
         });
         const src = `/api/data?media=${key}`;
-        if (!Array.isArray(db.settings.media[cabin])) {
-          db.settings.media[cabin] = [];
+        if (cabin === "hero") {
+          const slot = ["main", "tacuarita", "gaviota"].includes(body.heroSlot) ? body.heroSlot : "main";
+          if (!db.settings.media.hero) db.settings.media.hero = structuredClone(DEFAULT_MEDIA.hero);
+          db.settings.media.hero[slot] = {
+            src,
+            zoom: 1,
+            posX: 50,
+            posY: 50,
+            name: body.filename || "Portada"
+          };
+        } else {
+          if (!Array.isArray(db.settings.media[cabin])) {
+            db.settings.media[cabin] = [];
+          }
+          db.settings.media[cabin].push({
+            type: body.type === "video" ? "video" : "image",
+            src,
+            name: body.filename || "Archivo subido"
+          });
         }
-        db.settings.media[cabin].push({
-          type: body.type === "video" ? "video" : "image",
-          src,
-          name: body.filename || "Archivo subido"
-        });
         await store.setJSON("state", db);
         return new Response(JSON.stringify({ ok: true, db, src }), {
           status: 200,
@@ -239,7 +258,8 @@ export default async (req) => {
           db.settings.media = {
             tacuarita: Array.isArray(body.media.tacuarita) ? body.media.tacuarita : db.settings.media.tacuarita,
             gaviota: Array.isArray(body.media.gaviota) ? body.media.gaviota : db.settings.media.gaviota,
-            complejo: Array.isArray(body.media.complejo) ? body.media.complejo : (db.settings.media.complejo || DEFAULT_MEDIA.complejo)
+            complejo: Array.isArray(body.media.complejo) ? body.media.complejo : (db.settings.media.complejo || DEFAULT_MEDIA.complejo),
+            hero: (body.media.hero && typeof body.media.hero === "object") ? body.media.hero : (db.settings.media.hero || DEFAULT_MEDIA.hero)
           };
           await store.setJSON("state", db);
         }
