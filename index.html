@@ -216,7 +216,7 @@
         <article class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-xl flex flex-col hover:border-amblue-soft/50 hover:scale-[1.025] hover:shadow-2xl transition-all duration-300">
           <!-- Carrusel Multimedia Tacuarita -->
           <div class="bg-white p-2.5">
-            <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-tacuarita"></div>
+            <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-tacuarita"></div>
             <div id="gallery-thumbs-tacuarita" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
           </div>
 
@@ -258,7 +258,7 @@
         <article class="bg-night-900 rounded-3xl border border-white/10 overflow-hidden shadow-xl flex flex-col hover:border-amorange/50 hover:scale-[1.025] hover:shadow-2xl transition-all duration-300">
           <!-- Carrusel Multimedia Gaviota -->
           <div class="bg-white p-2.5">
-            <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-gaviota"></div>
+            <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-gaviota"></div>
             <div id="gallery-thumbs-gaviota" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
           </div>
 
@@ -325,7 +325,7 @@
           </div>
           <div class="lg:col-span-5 flex flex-col items-center">
             <div class="relative w-full max-w-md bg-white/10 backdrop-blur-sm p-2.5 rounded-3xl border border-white/25 shadow-2xl">
-              <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-complejo"></div>
+              <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-night-950" id="gallery-stage-complejo"></div>
               <div id="gallery-thumbs-complejo" class="flex gap-2 mt-2 overflow-x-auto no-scrollbar"></div>
               <div class="absolute -bottom-3 left-4 bg-amred text-white text-xs font-black px-4 py-1.5 rounded-2xl shadow-lg pointer-events-none">
                 WiFi Starlink incluido
@@ -694,6 +694,69 @@
 
     <!-- Miniaturas inferiores -->
     <div id="lightbox-thumbs" class="w-full max-w-4xl flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-1 z-20" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- ===================== MODAL AJUSTAR ENCUADRE Y ZOOM (ADMIN) ===================== -->
+  <div id="crop-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 text-slate-900">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="font-black text-base sm:text-lg text-slate-900">Ajustar Encuadre y Zoom</h3>
+          <p id="crop-modal-sub" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeCropModal()" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- Vista previa en vivo (misma proporción que la tarjeta pública) -->
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-bold text-slate-500 flex items-center justify-between">
+          <span>Vista previa en la tarjeta de la web</span>
+          <span class="text-amblue">Arrastrá la foto o usá los controles</span>
+        </div>
+        <div id="crop-preview-box" class="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden bg-night-950 border-2 border-slate-200 cursor-grab active:cursor-grabbing touch-none select-none">
+          <img id="crop-preview-img" src="" alt="Vista previa" draggable="false" class="w-full h-full object-cover pointer-events-none" />
+        </div>
+      </div>
+
+      <!-- Controles -->
+      <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <div>
+          <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+            <span>🔍 Zoom</span>
+            <span id="crop-zoom-val" class="text-amblue">100%</span>
+          </div>
+          <input id="crop-zoom" type="range" min="1" max="2.5" step="0.05" value="1" oninput="updateCropPreview()" class="w-full accent-amblue cursor-pointer" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+            <span>↕ Mover arriba / abajo</span>
+            <span id="crop-y-val" class="text-amblue">50%</span>
+          </div>
+          <input id="crop-y" type="range" min="0" max="100" step="1" value="50" oninput="updateCropPreview()" class="w-full accent-amblue cursor-pointer" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+            <span>↔ Mover izquierda / derecha</span>
+            <span id="crop-x-val" class="text-amblue">50%</span>
+          </div>
+          <input id="crop-x" type="range" min="0" max="100" step="1" value="50" oninput="updateCropPreview()" class="w-full accent-amblue cursor-pointer" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2">
+        <button type="button" onclick="resetCropValues()" class="text-xs font-bold text-slate-600 hover:bg-slate-100 px-3.5 py-2.5 rounded-xl transition">
+          Restablecer
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeCropModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
+          <button id="crop-save-btn" type="button" onclick="saveCropSettings()" class="bg-amblue hover:bg-amblue-bright text-white font-bold px-5 py-2.5 rounded-xl text-sm transition shadow">
+            Guardar encuadre
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ===================== MODAL LOGIN ADMIN (PIN) ===================== -->
@@ -1374,13 +1437,16 @@
       let mediaHtml = "";
       if (item.type === "video") {
         mediaHtml = `
-          <video src="${item.src}" controls playsinline preload="metadata" class="relative z-10 w-full h-full object-contain bg-black"></video>
+          <video src="${item.src}" controls playsinline preload="metadata" class="w-full h-full object-cover bg-black"></video>
           <span class="absolute top-3 left-3 z-20 bg-amred text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow pointer-events-none">▶ VIDEO</span>
         `;
       } else {
+        const zoom = Number(item.zoom) || 1;
+        const posX = item.posX !== undefined ? Number(item.posX) : 50;
+        const posY = item.posY !== undefined ? Number(item.posY) : 50;
+        const imgStyle = `object-position: ${posX}% ${posY}%; transform: scale(${zoom}); transform-origin: ${posX}% ${posY}%;`;
         mediaHtml = `
-          <img src="${item.src}" onerror="this.src='${fallback}'" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none" />
-          <img src="${item.src}" onerror="this.src='${fallback}'" alt="${CABINS[cabin].name}" onclick="openLightbox('${cabin}', ${idx})" class="relative z-10 w-full h-full object-contain cursor-zoom-in" />
+          <img src="${item.src}" onerror="this.src='${fallback}'" alt="${CABINS[cabin].name}" onclick="openLightbox('${cabin}', ${idx})" style="${imgStyle}" class="w-full h-full object-cover cursor-zoom-in" />
           <button type="button" onclick="openLightbox('${cabin}', ${idx})" title="Ampliar galería" class="absolute top-3 left-3 z-20 bg-night-950/75 hover:bg-night-950 text-white p-1.5 rounded-xl transition">
             <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
           </button>
@@ -1406,7 +1472,7 @@
           <button type="button" onclick="setGalleryIndex('${cabin}', ${i})" class="relative w-16 h-12 rounded-xl overflow-hidden shrink-0 border-2 transition ${i === idx ? "border-amblue shadow" : "border-transparent opacity-65 hover:opacity-100"}">
             ${m.type === "video"
               ? `<div class="w-full h-full bg-night-900 text-amorange flex items-center justify-center"><i data-lucide="play-circle" class="w-5 h-5"></i></div>`
-              : `<img src="${m.src}" onerror="this.src='${fallback}'" class="w-full h-full object-cover" />`
+              : `<img src="${m.src}" onerror="this.src='${fallback}'" style="object-position: ${m.posX ?? 50}% ${m.posY ?? 50}%;" class="w-full h-full object-cover" />`
             }
           </button>
         `).join("");
@@ -2149,6 +2215,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
+                ${m.type !== "video" ? `<button onclick="openCropModal('${cabin}', ${i})" title="Ajustar zoom y encuadre" class="px-2 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-amblue text-[11px] font-bold transition">Encuadre</button>` : ""}
                 ${i > 0 ? `<button onclick="moveMediaItem('${cabin}', ${i}, -1)" title="Subir" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 text-xs">↑</button>` : ""}
                 ${i < list.length - 1 ? `<button onclick="moveMediaItem('${cabin}', ${i}, 1)" title="Bajar" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 text-xs">↓</button>` : ""}
                 <button onclick="removeMediaItem('${cabin}', ${i})" title="Quitar" class="p-1.5 rounded-lg hover:bg-rose-100 text-amred text-xs font-bold">✕</button>
@@ -2221,6 +2288,121 @@
       msg.classList.remove("hidden");
       setTimeout(() => msg.classList.add("hidden"), 2500);
     }
+
+    let cropState = { cabin: "tacuarita", idx: 0 };
+
+    function openCropModal(cabin, idx) {
+      const items = getCabinMedia(cabin);
+      const item = items[idx];
+      if (!item || item.type === "video") return;
+      cropState = { cabin, idx };
+
+      document.getElementById("crop-modal-sub").textContent = `${CABINS[cabin].name} · ${item.name || `Foto ${idx + 1}`}`;
+      const img = document.getElementById("crop-preview-img");
+      img.src = item.src;
+      img.onerror = () => { img.src = CABINS[cabin].fallbackImg; };
+
+      document.getElementById("crop-zoom").value = Number(item.zoom) || 1;
+      document.getElementById("crop-x").value = item.posX !== undefined ? Number(item.posX) : 50;
+      document.getElementById("crop-y").value = item.posY !== undefined ? Number(item.posY) : 50;
+      updateCropPreview();
+
+      document.getElementById("crop-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function updateCropPreview() {
+      const zoom = Number(document.getElementById("crop-zoom").value) || 1;
+      const posX = Number(document.getElementById("crop-x").value);
+      const posY = Number(document.getElementById("crop-y").value);
+      document.getElementById("crop-zoom-val").textContent = `${Math.round(zoom * 100)}%`;
+      document.getElementById("crop-x-val").textContent = `${Math.round(posX)}%`;
+      document.getElementById("crop-y-val").textContent = `${Math.round(posY)}%`;
+
+      const img = document.getElementById("crop-preview-img");
+      img.style.objectPosition = `${posX}% ${posY}%`;
+      img.style.transform = `scale(${zoom})`;
+      img.style.transformOrigin = `${posX}% ${posY}%`;
+    }
+
+    function resetCropValues() {
+      document.getElementById("crop-zoom").value = 1;
+      document.getElementById("crop-x").value = 50;
+      document.getElementById("crop-y").value = 50;
+      updateCropPreview();
+    }
+
+    function closeCropModal() {
+      document.getElementById("crop-modal").classList.add("hidden");
+    }
+
+    async function saveCropSettings() {
+      const btn = document.getElementById("crop-save-btn");
+      btn.disabled = true;
+      const { cabin, idx } = cropState;
+      const media = {
+        tacuarita: getCabinMedia("tacuarita").map((m) => ({ ...m })),
+        gaviota: getCabinMedia("gaviota").map((m) => ({ ...m })),
+        complejo: getCabinMedia("complejo").map((m) => ({ ...m }))
+      };
+      media[cabin][idx] = {
+        ...media[cabin][idx],
+        zoom: Number(document.getElementById("crop-zoom").value) || 1,
+        posX: Number(document.getElementById("crop-x").value),
+        posY: Number(document.getElementById("crop-y").value)
+      };
+      const ok = await postAdminAction({ action: "save_media", media });
+      btn.disabled = false;
+      if (ok) {
+        closeCropModal();
+        renderAdminMedia();
+        renderCabinGallery(cabin);
+        flashMediaSaved();
+      }
+    }
+
+    // Permitir arrastrar directamente la foto en la vista previa del encuadre
+    (function initCropDrag() {
+      const box = document.getElementById("crop-preview-box");
+      if (!box) return;
+      let dragging = false;
+      let startX = 0, startY = 0, startPosX = 50, startPosY = 50;
+
+      const onDown = (clientX, clientY) => {
+        dragging = true;
+        startX = clientX;
+        startY = clientY;
+        startPosX = Number(document.getElementById("crop-x").value);
+        startPosY = Number(document.getElementById("crop-y").value);
+      };
+      const onMove = (clientX, clientY) => {
+        if (!dragging) return;
+        const rect = box.getBoundingClientRect();
+        const dx = ((startX - clientX) / Math.max(1, rect.width)) * 100;
+        const dy = ((startY - clientY) / Math.max(1, rect.height)) * 100;
+        const newX = Math.max(0, Math.min(100, Math.round(startPosX + dx)));
+        const newY = Math.max(0, Math.min(100, Math.round(startPosY + dy)));
+        document.getElementById("crop-x").value = newX;
+        document.getElementById("crop-y").value = newY;
+        updateCropPreview();
+      };
+      const onUp = () => { dragging = false; };
+
+      box.addEventListener("mousedown", (e) => { e.preventDefault(); onDown(e.clientX, e.clientY); });
+      window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", onUp);
+
+      box.addEventListener("touchstart", (e) => {
+        if (!e.touches.length) return;
+        onDown(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      box.addEventListener("touchmove", (e) => {
+        if (!dragging || !e.touches.length) return;
+        e.preventDefault();
+        onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: false });
+      box.addEventListener("touchend", onUp);
+    })();
 
     // --- Admin Calendar ---
     function changeAdminMonth(delta) {
