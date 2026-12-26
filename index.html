@@ -181,15 +181,15 @@
             <div class="bg-white rounded-3xl p-3 shadow-2xl">
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="col-span-2 relative h-44 sm:h-48 rounded-2xl overflow-hidden bg-slate-100">
-                  <img src="img/portada.jpg" onerror="this.src='https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80'" alt="Complejo Cabaña Los Armentinos" class="w-full h-full object-cover object-[center_65%]" />
+                  <img id="hero-img-main" src="img/portada.jpg" onerror="this.src='https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80'" alt="Complejo Cabaña Los Armentinos" class="w-full h-full object-cover" />
                   <span class="absolute top-2.5 left-2.5 bg-amred text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow">Río Paraná 807</span>
                 </div>
                 <div class="relative h-28 rounded-2xl overflow-hidden bg-slate-100">
-                  <img src="img/tacuarita.jpg" onerror="this.src='https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=600&q=80'" alt="Cabaña Tacuarita" class="w-full h-full object-cover" />
+                  <img id="hero-img-tacuarita" src="img/tacuarita.jpg" onerror="this.src='https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=600&q=80'" alt="Cabaña Tacuarita" class="w-full h-full object-cover" />
                   <span class="absolute bottom-2 left-2 bg-night-950/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">Tacuarita · 4 pers.</span>
                 </div>
                 <div class="relative h-28 rounded-2xl overflow-hidden bg-slate-100">
-                  <img src="img/gaviota.jpg" onerror="this.src='https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80'" alt="Cabaña Gaviota" class="w-full h-full object-cover" />
+                  <img id="hero-img-gaviota" src="img/gaviota.jpg" onerror="this.src='https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80'" alt="Cabaña Gaviota" class="w-full h-full object-cover" />
                   <span class="absolute bottom-2 left-2 bg-night-950/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">Gaviota · 7 pers.</span>
                 </div>
               </div>
@@ -965,6 +965,18 @@
           <div id="media-saved-msg" class="hidden text-xs font-bold text-emerald-700">✓ Galería actualizada en vivo</div>
         </div>
 
+        <!-- Editor de las 3 Fotos de la Portada Principal -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-black text-base text-slate-900">Fotos de la Portada Principal (Inicio)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Elegí las 3 fotos del recuadro principal (arriba a la derecha en el inicio), subí nuevas o ajustá su zoom y encuadre.</p>
+            </div>
+            <input id="hero-file-input" type="file" accept="image/*" onchange="handleHeroFileUpload(event)" class="hidden" />
+          </div>
+          <div id="admin-hero-slots" class="grid md:grid-cols-3 gap-4"></div>
+        </div>
+
         <div class="grid md:grid-cols-3 gap-6">
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
             <h3 class="font-black text-slate-900 mb-3">Cabaña Tacuarita</h3>
@@ -1240,7 +1252,12 @@
     { type: "image", src: "img/complejo-5.jpg", name: "Cancha de fútbol" },
     { type: "image", src: "img/complejo-6.jpg", name: "Sector de fogata y cabaña" },
     { type: "image", src: "img/complejo-7.jpg", name: "Mesa de parque y complejo" }
-      ]
+      ],
+      hero: {
+        main: { src: "img/portada.jpg", zoom: 1, posX: 50, posY: 65, name: "Portada principal" },
+        tacuarita: { src: "img/tacuarita.jpg", zoom: 1, posX: 50, posY: 50, name: "Portada Tacuarita" },
+        gaviota: { src: "img/gaviota.jpg", zoom: 1, posX: 50, posY: 50, name: "Portada Gaviota" }
+      }
     };
 
     const STATUS_META = {
@@ -1309,6 +1326,7 @@
         if (Array.isArray(parsed.settings.media.complejo) && parsed.settings.media.complejo.length === 1 && parsed.settings.media.complejo[0].src === "img/pileta.jpg") {
           parsed.settings.media.complejo = structuredClone(DEFAULT_MEDIA.complejo);
         }
+        if (!parsed.settings.media.hero) parsed.settings.media.hero = structuredClone(DEFAULT_MEDIA.hero);
         if (!parsed.settings.instagram) parsed.settings.instagram = "cabaniaslosarmentinos";
         if (!parsed.settings.checkInFridayTime) {
           parsed.settings.checkInFridayTime = "22:00";
@@ -1401,12 +1419,24 @@
           };
         } else if (payload.action === "upload_media") {
           const dataUrl = `data:${payload.contentType || "image/jpeg"};base64,${payload.dataBase64}`;
-          if (!Array.isArray(db.settings.media[payload.cabin])) db.settings.media[payload.cabin] = [];
-          db.settings.media[payload.cabin].push({
-            type: payload.type === "video" ? "video" : "image",
-            src: dataUrl,
-            name: payload.filename || "Archivo subido"
-          });
+          if (payload.cabin === "hero") {
+            const slot = ["main", "tacuarita", "gaviota"].includes(payload.heroSlot) ? payload.heroSlot : "main";
+            if (!db.settings.media.hero) db.settings.media.hero = structuredClone(DEFAULT_MEDIA.hero);
+            db.settings.media.hero[slot] = {
+              src: dataUrl,
+              zoom: 1,
+              posX: 50,
+              posY: 50,
+              name: payload.filename || "Portada"
+            };
+          } else {
+            if (!Array.isArray(db.settings.media[payload.cabin])) db.settings.media[payload.cabin] = [];
+            db.settings.media[payload.cabin].push({
+              type: payload.type === "video" ? "video" : "image",
+              src: dataUrl,
+              name: payload.filename || "Archivo subido"
+            });
+          }
         } else if (payload.action === "save_media") {
           db.settings.media = payload.media;
         }
@@ -1423,6 +1453,53 @@
     function getCabinMedia(cabin) {
       const list = state.settings.media?.[cabin];
       return (Array.isArray(list) && list.length) ? list : DEFAULT_MEDIA[cabin];
+    }
+
+    const HERO_SLOTS_META = {
+      main: {
+        label: "Foto Grande Superior",
+        badge: "Río Paraná 807",
+        fallback: "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80",
+        previewCls: "h-44 sm:h-48"
+      },
+      tacuarita: {
+        label: "Foto Inferior Izquierda",
+        badge: "Tacuarita · 4 pers.",
+        fallback: "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=600&q=80",
+        previewCls: "h-40 sm:h-44"
+      },
+      gaviota: {
+        label: "Foto Inferior Derecha",
+        badge: "Gaviota · 7 pers.",
+        fallback: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80",
+        previewCls: "h-40 sm:h-44"
+      }
+    };
+
+    function getHeroMedia() {
+      const saved = state.settings.media?.hero || {};
+      return {
+        main: { ...DEFAULT_MEDIA.hero.main, ...(saved.main || {}) },
+        tacuarita: { ...DEFAULT_MEDIA.hero.tacuarita, ...(saved.tacuarita || {}) },
+        gaviota: { ...DEFAULT_MEDIA.hero.gaviota, ...(saved.gaviota || {}) }
+      };
+    }
+
+    function renderHeroPhotos() {
+      const hero = getHeroMedia();
+      ["main", "tacuarita", "gaviota"].forEach((slot) => {
+        const img = document.getElementById(`hero-img-${slot}`);
+        if (!img) return;
+        const item = hero[slot];
+        const zoom = Number(item.zoom) || 1;
+        const posX = item.posX !== undefined ? Number(item.posX) : 50;
+        const posY = item.posY !== undefined ? Number(item.posY) : 50;
+        img.onerror = () => { img.onerror = null; img.src = HERO_SLOTS_META[slot].fallback; };
+        img.src = item.src;
+        img.style.objectPosition = `${posX}% ${posY}%`;
+        img.style.transform = `scale(${zoom})`;
+        img.style.transformOrigin = `${posX}% ${posY}%`;
+      });
     }
 
     function renderCabinGallery(cabin) {
@@ -1671,6 +1748,7 @@
       document.getElementById("ig-cta-btn").href = igUrl;
       document.getElementById("ig-card-link").href = igUrl;
 
+      renderHeroPhotos();
       renderCabinGallery("tacuarita");
       renderCabinGallery("gaviota");
       renderCabinGallery("complejo");
@@ -2193,7 +2271,117 @@
       }
     }
 
+    let pendingHeroUploadSlot = "main";
+
+    function triggerHeroUpload(slot) {
+      pendingHeroUploadSlot = slot;
+      document.getElementById("hero-file-input").click();
+    }
+
+    async function handleHeroFileUpload(event) {
+      const file = (event.target.files || [])[0];
+      event.target.value = "";
+      if (!file) return;
+      const statusEl = document.getElementById("media-upload-status");
+      statusEl.classList.remove("hidden");
+      statusEl.textContent = `Subiendo foto para portada (${HERO_SLOTS_META[pendingHeroUploadSlot].badge})...`;
+      try {
+        const { dataBase64, contentType } = await compressImageToBase64(file);
+        const ok = await postAdminAction({
+          action: "upload_media",
+          cabin: "hero",
+          heroSlot: pendingHeroUploadSlot,
+          type: "image",
+          contentType,
+          dataBase64,
+          filename: file.name
+        });
+        if (ok) {
+          renderHeroPhotos();
+          renderAdminMedia();
+          flashMediaSaved();
+        }
+      } catch (err) {
+        alert(`Error al subir foto de portada: ${err.message}`);
+      } finally {
+        statusEl.classList.add("hidden");
+      }
+    }
+
+    async function pickHeroFromGallery(slot, encodedValue) {
+      if (!encodedValue) return;
+      const [src, name] = encodedValue.split("|||");
+      const hero = getHeroMedia();
+      hero[slot] = { src, zoom: 1, posX: 50, posY: 50, name: name || HERO_SLOTS_META[slot].label };
+      const media = {
+        tacuarita: [...getCabinMedia("tacuarita")],
+        gaviota: [...getCabinMedia("gaviota")],
+        complejo: [...getCabinMedia("complejo")],
+        hero
+      };
+      const ok = await postAdminAction({ action: "save_media", media });
+      if (ok) {
+        renderHeroPhotos();
+        renderAdminMedia();
+        flashMediaSaved();
+      }
+    }
+
+    function renderAdminHeroSlots() {
+      const cont = document.getElementById("admin-hero-slots");
+      if (!cont) return;
+      const hero = getHeroMedia();
+      const allImages = [
+        ...getCabinMedia("complejo").filter((m) => m.type !== "video").map((m, i) => ({ src: m.src, label: `Complejo: ${m.name || `Foto ${i + 1}`}` })),
+        ...getCabinMedia("tacuarita").filter((m) => m.type !== "video").map((m, i) => ({ src: m.src, label: `Tacuarita: ${m.name || `Foto ${i + 1}`}` })),
+        ...getCabinMedia("gaviota").filter((m) => m.type !== "video").map((m, i) => ({ src: m.src, label: `Gaviota: ${m.name || `Foto ${i + 1}`}` }))
+      ];
+
+      cont.innerHTML = ["main", "tacuarita", "gaviota"].map((slot) => {
+        const meta = HERO_SLOTS_META[slot];
+        const item = hero[slot];
+        const zoom = Number(item.zoom) || 1;
+        const posX = item.posX !== undefined ? Number(item.posX) : 50;
+        const posY = item.posY !== undefined ? Number(item.posY) : 50;
+        const imgStyle = `object-position: ${posX}% ${posY}%; transform: scale(${zoom}); transform-origin: ${posX}% ${posY}%;`;
+
+        const optionsHtml = allImages.map((img) => {
+          const val = `${img.src}|||${img.label}`.replace(/"/g, "&quot;");
+          const selected = img.src === item.src ? "selected" : "";
+          return `<option value="${val}" ${selected}>${img.label}</option>`;
+        }).join("");
+
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-3 flex flex-col">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-black text-slate-900 truncate">${meta.label}</div>
+                <div class="text-[11px] font-semibold text-slate-500">${meta.badge}</div>
+              </div>
+              <button type="button" onclick="openCropModal('hero', '${slot}')" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-amblue text-[11px] font-bold transition shrink-0">
+                Encuadre
+              </button>
+            </div>
+            <div class="relative ${slot === "main" ? "h-36" : "h-32"} rounded-xl overflow-hidden bg-night-950 border border-slate-200">
+              <img src="${item.src}" onerror="this.src='${meta.fallback}'" style="${imgStyle}" class="w-full h-full object-cover" />
+              <span class="absolute bottom-2 left-2 bg-night-950/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">${meta.badge}</span>
+            </div>
+            <div class="space-y-2 mt-auto">
+              <button type="button" onclick="triggerHeroUpload('${slot}')" class="w-full bg-amblue hover:bg-amblue-bright text-white text-xs font-bold py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Subir foto nueva
+              </button>
+              <select onchange="pickHeroFromGallery('${slot}', this.value)" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-white font-semibold text-slate-700">
+                <option value="">O elegir foto ya subida...</option>
+                ${optionsHtml}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderAdminMedia() {
+      renderAdminHeroSlots();
       ["tacuarita", "gaviota", "complejo"].forEach((cabin) => {
         const list = getCabinMedia(cabin);
         const fallback = CABINS[cabin].fallbackImg;
@@ -2238,7 +2426,8 @@
       const media = {
         tacuarita: [...getCabinMedia("tacuarita")],
         gaviota: [...getCabinMedia("gaviota")],
-        complejo: [...getCabinMedia("complejo")]
+        complejo: [...getCabinMedia("complejo")],
+        hero: getHeroMedia()
       };
       media[cabin].push({ type, src });
       const ok = await postAdminAction({ action: "save_media", media });
@@ -2253,7 +2442,8 @@
       const media = {
         tacuarita: [...getCabinMedia("tacuarita")],
         gaviota: [...getCabinMedia("gaviota")],
-        complejo: [...getCabinMedia("complejo")]
+        complejo: [...getCabinMedia("complejo")],
+        hero: getHeroMedia()
       };
       const arr = media[cabin];
       const target = idx + dir;
@@ -2267,7 +2457,8 @@
       const media = {
         tacuarita: [...getCabinMedia("tacuarita")],
         gaviota: [...getCabinMedia("gaviota")],
-        complejo: [...getCabinMedia("complejo")]
+        complejo: [...getCabinMedia("complejo")],
+        hero: getHeroMedia()
       };
       if (media[cabin].length <= 1) {
         alert("Cada cabaña debe tener al menos 1 foto o video.");
@@ -2292,15 +2483,29 @@
     let cropState = { cabin: "tacuarita", idx: 0 };
 
     function openCropModal(cabin, idx) {
-      const items = getCabinMedia(cabin);
-      const item = items[idx];
-      if (!item || item.type === "video") return;
+      let item, subtitle, fallback, previewHeightCls = "h-64 sm:h-72";
+      if (cabin === "hero") {
+        const hero = getHeroMedia();
+        item = hero[idx];
+        if (!item) return;
+        subtitle = `Portada Principal · ${HERO_SLOTS_META[idx].label} (${HERO_SLOTS_META[idx].badge})`;
+        fallback = HERO_SLOTS_META[idx].fallback;
+        previewHeightCls = HERO_SLOTS_META[idx].previewCls;
+      } else {
+        const items = getCabinMedia(cabin);
+        item = items[idx];
+        if (!item || item.type === "video") return;
+        subtitle = `${CABINS[cabin].name} · ${item.name || `Foto ${idx + 1}`}`;
+        fallback = CABINS[cabin].fallbackImg;
+      }
       cropState = { cabin, idx };
 
-      document.getElementById("crop-modal-sub").textContent = `${CABINS[cabin].name} · ${item.name || `Foto ${idx + 1}`}`;
+      document.getElementById("crop-modal-sub").textContent = subtitle;
+      const box = document.getElementById("crop-preview-box");
+      box.className = `relative ${previewHeightCls} w-full rounded-2xl overflow-hidden bg-night-950 border-2 border-slate-200 cursor-grab active:cursor-grabbing touch-none select-none`;
       const img = document.getElementById("crop-preview-img");
       img.src = item.src;
-      img.onerror = () => { img.src = CABINS[cabin].fallbackImg; };
+      img.onerror = () => { img.src = fallback; };
 
       document.getElementById("crop-zoom").value = Number(item.zoom) || 1;
       document.getElementById("crop-x").value = item.posX !== undefined ? Number(item.posX) : 50;
@@ -2343,20 +2548,26 @@
       const media = {
         tacuarita: getCabinMedia("tacuarita").map((m) => ({ ...m })),
         gaviota: getCabinMedia("gaviota").map((m) => ({ ...m })),
-        complejo: getCabinMedia("complejo").map((m) => ({ ...m }))
+        complejo: getCabinMedia("complejo").map((m) => ({ ...m })),
+        hero: getHeroMedia()
       };
-      media[cabin][idx] = {
-        ...media[cabin][idx],
+      const cropPatch = {
         zoom: Number(document.getElementById("crop-zoom").value) || 1,
         posX: Number(document.getElementById("crop-x").value),
         posY: Number(document.getElementById("crop-y").value)
       };
+      if (cabin === "hero") {
+        media.hero[idx] = { ...media.hero[idx], ...cropPatch };
+      } else {
+        media[cabin][idx] = { ...media[cabin][idx], ...cropPatch };
+      }
       const ok = await postAdminAction({ action: "save_media", media });
       btn.disabled = false;
       if (ok) {
         closeCropModal();
         renderAdminMedia();
-        renderCabinGallery(cabin);
+        if (cabin === "hero") renderHeroPhotos();
+        else renderCabinGallery(cabin);
         flashMediaSaved();
       }
     }
